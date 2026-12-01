@@ -1,4 +1,4 @@
-/* Cápsula 2026 · el cuestionario (19 bloques, 124 preguntas). Solo datos.
+/* Cápsula 2026 · el cuestionario (17 bloques, 105 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README).
@@ -22,15 +22,6 @@ Capsula.registrar({
             "No hay investidura: se repiten las elecciones"
           ],
           base: "29N: PP 134 escaños (con UPN), PSOE 116, Vox 52. PP + Vox = 186; la mayoría absoluta es 176.",
-        },
-        {
-          texto: "¿Santiago Abascal formará parte del Consejo de Ministros en algún momento de la legislatura?",
-          opciones: [
-            "Sí, desde el primer día",
-            "Sí, pero se incorpora más tarde",
-            "No"
-          ],
-          base: "Tras el 29N se habla de una vicepresidencia para Vox que podría no ocupar Abascal.",
         },
         {
           texto: "¿Cuántos ministerios tendrá Vox en el primer Gobierno?",
@@ -107,17 +98,6 @@ Capsula.registrar({
             "Más del 12,5 %"
           ],
           base: "10,18 % (EPA, 3.er trimestre 2026, INE).",
-        },
-        {
-          texto: "Personas ocupadas (EPA) al final",
-          opciones: [
-            "Menos de 21,5 millones",
-            "21,5 – 22,5 millones",
-            "22,5 – 23,5 millones",
-            "23,5 – 24,5 millones",
-            "Más de 24,5 millones"
-          ],
-          base: "22,85 millones, récord (EPA, 3.er trimestre 2026).",
         },
         {
           texto: "Afiliados autónomos a la Seguridad Social (RETA) al final",
@@ -487,23 +467,6 @@ Capsula.registrar({
           base: "El PP prometía derogarla, incluidas las zonas tensionadas y los índices de precios.",
         },
         {
-          texto: "¿Habrá una norma estatal que limite o encarezca la compra de vivienda por fondos, grandes tenedores o no residentes de fuera de la UE?",
-          opciones: [
-            "Sí, que limita o prohíbe esas compras",
-            "Sí, pero solo un recargo fiscal",
-            "No"
-          ],
-          base: "No la hay. El impuesto de hasta el 100 % a compradores no residentes de fuera de la UE que el Gobierno anunció en enero de 2025 sigue sin debatirse en el Congreso. La Ley de Vivienda solo obliga a los grandes tenedores (desde 5 viviendas) a ajustar el alquiler al índice de precios en las zonas tensionadas.",
-        },
-        {
-          texto: "¿Seguirá existiendo al final Casa 47, la empresa estatal de vivienda pública en alquiler?",
-          opciones: [
-            "Sí",
-            "No (se disuelve, se privatiza o se integra en otro organismo)"
-          ],
-          base: "Nació de la antigua Sepes y empieza con unas 800 viviendas en alquiler y otras 1.500 previstas. El Gobierno quiere que el parque público llegue al 8 % de las viviendas, la media europea; el social ronda hoy el 3,4 % (Ministerio de Vivienda).",
-        },
-        {
           texto: "¿Qué pasará con los impuestos de compra de la primera vivienda?",
           opciones: [
             "Bajan el IVA de la vivienda nueva y el ITP de la usada",
@@ -514,34 +477,6 @@ Capsula.registrar({
           base: "La vivienda nueva paga un 10 % de IVA; la usada, el Impuesto de Transmisiones Patrimoniales, que fijan las comunidades (entre el 6 y el 11 %, con rebajas para jóvenes en muchas). El PP propone un IVA del 4 % para menores de 40 años y pactar con las comunidades una rebaja del ITP; Vox, IVA del 0 % y bonificar al 100 % el ITP de la primera vivienda.",
         },
         {
-          texto: "¿Seguirá existiendo al final la deducción estatal en el IRPF por el alquiler de la vivienda habitual?",
-          opciones: [
-            "Sí, ampliada (más cuantía o más inquilinos con derecho)",
-            "Sí, más o menos como ahora",
-            "No"
-          ],
-          base: "Volvió en octubre de 2026 (Real Decreto-ley 29/2026, convalidado en noviembre): el 10 % del alquiler, hasta 1.163 € al año, con bases imponibles de menos de 33.007 €. Se había suprimido en 2015. El PP propone una deducción para inquilinos según sus ingresos.",
-        },
-        {
-          texto: "¿Volverá la deducción estatal en el IRPF por la compra de la vivienda habitual?",
-          opciones: [
-            "Sí",
-            "No"
-          ],
-          base: "Se suprimió para las compras desde 2013; quien compró antes sigue deduciendo el 15 % de hasta 9.040 € al año. Vox propone recuperarla, y Junts la pidió en 2026.",
-        },
-        {
-          texto: "Viviendas iniciadas en toda la legislatura",
-          opciones: [
-            "Menos de 350.000",
-            "350.000 – 475.000",
-            "475.000 – 675.000",
-            "675.000 – 800.000",
-            "Más de 800.000"
-          ],
-          base: "137.330 en 2025, el mayor dato en 16 años (Ministerio de Vivienda). A ese ritmo, unas 550.000–600.000 en cuatro años; el PP prometía un millón.",
-        },
-        {
           texto: "¿Habrá una ley que permita desalojar una vivienda ocupada en 48 horas o menos?",
           opciones: [
             "Sí, aprobada y aplicándose",
@@ -549,39 +484,6 @@ Capsula.registrar({
             "No"
           ],
           base: "Medida contra la ocupación ilegal de los programas de PP y Vox; hoy el desalojo por vía civil o penal suele tardar meses.",
-        },
-        {
-          texto: "Allanamientos y usurpaciones de inmuebles conocidos por la policía en el último año completo",
-          opciones: [
-            "Menos de 10.000",
-            "10.000 – 12.500",
-            "12.500 – 17.500",
-            "17.500 – 20.000",
-            "Más de 20.000"
-          ],
-          base: "14.875 en 2025, un 9,4 % menos que en 2024 (16.426) (Interior). La estadística no separa la ocupación de viviendas de otros inmuebles ni el allanamiento de la usurpación.",
-        },
-        {
-          texto: "Desahucios (lanzamientos practicados) en el último año completo",
-          opciones: [
-            "Menos de 15.000",
-            "15.000 – 20.000",
-            "20.000 – 30.000",
-            "30.000 – 35.000",
-            "Más de 35.000"
-          ],
-          base: "25.540 en 2025, un 11 % menos que en 2024 (27.564) (CGPJ). Incluyen locales y viviendas que no son la residencia habitual.",
-        },
-        {
-          texto: "Tasa de emancipación de los jóvenes de 16 a 29 años al final",
-          opciones: [
-            "Menos del 11 %",
-            "11 – 13 %",
-            "13 – 16 %",
-            "16 – 18 %",
-            "Más del 18 %"
-          ],
-          base: "14,5 % en 2025, el peor dato de la serie; edad media de emancipación: 30,2 años (Observatorio de Emancipación del Consejo de la Juventud).",
         }
       ],
     },
@@ -741,17 +643,6 @@ Capsula.registrar({
             "Más de 150 días"
           ],
           base: "122 días (diciembre 2025).",
-        },
-        {
-          texto: "Pacientes en lista de espera quirúrgica al final",
-          opciones: [
-            "Menos de 700.000",
-            "700.000 – 800.000",
-            "800.000 – 900.000",
-            "900.000 – 1 millón",
-            "Más de 1 millón"
-          ],
-          base: "853.740, récord (diciembre 2025).",
         },
         {
           texto: "Gasto sanitario público sobre el PIB en el último año con datos",
@@ -949,43 +840,9 @@ Capsula.registrar({
       ],
     },
     {
-      id: "inc",
-      titulo: "Incendios forestales",
-      descripcion: "Datos del sistema europeo EFFIS y del MITECO.",
-      preguntas: [
-        {
-          texto: "Superficie quemada en España en el peor año completo de la legislatura (EFFIS)",
-          opciones: [
-            "Menos de 150.000 ha",
-            "150.000 – 250.000 ha",
-            "250.000 – 450.000 ha",
-            "450.000 – 550.000 ha",
-            "Más de 550.000 ha"
-          ],
-          base: "Unas 355.000 ha en 2025 (EFFIS y MITECO), el peor año desde 1994 y en torno al 40 % de lo quemado en la UE; el anterior máximo de EFFIS era 2022, con unas 307.000 ha.",
-        },
-        {
-          texto: "¿Se aprobará una reforma de la Ley de Montes de 2003 centrada en la prevención y la gestión activa del monte?",
-          opciones: [
-            "Sí",
-            "No"
-          ],
-          base: "Está en el plan de incendios del PP de agosto de 2025 y en las 50 medidas que PP y Vox llevaron al Congreso en julio de 2026.",
-        },
-        {
-          texto: "¿Firmarán PP y PSOE un pacto de Estado contra los incendios forestales?",
-          opciones: [
-            "Sí",
-            "No"
-          ],
-          base: "Sánchez lo propuso tras los incendios de 2025; PP y Vox lo rechazaron en julio de 2026.",
-        }
-      ],
-    },
-    {
       id: "cli",
-      titulo: "Clima y energía",
-      descripcion: "Datos de Red Eléctrica y del MITECO.",
+      titulo: "Clima, energía e incendios",
+      descripcion: "Datos de Red Eléctrica, del MITECO y del sistema europeo EFFIS.",
       preguntas: [
         {
           texto: "Porcentaje de la electricidad generada con renovables en el último año completo",
@@ -1034,6 +891,33 @@ Capsula.registrar({
             "No, dejan de ser obligatorias"
           ],
           base: "Las impone la Ley de Cambio Climático de 2021.",
+        },
+        {
+          texto: "Superficie quemada en España en el peor año completo de la legislatura (EFFIS)",
+          opciones: [
+            "Menos de 150.000 ha",
+            "150.000 – 250.000 ha",
+            "250.000 – 450.000 ha",
+            "450.000 – 550.000 ha",
+            "Más de 550.000 ha"
+          ],
+          base: "Unas 355.000 ha en 2025 (EFFIS y MITECO), el peor año desde 1994 y en torno al 40 % de lo quemado en la UE; el anterior máximo de EFFIS era 2022, con unas 307.000 ha.",
+        },
+        {
+          texto: "¿Se aprobará una reforma de la Ley de Montes de 2003 centrada en la prevención y la gestión activa del monte?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "Está en el plan de incendios del PP de agosto de 2025 y en las 50 medidas que PP y Vox llevaron al Congreso en julio de 2026.",
+        },
+        {
+          texto: "¿Firmarán PP y PSOE un pacto de Estado contra los incendios forestales?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "Sánchez lo propuso tras los incendios de 2025; PP y Vox lo rechazaron en julio de 2026.",
         }
       ],
     },
@@ -1218,14 +1102,6 @@ Capsula.registrar({
       descripcion: "Tres relaciones que el Gobierno de Sánchez cambió y que PP y Vox han criticado.",
       preguntas: [
         {
-          texto: "¿Ocupará Vox el Ministerio de Asuntos Exteriores en algún momento de la legislatura?",
-          opciones: [
-            "Sí",
-            "No"
-          ],
-          base: "Vox mantiene una relación estrecha con el Likud de Netanyahu y con el entorno de Trump: Netanyahu recibió en 2026 a Jorge Buxadé en Jerusalén para agradecer el apoyo de Vox a Israel.",
-        },
-        {
           texto: "¿Seguirá vigente el embargo de armas a Israel aprobado en 2025?",
           opciones: [
             "Sí",
@@ -1240,31 +1116,6 @@ Capsula.registrar({
             "No"
           ],
           base: "España lo reconoció el 28 de mayo de 2024. Ese día Abascal se reunió con Netanyahu en Jerusalén y prometió revertirlo si llegaba al Gobierno. El PP criticó el momento elegido, pero defiende oficialmente la solución de dos Estados.",
-        },
-        {
-          texto: "¿Qué hará España con Jerusalén?",
-          opciones: [
-            "Traslada allí su embajada en Israel",
-            "La reconoce como capital de Israel sin trasladar la embajada",
-            "Ninguna de las dos cosas"
-          ],
-          base: "La embajada española está en Tel Aviv, como la de casi todos los países de la UE. Estados Unidos trasladó la suya a Jerusalén en 2018 y Argentina ha anunciado que lo hará.",
-        },
-        {
-          texto: "¿Retirará España su intervención en la demanda por genocidio contra Israel ante la Corte Internacional de Justicia?",
-          opciones: [
-            "Sí",
-            "No"
-          ],
-          base: "España pidió intervenir el 28 de junio de 2024 en la demanda de Sudáfrica, para defender una interpretación de la Convención sobre el Genocidio. No es parte en el pleito.",
-        },
-        {
-          texto: "¿Hará el presidente del Gobierno una visita oficial a Israel?",
-          opciones: [
-            "Sí",
-            "No"
-          ],
-          base: "Sánchez fue en noviembre de 2023, en plena guerra de Gaza. En enero de 2026 Abascal canceló su viaje a una cumbre en Jerusalén a la que lo había invitado el Gobierno de Netanyahu.",
         },
         {
           texto: "¿Será recibido el presidente del Gobierno en la Casa Blanca en una visita bilateral?",
@@ -1289,56 +1140,6 @@ Capsula.registrar({
             "No"
           ],
           base: "La última fue en mayo de 2021, tras la acogida en España del líder del Polisario: Marruecos llamó a consultas a su embajadora y entraron en Ceuta unas 10.000 personas en dos días.",
-        }
-      ],
-    },
-    {
-      id: "ele",
-      titulo: "Las siguientes elecciones",
-      descripcion: "El veredicto de las urnas sobre esta legislatura.",
-      preguntas: [
-        {
-          texto: "Porcentaje de voto de Vox en las siguientes generales",
-          opciones: [
-            "Menos del 10 %",
-            "10 – 14 %",
-            "14 – 18 %",
-            "18 – 22 %",
-            "Más del 22 %"
-          ],
-          base: "16,10 % el 29N.",
-        },
-        {
-          texto: "Porcentaje de voto del PP en las siguientes generales",
-          opciones: [
-            "Menos del 25 %",
-            "25 – 30 %",
-            "30 – 35 %",
-            "35 – 40 %",
-            "Más del 40 %"
-          ],
-          base: "32,53 % el 29N.",
-        },
-        {
-          texto: "Escaños del PSOE y Frente Amplio (o de quienes los sucedan) en las siguientes generales, sumados",
-          opciones: [
-            "Menos de 105",
-            "105 – 119",
-            "120 – 139",
-            "140 – 154",
-            "155 o más"
-          ],
-          base: "129 el 29N: PSOE 116 y Frente Amplio 13. Todos los partidos salvo PP y Vox suman 164; la mayoría absoluta es 176.",
-        },
-        {
-          texto: "¿Quién ganará las siguientes generales?",
-          opciones: [
-            "PP",
-            "PSOE",
-            "Vox",
-            "Otro partido"
-          ],
-          base: "",
         }
       ],
     }
