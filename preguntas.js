@@ -565,7 +565,7 @@ Capsula.registrar({
           base: "204.342 en 2025, unas 560 al día (Observatorio del CGPJ). Desde octubre de 2025 incluyen también la violencia sexual fuera de la pareja.",
         },
         {
-          texto: "Porcentaje de sentencias condenatorias en violencia de género en el último año",
+          texto: "De las causas por violencia de género que llegaron a sentencia en el último año (sin contar las archivadas o sobreseídas), porcentaje que acabó en condena",
           opciones: [
             "Menos del 72 %",
             "72 – 78 %",
@@ -573,7 +573,7 @@ Capsula.registrar({
             "86 – 92 %",
             "Más del 92 %"
           ],
-          base: "82,36 % en 2025: 50.190 condenas y 10.752 absoluciones (Observatorio del CGPJ).",
+          base: "82,36 % en 2025: 50.190 condenas y 10.752 absoluciones sobre 60.942 sentencias (Observatorio del CGPJ). Las condenas incluyen las conformidades del acusado. La mayoría de las 204.342 denuncias no llega a sentencia: se archiva, se sobresee o sigue en trámite.",
         },
         {
           texto: "Causas por denuncia falsa en violencia de género que recoge la Memoria de la Fiscalía para el último año",
