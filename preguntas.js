@@ -1,4 +1,4 @@
-/* Cápsula 2026 · el cuestionario (17 bloques, 105 preguntas). Solo datos.
+/* Cápsula 2026 · el cuestionario (17 bloques, 107 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README).
@@ -1013,6 +1013,28 @@ Capsula.registrar({
             "Más del 2,7 %"
           ],
           base: "2,0 % en 2025 según la OTAN, por primera vez; era el 0,9 % en 2018. La OTAN pide el 3,5 % (más 1,5 % en seguridad).",
+        },
+        {
+          texto: "Puntuación de España en el Índice de Democracia de The Economist (EIU) en la última edición publicada",
+          opciones: [
+            "Menos de 7,6 (democracia defectuosa)",
+            "7,6 - 8,0 (democracia defectuosa)",
+            "8,0 - 8,4 (democracia plena)",
+            "8,4 - 8,8 (democracia plena)",
+            "Más de 8,8 (democracia plena)"
+          ],
+          base: "8,20 sobre 10 en la edición de 2025, puesto 22.º: «democracia plena». Por debajo de 8 la EIU habla de «democracia defectuosa», como le pasó a España en 2021 (7,94). Mide procesos electorales, funcionamiento del Gobierno, participación, cultura política y libertades civiles.",
+        },
+        {
+          texto: "Puntuación de España en el Índice de Percepción de la Corrupción (Transparencia Internacional) en la última edición publicada",
+          opciones: [
+            "Menos de 50",
+            "50 - 52",
+            "53 - 57",
+            "58 - 60",
+            "Más de 60"
+          ],
+          base: "55 sobre 100 en la edición de 2025, puesto 49.º de 182 y la peor nota de España desde 2012, cuando tenía 65. Cuantos más puntos, menos corrupción percibida.",
         },
         {
           texto: "¿Se reformará la elección del CGPJ para que los jueces elijan a la mayoría de sus vocales?",
