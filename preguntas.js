@@ -1,4 +1,4 @@
-/* Cápsula 2026 · el cuestionario (17 bloques, 98 preguntas). Solo datos.
+/* Cápsula 2026 · el cuestionario (17 bloques, 106 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README). */
@@ -123,6 +123,28 @@ Capsula.registrar({
             "Más de 24,5 millones"
           ],
           base: "22,85 millones, récord (EPA, 3.er trimestre 2026).",
+        },
+        {
+          texto: "Afiliados autónomos a la Seguridad Social (RETA) al final",
+          opciones: [
+            "Menos de 3,2 millones",
+            "3,2 – 3,4 millones",
+            "3,4 – 3,6 millones",
+            "3,6 – 3,8 millones",
+            "Más de 3,8 millones"
+          ],
+          base: "Superaron por primera vez los 3,5 millones en octubre de 2026 (Seguridad Social). Desde 2023 cotizan según sus rendimientos reales, con un sistema que se completa hasta 2032.",
+        },
+        {
+          texto: "Asalariados del sector público (EPA) al final",
+          opciones: [
+            "Menos de 3,3 millones",
+            "3,3 – 3,55 millones",
+            "3,55 – 3,9 millones",
+            "3,9 – 4,15 millones",
+            "Más de 4,15 millones"
+          ],
+          base: "3,74 millones (EPA, 3.er trimestre 2026), unos 204.000 más que un año antes (INE).",
         },
         {
           texto: "Crecimiento medio anual del PIB entre 2027 y 2030",
@@ -338,6 +360,17 @@ Capsula.registrar({
             "Más de 32,6"
           ],
           base: "30,8 en 2025; 31,2 en 2024 y 32,0 en 2022 (Encuesta de Condiciones de Vida, INE). 0 sería igualdad total y 100, que una persona lo tuviera todo. El 20 % más rico ingresa 5,2 veces lo que el 20 % más pobre.",
+        },
+        {
+          texto: "Hijos por mujer (indicador coyuntural de fecundidad) en el último dato",
+          opciones: [
+            "Menos de 1,00",
+            "1,00 – 1,06",
+            "1,06 – 1,16",
+            "1,16 – 1,22",
+            "Más de 1,22"
+          ],
+          base: "1,11 en 2025, 1,10 en 2024 y 1,16 en 2022 (INE). Para que una generación se reemplace a sí misma hacen falta unos 2,1.",
         }
       ],
     },
@@ -922,6 +955,14 @@ Capsula.registrar({
             "No"
           ],
           base: "El programa de Vox propone ilegalizar partidos que «atenten contra la unidad de España».",
+        },
+        {
+          texto: "¿Recaudará la Generalitat todo el IRPF que se paga en Cataluña?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "Lo pactaron PSC y ERC en agosto de 2024 para investir a Illa («financiación singular»). Hoy lo recauda la Agencia Tributaria estatal.",
         }
       ],
     },
@@ -940,6 +981,17 @@ Capsula.registrar({
             "Más de 44"
           ],
           base: "40,5 en el primer semestre de 2026, en la banda baja de la serie (Interior). Solo recoge los hechos conocidos: muchos no se denuncian.",
+        },
+        {
+          texto: "Delitos contra la libertad sexual conocidos por la policía en el último año completo",
+          opciones: [
+            "Menos de 17.000",
+            "17.000 – 20.000",
+            "20.000 – 24.000",
+            "24.000 – 27.000",
+            "Más de 27.000"
+          ],
+          base: "21.659 en 2025, un 2,3 % más que en 2024 (21.170); 5.363 fueron agresiones sexuales con penetración (Balance de Criminalidad, Interior). Solo recoge los hechos conocidos.",
         },
         {
           texto: "Gasto en defensa sobre el PIB en el último año",
@@ -976,6 +1028,15 @@ Capsula.registrar({
             "No"
           ],
           base: "En 2026 el Supremo condenó al exministro Ábalos (PSOE) a 24 años; en 2018, la sentencia del caso Gürtel (PP) precipitó la moción de censura contra Rajoy.",
+        },
+        {
+          texto: "¿Cómo acabará el juicio con jurado a Begoña Gómez?",
+          opciones: [
+            "Condena por algún delito",
+            "Absolución",
+            "Sin sentencia al acabar la legislatura, o se archiva"
+          ],
+          base: "El juez Peinado la envió a juicio con jurado y la Audiencia de Madrid lo avaló en 2026. En julio de 2026 la Audiencia de Badajoz condenó a David Sánchez, hermano de Pedro Sánchez, a 9 años de inhabilitación por prevaricación (recurrible).",
         },
         {
           texto: "¿Habrá alguna huelga general convocada por CCOO y UGT?",
@@ -1059,6 +1120,25 @@ Capsula.registrar({
             "Más del 40 %"
           ],
           base: "32,53 % el 29N.",
+        },
+        {
+          texto: "Escaños del PSOE y Frente Amplio (o de quienes los sucedan) en las siguientes generales, sumados",
+          opciones: [
+            "Menos de 105",
+            "105 – 119",
+            "120 – 139",
+            "140 – 154",
+            "155 o más"
+          ],
+          base: "129 el 29N: PSOE 116 y Frente Amplio 13. Todos los partidos salvo PP y Vox suman 164; la mayoría absoluta es 176.",
+        },
+        {
+          texto: "¿Será Pedro Sánchez el candidato del PSOE en las siguientes generales?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "Secretario general del PSOE desde 2017 (antes, de 2014 a 2016) y su candidato en todas las generales desde 2015.",
         },
         {
           texto: "¿Quién ganará las siguientes generales?",
