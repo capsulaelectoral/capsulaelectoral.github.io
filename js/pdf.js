@@ -1,0 +1,181 @@
+/* PDF generado en el navegador con jsPDF (vendor/). Nada sale del ordenador.
+   Las librerías se cargan solo al pulsar «Descargar PDF». */
+
+const Pdf = (() => {
+  const LIBRERIAS = ['vendor/jspdf-2.5.1.umd.min.js', 'vendor/jspdf-autotable-3.8.2.min.js'];
+  let cargando = null;
+
+  function cargarLibrerias() {
+    if (window.jspdf && window.jspdf.jsPDF.API.autoTable) return Promise.resolve();
+    if (cargando) return cargando;
+    const una = src => new Promise((ok, mal) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = ok;
+      s.onerror = () => mal(new Error('No se pudo cargar ' + src));
+      document.head.appendChild(s);
+    });
+    cargando = una(LIBRERIAS[0]).then(() => una(LIBRERIAS[1])).catch(e => { cargando = null; throw e; });
+    return cargando;
+  }
+
+  /* ---- Maquetación ---- */
+
+  function nuevo() {
+    const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    return { doc, margen: 42, ancho: doc.internal.pageSize.getWidth() - 84, alto: doc.internal.pageSize.getHeight(), y: 48 };
+  }
+
+  function texto(P, contenido, { size = 10, bold = false, gap = 4, font = 'helvetica', color = 20 } = {}) {
+    const d = P.doc;
+    d.setFont(font, bold ? 'bold' : 'normal');
+    d.setFontSize(size);
+    d.setTextColor(color);
+    const lineas = d.splitTextToSize(String(contenido), P.ancho);
+    const alto = size * 1.3;
+    if (P.y + lineas.length * alto > P.alto - 56) { d.addPage(); P.y = 48; }
+    d.text(lineas, P.margen, P.y + size);
+    P.y += lineas.length * alto + gap;
+  }
+
+  function saltoSiFalta(P, espacio) {
+    if (P.y > P.alto - espacio) { P.doc.addPage(); P.y = 48; }
+  }
+
+  function tabla(P, cabecera, filas, anchos) {
+    P.doc.autoTable({
+      startY: P.y,
+      head: [cabecera],
+      body: filas,
+      margin: { left: P.margen, right: P.margen, top: 48, bottom: 56 },
+      rowPageBreak: 'avoid',
+      styles: { font: 'helvetica', fontSize: 8, cellPadding: 3, valign: 'top', textColor: 20, lineColor: 200, lineWidth: 0.5, overflow: 'linebreak' },
+      headStyles: { fillColor: [27, 30, 37], textColor: 255, fontStyle: 'bold' },
+      // La última columna ocupa lo que quede.
+      columnStyles: Object.fromEntries(anchos.map((w, i) => [i, { cellWidth: i === anchos.length - 1 ? 'auto' : w }])),
+    });
+    P.y = P.doc.lastAutoTable.finalY + 14;
+  }
+
+  function piePagina(P, etiqueta) {
+    const d = P.doc, n = d.getNumberOfPages();
+    for (let i = 1; i <= n; i++) {
+      d.setPage(i);
+      d.setFont('helvetica', 'normal');
+      d.setFontSize(8);
+      d.setTextColor(110);
+      d.text(`${etiqueta} · página ${i} de ${n}`, P.margen, P.alto - 28);
+    }
+  }
+
+  /* ---- Documentos ---- */
+
+  function respuestas(edicion, estado, alias, codigo) {
+    const P = nuevo();
+    texto(P, 'Cápsula 2026 · Lo que espero y lo que temo del próximo Gobierno', { size: 17, bold: true, gap: 6 });
+    texto(P, 'Sobre cerrado tras las elecciones generales del 29 de noviembre de 2026. Ábrase al final de la legislatura.', { gap: 8 });
+    Capsula.lineasPerfil(estado, alias).forEach(l => texto(P, l, { size: 9.5, gap: 1 }));
+    P.y += 10;
+
+    edicion.bloques.forEach((bloque, b) => {
+      saltoSiFalta(P, 150);
+      texto(P, bloque.titulo, { size: 12.5, bold: true, gap: 2 });
+      texto(P, 'Mi idea sale sobre todo de: ' + Capsula.textoOrigen(estado, b), { size: 8.5, color: 90 });
+      const filas = [];
+      edicion.preguntas.forEach((p, i) => {
+        if (p.bloque !== b) return;
+        const r = estado.respuestas[i];
+        filas.push([
+          String(i + 1),
+          p.texto + (p.base ? '\nPartida: ' + p.base : ''),
+          r.opcion < 0 ? '(sin responder)' : p.opciones[r.opcion],
+          Capsula.textoSeguridad(r),
+          Capsula.textoValoracion(r),
+          '[   ] Acerté\n[   ] Fallé\n[   ] No se sabe',
+        ]);
+      });
+      tabla(P, ['#', 'Pregunta y punto de partida', 'Mi predicción', 'Seguridad', 'Para mí', 'Lo que pasó'], filas, [20, 203, 107, 46, 57, 75]);
+    });
+
+    saltoSiFalta(P, 220);
+    texto(P, 'Código para cargar estas respuestas', { size: 12.5, bold: true, gap: 2 });
+    texto(P, 'Guárdalo. Al final de la legislatura pégalo en la pestaña «Evaluar al final» de la misma web.', { size: 9.5 });
+    texto(P, codigo, { size: 11, font: 'courier', gap: 12 });
+    texto(P, 'Si lo evalúas a mano', { size: 12.5, bold: true, gap: 2 });
+    [
+      '1) Marca «Acerté» o «Fallé» en cada fila con los datos oficiales.',
+      '2) Aciertos ÷ preguntas evaluadas = tu tasa de acierto.',
+      '3) Compara la tasa de acierto de las filas «Esperanza» con la de las filas «Miedo».',
+      '4) Compara tu seguridad media con tu tasa de acierto: si la seguridad es mucho mayor, pecaste de exceso de confianza.',
+    ].forEach(l => texto(P, l, { size: 9.5, gap: 2 }));
+    piePagina(P, 'Cápsula 2026');
+    return P.doc.output('blob');
+  }
+
+  function evaluacion(edicion, estado, resultados, stats, codigoResultados) {
+    const { pct, decimal } = Estadisticas;
+    const P = nuevo();
+    texto(P, 'Cápsula 2026 · Evaluación', { size: 17, bold: true, gap: 6 });
+    texto(P, `Respuestas del ${Capsula.fecha(estado.fecha)} contrastadas el ${Capsula.fecha(Codigo.hoy())}.`, { gap: 6 });
+    Capsula.lineasPerfil(estado, '').forEach(l => texto(P, l.replace(/^Nombre: —\s+·\s+/, ''), { size: 9.5, gap: 1 }));
+    P.y += 10;
+
+    const t = stats.todo;
+    if (t.n) {
+      texto(P, `Aciertos: ${pct(t.acierto)} de ${t.n} preguntas · Seguridad media: ${pct(t.seguridad)} · Brier: ${decimal(t.brier)} (0 perfecto; 0,25 = azar)`, { size: 10.5, bold: true, gap: 6 });
+      texto(P, stats.veredicto + ' ' + stats.calibracion, { size: 10.5, gap: 10 });
+      const filas = [];
+      const fila = (etiqueta, g) => { if (g.n) filas.push([etiqueta, String(g.n), pct(g.acierto), pct(g.seguridad), decimal(g.brier)]); };
+      stats.porValoracion.forEach(([e, g]) => fila(e, g));
+      stats.porSeguridad.forEach(([e, g]) => fila(e, g));
+      stats.porOrigen.forEach(([e, g]) => fila('Fuente: ' + e, g));
+      tabla(P, ['Grupo', 'Preguntas', 'Aciertos', 'Seguridad media', 'Brier'], filas, [208, 75, 75, 75, 75]);
+    }
+
+    texto(P, 'Detalle', { size: 12.5, bold: true, gap: 4 });
+    tabla(P, ['#', 'Pregunta', 'Dijiste', 'Pasó', 'Resultado'], edicion.preguntas.map((p, i) => [
+      String(i + 1),
+      p.texto,
+      Capsula.textoRespuesta(p, estado.respuestas[i]),
+      Capsula.textoResultado(p, resultados[i]),
+      Capsula.textoAcierto(estado.respuestas[i], resultados[i]),
+    ]), [20, 198, 124, 110, 56]);
+    texto(P, 'Código de resultados (compártelo para que otros no tengan que buscar los datos):', { size: 9.5 });
+    texto(P, codigoResultados, { size: 11, font: 'courier' });
+    piePagina(P, 'Cápsula 2026 · Evaluación');
+    return P.doc.output('blob');
+  }
+
+  /* ---- Guardar ---- */
+
+  // Dentro de Claude la página no puede descargar con un enlace: usa el permiso «downloads».
+  const enClaude = Boolean(window.claude && typeof window.claude.use === 'function');
+
+  async function guardar(nombre, blob) {
+    if (enClaude) {
+      const d = await window.claude.use('downloads').catch(() => null);
+      if (!d) return 'Esta vista no permite descargar archivos: abre la página en el navegador de un ordenador.';
+      try {
+        await d.save({ filename: nombre, data: blob });
+        return 'PDF guardado.';
+      } catch (e) {
+        const c = e && e.code;
+        return c === 'declined' ? 'Descarga cancelada.'
+          : c === 'rate_limited' ? 'Espera un momento y vuelve a intentarlo.'
+          : c === 'host_unavailable' ? 'Esta app no puede guardar archivos: abre la página en un navegador.'
+          : 'No se pudo guardar el PDF.';
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    return 'PDF descargado.';
+  }
+
+  return { cargarLibrerias, respuestas, evaluacion, guardar, enClaude };
+})();

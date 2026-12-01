@@ -6,86 +6,24 @@
 <title>Cápsula 2026: el próximo Gobierno</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: cívico, sobrio, neutral; ni de unos ni de otros.
-   IDEA: un sobre lacrado, una cápsula del tiempo que se abre al final de la legislatura.
-   PICTURE: el sobre con su sello y el contador de respuestas; el propio cuestionario.
-   COLOUR and TYPE: tinta grafito sobre papel blanco; ámbar = esperanza, pizarra = miedo. Newsreader + Public Sans.
-   LAYOUT: una columna tranquila de preguntas, barra de progreso fija, informe imprimible aparte. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171c);--paper:light-dark(#f4f4f2,#1e2128);--ink:light-dark(#1b1e25,#eceae6);--mute:light-dark(#5b606b,#a4a8b1);--line:light-dark(#d9d9d4,#343843);--hope:light-dark(#b77400,#f0b43c);--fear:light-dark(#4b5a7c,#9aaad0);--seal:light-dark(#1b1e25,#eceae6);--sel:light-dark(#1b1e25,#eceae6);--selink:light-dark(#ffffff,#15171c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:650;line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px;font-weight:500;line-height:1.3}
-a{color:inherit}
-.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
-header.top{background:var(--paper);border-bottom:1px solid var(--line)}
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;padding:36px 0 28px}
-.hero p{color:var(--mute);max-width:60ch;margin:12px 0 0}
-.env{width:100%;max-width:330px;justify-self:end}
-nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
-nav.tabs a{padding:10px 16px;border-radius:999px;text-decoration:none;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:15px}
-nav.tabs a[aria-current=page]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:10px}
-.meter{flex:1 1 160px;height:8px;background:var(--line);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
-@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
-.count{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
-button,.btn{font:600 15px/1 "Public Sans",sans-serif;padding:0 16px;min-height:44px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
-button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--hope);outline-offset:2px}
-section.view{display:none;padding:28px 0 80px}section.view.on{display:block}
-.note{font-size:14px;color:var(--mute)}
-.block{margin:40px 0 0}.block>header{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:6px}
-.block>header p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.q{padding:20px 0;border-bottom:1px solid var(--line)}
-.q .n{font:600 13px/1 "Public Sans";color:var(--mute);margin-bottom:6px}
-.q .base{font-size:14px;color:var(--mute);margin:6px 0 10px;padding-left:10px;border-left:3px solid var(--line)}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px;background:var(--bg)}
-.opts input{position:absolute;opacity:0;pointer-events:none}
-.opts label:has(input:checked){background:var(--sel);color:var(--selink);border-color:var(--sel)}
-.opts.small label{min-height:40px;padding:6px 12px;font-size:14px}
-.opts .h:has(input:checked){background:var(--hope);border-color:var(--hope);color:#fff}
-.opts .f:has(input:checked){background:var(--fear);border-color:var(--fear);color:#fff}
-.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px;margin-top:4px}
-.sub>div>span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
-.prof{display:grid;gap:18px;margin-top:20px}
-.prof .lab{font-weight:600;margin-bottom:4px}
-input[type=text],textarea,select{font:16px "Public Sans",sans-serif;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
-textarea{min-height:96px;font-family:ui-monospace,Menlo,monospace;font-size:15px}
-.code{font-family:ui-monospace,Menlo,monospace;font-size:15px;word-break:break-all;background:var(--paper);padding:12px;border-radius:10px}
-.endbox{margin-top:40px;padding:22px;background:var(--paper);border-radius:14px;display:grid;gap:12px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.res{display:grid;gap:22px;margin-top:24px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.kpi{background:var(--paper);border-radius:12px;padding:14px}.kpi b{display:block;font:650 clamp(26px,4vw,34px)/1.1 Newsreader,serif;font-variant-numeric:tabular-nums}.kpi span{font-size:14px;color:var(--mute)}
-.hb{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.hb .tr{height:14px;background:var(--line);border-radius:7px;position:relative;overflow:hidden}.hb .tr i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:7px}
-.hb .tr u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--hope)}
-.hb em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.verdict{font-family:Newsreader,serif;font-size:20px;line-height:1.4}
-.how p,.how li{max-width:68ch}
-#report,#report2{display:none}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.env{justify-self:start;max-width:240px}.sub{grid-template-columns:1fr}.hb{grid-template-columns:6.5em minmax(0,1fr) 6.5em}}
-@media print{
-  @page{size:A4;margin:14mm 13mm}
-  body{background:#fff;color:#000;font-size:10.5pt}
-  .app{display:none!important}
-  body.p1 #report,body.p2 #report2{display:block!important}
-  .rp h1{font-size:22pt}.rp h2{font-size:13pt;margin:14pt 0 4pt;border-bottom:1.5pt solid #000;padding-bottom:2pt}
-  .rp table{width:100%;border-collapse:collapse;font-size:9pt}
-  .rp th,.rp td{border:0.6pt solid #999;padding:3pt 4pt;vertical-align:top;text-align:left}
-  .rp th{background:#eee}.rp tr{break-inside:avoid}
-  .rp .box{display:inline-block;width:9pt;height:9pt;border:0.8pt solid #000;margin-right:3pt;vertical-align:-1pt}
-  .rp .code{background:none;border:1pt dashed #000;font-size:10pt}
-  .rp .meta{columns:2;font-size:9.5pt}.rp p{margin:4pt 0}
-}
-</style>
+<link rel="stylesheet" href="estilos.css">
+
+<!-- Orden de carga: datos comunes → ediciones del cuestionario → lógica → Alpine (siempre el último). -->
+<script defer src="js/comun.js"></script>
+<script defer src="preguntas/edicion-01.js"></script>
+<script defer src="preguntas/edicion-02.js"></script>
+<script defer src="preguntas/edicion-03.js"></script>
+<script defer src="js/codigo.js"></script>
+<script defer src="js/estadisticas.js"></script>
+<script defer src="js/pdf.js"></script>
+<script defer src="js/app.js"></script>
+<script defer src="vendor/alpine-3.17.6.min.js"></script>
 </head>
-<body>
+
+<body x-data="capsula" :class="{ p1: imprimiendo === 'respuestas', p2: imprimiendo === 'evaluacion' }">
 <div class="app">
+
+<!-- ================= Cabecera ================= -->
 <header class="top">
   <div class="wrap">
     <div class="hero">
@@ -102,69 +40,238 @@ textarea{min-height:96px;font-family:ui-monospace,Menlo,monospace;font-size:15px
         <circle cx="160" cy="132" r="30" fill="var(--seal)"/>
         <circle cx="160" cy="132" r="23" fill="none" stroke="var(--bg)" stroke-width="1.5" stroke-dasharray="3 3"/>
         <text x="160" y="129" text-anchor="middle" font-family="Newsreader,serif" font-size="15" fill="var(--bg)" font-weight="650">2026</text>
-        <text x="160" y="145" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="8" fill="var(--bg)" id="envn">0 resp.</text>
+        <text x="160" y="145" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="8" fill="var(--bg)" x-text="respondidas + ' resp.'">0 resp.</text>
         <text x="160" y="22" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="12" fill="var(--mute)">Ábrase al final de la legislatura</text>
       </svg>
     </div>
     <nav class="tabs" aria-label="Secciones">
-      <a href="#rellenar">1 · Rellenar ahora</a>
-      <a href="#evaluar">2 · Evaluar al final</a>
-      <a href="#como">Cómo funciona</a>
+      <a href="#rellenar" :aria-current="vista === 'rellenar' && 'page'">1 · Rellenar ahora</a>
+      <a href="#evaluar" :aria-current="vista === 'evaluar' && 'page'">2 · Evaluar al final</a>
+      <a href="#como" :aria-current="vista === 'como' && 'page'">Cómo funciona</a>
     </nav>
   </div>
 </header>
 
-<div class="bar" id="bar"><div class="wrap">
-  <div class="meter" aria-hidden="true"><i id="mi"></i></div>
-  <span class="count" id="cnt">0 de 0 respondidas</span>
-  <span class="note" id="msg0" role="status"></span>
-  <button id="pdf1">Descargar PDF</button>
+<!-- Barra fija con el progreso (solo al rellenar) -->
+<div class="bar" x-show="vista === 'rellenar'"><div class="wrap">
+  <div class="meter" aria-hidden="true"><i :style="{ width: (100 * respondidas / edicion.preguntas.length) + '%' }"></i></div>
+  <span class="count" x-text="`${respondidas} de ${edicion.preguntas.length} respondidas`"></span>
+  <span class="note" role="status" x-text="msg.barra"></span>
+  <button @click="descargar('respuestas', 'barra')" :disabled="generando">Descargar PDF</button>
 </div></div>
 
 <main class="wrap">
-<section class="view" id="v-rellenar">
+
+<!-- ================= 1 · Rellenar ================= -->
+<section class="view" :class="{ on: vista === 'rellenar' }">
   <div class="block" style="margin-top:0">
     <header><h2>Antes de empezar: quién eres hoy</h2><p>Todo es opcional. Sirve para que, dentro de cuatro años, puedas ver desde dónde mirabas.</p></header>
     <div class="prof">
-      <div><div class="lab"><label for="alias">Nombre o alias (solo aparece en tu PDF)</label></div><input type="text" id="alias" autocomplete="off" maxlength="60"></div>
-      <div><div class="lab">¿Qué votaste el 29 de noviembre?</div><div class="opts small" id="voto"></div></div>
-      <div><div class="lab">¿Dónde te sitúas? 0 = extrema izquierda · 10 = extrema derecha</div><div class="opts small" id="ideo"></div></div>
-      <div><div class="lab">Ante el nuevo Gobierno, ¿qué sientes más?</div><div class="opts small" id="feel"></div></div>
-      <div><div class="lab">¿Por dónde te llegan sobre todo las noticias? (varias)</div><div class="opts small" id="fuentes"></div></div>
+      <div>
+        <div class="lab"><label for="alias">Nombre o alias (solo aparece en tu PDF)</label></div>
+        <input type="text" id="alias" autocomplete="off" maxlength="60" x-model="alias">
+      </div>
+      <div>
+        <div class="lab">¿Qué votaste el 29 de noviembre?</div>
+        <div class="opts small">
+          <template x-for="(voto, i) in C.VOTOS">
+            <label><input type="radio" name="voto" :value="i" x-model.number="estado.voto"><span x-text="voto"></span></label>
+          </template>
+        </div>
+      </div>
+      <div>
+        <div class="lab">¿Dónde te sitúas? 0 = extrema izquierda · 10 = extrema derecha</div>
+        <div class="opts small">
+          <template x-for="n in 11">
+            <label><input type="radio" name="ideologia" :value="n - 1" x-model.number="estado.ideologia"><span x-text="n - 1"></span></label>
+          </template>
+        </div>
+      </div>
+      <div>
+        <div class="lab">Ante el nuevo Gobierno, ¿qué sientes más?</div>
+        <div class="opts small">
+          <template x-for="(s, i) in C.SENTIMIENTO">
+            <label :class="i < 3 ? 'f' : i > 3 ? 'h' : ''"><input type="radio" name="sentimiento" :value="i" x-model.number="estado.sentimiento"><span x-text="s"></span></label>
+          </template>
+        </div>
+      </div>
+      <div>
+        <div class="lab">¿Por dónde te llegan sobre todo las noticias? (varias)</div>
+        <div class="opts small">
+          <template x-for="(f, i) in C.FUENTES">
+            <label><input type="checkbox" x-model="estado.fuentes[i]"><span x-text="f"></span></label>
+          </template>
+        </div>
+      </div>
     </div>
   </div>
+
   <p class="note" style="margin-top:28px">En cada pregunta: elige lo que <b>crees</b> que pasará (no lo que quieres), di cuánta seguridad tienes y si, para ti, eso sería una esperanza o un miedo. «Al final» significa el último dato oficial publicado antes de las siguientes elecciones generales, salvo que la pregunta diga otra cosa. En las preguntas con cifras, la opción del medio contiene el dato de hoy y hay el mismo recorrido hacia arriba que hacia abajo.</p>
-  <div id="qs"></div>
+
+  <!-- Un bloque por tema; en cada pregunta: opción, seguridad y esperanza/miedo -->
+  <template x-for="(bloque, b) in edicion.bloques" :key="bloque.id">
+    <div class="block">
+      <header>
+        <h2 x-text="bloque.titulo"></h2>
+        <p x-show="bloque.descripcion" x-text="bloque.descripcion"></p>
+      </header>
+
+      <template x-for="p in bloque.lista" :key="p.indice">
+        <div class="q">
+          <div class="n" x-text="`Pregunta ${p.indice + 1} de ${edicion.preguntas.length}`"></div>
+          <h3 x-text="p.texto"></h3>
+          <div class="base" x-show="p.base" x-text="'Punto de partida: ' + p.base"></div>
+          <div class="opts">
+            <template x-for="(opcion, j) in p.opciones">
+              <label><input type="radio" :name="'o' + p.indice" :value="j" x-model.number="estado.respuestas[p.indice].opcion"><span x-text="opcion"></span></label>
+            </template>
+          </div>
+          <div class="sub">
+            <div>
+              <span>¿Cuánta seguridad tienes?</span>
+              <div class="opts small">
+                <template x-for="(s, j) in C.SEGURIDAD">
+                  <label><input type="radio" :name="'c' + p.indice" :value="j" x-model.number="estado.respuestas[p.indice].seguridad"><span x-text="s + ' %'"></span></label>
+                </template>
+              </div>
+            </div>
+            <div>
+              <span>Si ocurre lo que eliges, para ti es…</span>
+              <div class="opts small">
+                <template x-for="(v, j) in C.VALORACION">
+                  <label :class="v[2]"><input type="radio" :name="'v' + p.indice" :value="j" x-model.number="estado.respuestas[p.indice].valoracion"><span x-text="v[1]"></span></label>
+                </template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <div class="q">
+        <h3 style="font-size:16px">En este bloque, tu idea sale sobre todo de…</h3>
+        <div class="opts small">
+          <template x-for="(o, j) in C.ORIGENES">
+            <label><input type="radio" :name="'s' + b" :value="j" x-model.number="estado.origen[b]"><span x-text="o"></span></label>
+          </template>
+        </div>
+      </div>
+    </div>
+  </template>
+
   <div class="endbox">
     <h3>Cierra el sobre</h3>
     <p class="note" style="margin:0">Descarga el PDF y guárdalo o imprímelo. Copia también el código (va dentro del PDF): con él podrás cargar tus respuestas en esta misma página dentro de cuatro años, o retomar ahora si cierras la pestaña.</p>
-    <div class="code" id="code1"></div>
-    <div class="row"><button id="pdf2">Descargar PDF</button><button class="ghost" id="copy1">Copiar código</button><button class="ghost" id="print1">Imprimir</button><button class="ghost" id="loadtoggle">Retomar con un código</button></div>
-    <p class="note" id="msg1" role="status" style="margin:0"></p>
-    <div id="loadbox" hidden><textarea id="resume" placeholder="Pega aquí tu código" aria-label="Código para retomar"></textarea><div class="row" style="margin-top:8px"><button id="resumebtn">Cargar respuestas</button></div></div>
+    <div class="code" x-text="codigo"></div>
+    <div class="row">
+      <button @click="descargar('respuestas', 'sobre')" :disabled="generando">Descargar PDF</button>
+      <button class="ghost" @click="copiar(codigo, 'sobre')">Copiar código</button>
+      <button class="ghost" x-show="!Pdf.enClaude" @click="imprimir('respuestas')">Imprimir</button>
+      <button class="ghost" @click="retomarAbierto = !retomarAbierto">Retomar con un código</button>
+    </div>
+    <p class="note" role="status" style="margin:0" x-text="msg.sobre"></p>
+    <div x-show="retomarAbierto">
+      <textarea x-model="textoRetomar" placeholder="Pega aquí tu código" aria-label="Código para retomar"></textarea>
+      <div class="row" style="margin-top:8px"><button @click="retomar()">Cargar respuestas</button></div>
+    </div>
   </div>
 </section>
 
-<section class="view" id="v-evaluar">
+<!-- ================= 2 · Evaluar ================= -->
+<section class="view" :class="{ on: vista === 'evaluar' }">
   <h2>Abre el sobre</h2>
   <p>Pega el código de tu PDF. Para cada pregunta marca lo que de verdad pasó, consultando la fuente oficial indicada. Si alguien ya lo ha hecho, puede pasarte su <b>código de resultados</b> y te ahorras buscar.</p>
-  <textarea id="evcode" placeholder="Tu código (empieza por 1)" aria-label="Tu código"></textarea>
-  <div class="row" style="margin-top:8px"><button id="evload">Cargar mis respuestas</button><span class="note" id="msg2" role="status"></span></div>
-  <div id="evwrap" hidden>
-    <div class="endbox">
-      <h3>Código de resultados (compartible)</h3>
-      <div class="code" id="rcode"></div>
-      <div class="row"><button class="ghost" id="copy2">Copiar código de resultados</button><button class="ghost" id="rtoggle">Pegar resultados de otra persona</button></div>
-      <div id="rbox" hidden><textarea id="rin" placeholder="Código de resultados (empieza por R1)" aria-label="Código de resultados"></textarea><div class="row" style="margin-top:8px"><button id="rload">Aplicar resultados</button></div></div>
-    </div>
-    <div class="res" id="results"></div>
-    <div id="evqs"></div>
-    <div class="row" style="margin-top:24px"><button id="pdf3">Descargar la evaluación (PDF)</button><button class="ghost" id="print3">Imprimir</button></div>
-    <p class="note" id="msg3" role="status"></p>
+  <textarea x-model="textoEvaluar" placeholder="Tu código (empieza por un número)" aria-label="Tu código"></textarea>
+  <div class="row" style="margin-top:8px">
+    <button @click="cargarEvaluacion()">Cargar mis respuestas</button>
+    <span class="note" role="status" x-text="msg.evaluar"></span>
   </div>
+
+  <template x-if="ev">
+    <div>
+      <div class="endbox">
+        <h3>Código de resultados (compartible)</h3>
+        <div class="code" x-text="codigoResultados"></div>
+        <div class="row">
+          <button class="ghost" @click="copiar(codigoResultados, 'evaluar')">Copiar código de resultados</button>
+          <button class="ghost" @click="ajenosAbierto = !ajenosAbierto">Pegar resultados de otra persona</button>
+        </div>
+        <div x-show="ajenosAbierto">
+          <textarea x-model="textoAjenos" placeholder="Código de resultados (empieza por R)" aria-label="Código de resultados"></textarea>
+          <div class="row" style="margin-top:8px"><button @click="aplicarResultadosAjenos()">Aplicar resultados</button></div>
+        </div>
+      </div>
+
+      <!-- Resultados: se recalculan al marcar cada pregunta -->
+      <div class="res">
+        <p class="note" x-show="!stats.todo.n">Marca qué pasó en cada pregunta y aquí aparecerán tus resultados.</p>
+        <template x-if="stats.todo.n">
+          <div class="res" style="margin-top:0">
+            <h2>Tus resultados</h2>
+            <div class="kpis">
+              <div class="kpi"><b x-text="pct(stats.todo.acierto)"></b><span x-text="`aciertos (${stats.todo.n} preguntas)`"></span></div>
+              <div class="kpi"><b x-text="decimal(stats.todo.brier)"></b><span>Brier (0 perfecto · 0,25 = azar)</span></div>
+              <div class="kpi"><b x-text="pct(stats.todo.seguridad)"></b><span>seguridad media</span></div>
+            </div>
+            <p class="verdict" x-text="stats.veredicto + ' ' + stats.calibracion"></p>
+            <div>
+              <h3>Aciertos según lo que sentías</h3>
+              <p class="note">La barra es tu tasa de acierto; la marca ámbar, tu seguridad media. Si la marca va muy por delante de la barra, te fiaste demasiado.</p>
+              <template x-for="g in barras(stats.porValoracion)" :key="g.etiqueta">
+                <div class="hb"><span x-text="g.etiqueta"></span><div class="tr"><i :style="`width:${g.acierto * 100}%`"></i><u :style="`left:calc(${g.seguridad * 100}% - 1px)`"></u></div><em x-text="`${pct(g.acierto)} · n=${g.n}`"></em></div>
+              </template>
+            </div>
+            <div>
+              <h3>Calibración</h3>
+              <template x-for="g in barras(stats.porSeguridad)" :key="g.etiqueta">
+                <div class="hb"><span x-text="g.etiqueta"></span><div class="tr"><i :style="`width:${g.acierto * 100}%`"></i><u :style="`left:calc(${g.seguridad * 100}% - 1px)`"></u></div><em x-text="`${pct(g.acierto)} · n=${g.n}`"></em></div>
+              </template>
+            </div>
+            <div>
+              <h3>Según de dónde salía tu idea</h3>
+              <p class="note" x-show="!barras(stats.porOrigen).length">No indicaste fuentes.</p>
+              <template x-for="g in barras(stats.porOrigen)" :key="g.etiqueta">
+                <div class="hb"><span x-text="g.etiqueta"></span><div class="tr"><i :style="`width:${g.acierto * 100}%`"></i><u :style="`left:calc(${g.seguridad * 100}% - 1px)`"></u></div><em x-text="`${pct(g.acierto)} · n=${g.n}`"></em></div>
+              </template>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <!-- Qué pasó en cada pregunta -->
+      <template x-for="(bloque, b) in ev.edicion.bloques" :key="bloque.id">
+        <div class="block">
+          <header><h2 x-text="bloque.titulo"></h2><p x-text="'Tu idea salía de: ' + C.textoOrigen(ev.estado, b)"></p></header>
+          <template x-for="p in bloque.lista" :key="p.indice">
+            <div class="q">
+              <div class="n" x-text="'Pregunta ' + (p.indice + 1)"></div>
+              <h3 x-text="p.texto"></h3>
+              <div class="base">
+                <template x-if="ev.estado.respuestas[p.indice].opcion < 0"><i>No respondiste</i></template>
+                <template x-if="ev.estado.respuestas[p.indice].opcion >= 0"><span>Dijiste: <b x-text="C.textoRespuesta(p, ev.estado.respuestas[p.indice])"></b></span></template>
+              </div>
+              <span class="note">¿Qué pasó?</span>
+              <div class="opts small">
+                <template x-for="(opcion, j) in p.opciones">
+                  <label><input type="radio" :name="'r' + p.indice" :value="j" x-model.number="resultados[p.indice]"><span x-text="opcion"></span></label>
+                </template>
+                <label><input type="radio" :name="'r' + p.indice" value="-2" x-model.number="resultados[p.indice]">No se puede saber</label>
+              </div>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <div class="row" style="margin-top:24px">
+        <button @click="descargar('evaluacion', 'evaluacion')" :disabled="generando">Descargar la evaluación (PDF)</button>
+        <button class="ghost" x-show="!Pdf.enClaude" @click="imprimir('evaluacion')">Imprimir</button>
+      </div>
+      <p class="note" role="status" x-text="msg.evaluacion"></p>
+    </div>
+  </template>
 </section>
 
-<section class="view how" id="v-como">
+<!-- ================= Cómo funciona ================= -->
+<section class="view how" :class="{ on: vista === 'como' }">
   <h2>Para qué sirve esto</h2>
   <p>No es una porra ni una encuesta. Es un espejo. Cuando llega un Gobierno nuevo, unos esperan que lo arregle todo y otros temen que lo rompa todo. Pocos dejan por escrito qué esperaban exactamente, así que nadie se entera de si acertó.</p>
   <p>Aquí anotas, con cifras, qué crees que pasará con el paro, la vivienda, la inmigración, los derechos o la estabilidad del propio Gobierno. Y, en cada caso, si eso te ilusiona o te asusta. Al final de la legislatura comparas con los datos oficiales.</p>
@@ -184,362 +291,81 @@ textarea{min-height:96px;font-family:ui-monospace,Menlo,monospace;font-size:15px
 </main>
 </div>
 
-<div id="report" class="rp"></div>
-<div id="report2" class="rp"></div>
+<!-- ================= Informes para imprimir (plan B si no carga jsPDF) ================= -->
+<div id="report" class="rp">
+  <template x-if="imprimiendo === 'respuestas'">
+    <div>
+      <h1>Cápsula 2026 · Lo que espero y lo que temo del próximo Gobierno</h1>
+      <p>Sobre cerrado tras las elecciones generales del 29 de noviembre de 2026. Ábrase al final de la legislatura.</p>
+      <div class="meta"><template x-for="l in C.lineasPerfil(estado, alias)"><p x-text="l"></p></template></div>
+      <template x-for="(bloque, b) in edicion.bloques" :key="bloque.id">
+        <div>
+          <h2 x-text="bloque.titulo"></h2>
+          <p><b>Mi idea sale sobre todo de:</b> <span x-text="C.textoOrigen(estado, b)"></span></p>
+          <table>
+            <thead><tr><th style="width:4%">#</th><th style="width:40%">Pregunta y punto de partida</th><th style="width:22%">Mi predicción</th><th style="width:8%">Seguridad</th><th style="width:8%">Para mí</th><th style="width:18%">Lo que pasó</th></tr></thead>
+            <tbody>
+              <template x-for="p in bloque.lista" :key="p.indice">
+                <tr>
+                  <td x-text="p.indice + 1"></td>
+                  <td><span x-text="p.texto"></span><template x-if="p.base"><span><br><small x-text="'Partida: ' + p.base"></small></span></template></td>
+                  <td x-text="estado.respuestas[p.indice].opcion < 0 ? '(sin responder)' : p.opciones[estado.respuestas[p.indice].opcion]"></td>
+                  <td x-text="C.textoSeguridad(estado.respuestas[p.indice])"></td>
+                  <td x-text="C.textoValoracion(estado.respuestas[p.indice])"></td>
+                  <td><span class="box"></span>Acerté<br><span class="box"></span>Fallé<br><span class="box"></span>No se sabe</td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+      <h2>Código para cargar estas respuestas</h2>
+      <p>Guárdalo. Al final de la legislatura pégalo en la pestaña «Evaluar al final» de esta misma web.</p>
+      <p class="code" x-text="codigo"></p>
+      <h2>Si lo evalúas a mano</h2>
+      <p>1) Marca «Acerté» o «Fallé» con los datos oficiales. 2) Aciertos ÷ preguntas evaluadas = tu tasa de acierto. 3) Compara la tasa de acierto de las filas marcadas «Esperanza» con la de las marcadas «Miedo». 4) Compara tu seguridad media con tu tasa real: si la seguridad es mucho mayor, pecaste de exceso de confianza.</p>
+    </div>
+  </template>
+</div>
 
-<script>
-{
-const CONF=[50,60,70,80,90,99], CC='567890';
-const VAL=[['E','Esperanza','h'],['M','Miedo','f'],['N','Me da igual','']];
-const VOTOS=['PP','PSOE','Vox','Frente Amplio','Podemos','Otro partido','Blanco o nulo','No voté','Prefiero no decirlo'];
-const FEEL=['Mucho miedo','Bastante miedo','Algo de miedo','Ni una cosa ni otra','Algo de esperanza','Bastante esperanza','Mucha esperanza'];
-const FUENTES=['Televisión','Radio','Prensa (papel o web)','Redes sociales','YouTube o pódcast','WhatsApp o Telegram','Conversaciones'];
-const SRC=['Medios que suelo seguir','Medios con los que no coincido','Redes sociales','Conversaciones','Datos oficiales o estudios','Intuición o experiencia'];
-const REAL=['Pierde más de 10 puntos frente al IPC','Pierde entre 3 y 10 puntos','Va a la par del IPC (± 3 puntos)','Gana entre 3 y 10 puntos','Gana más de 10 puntos'];
-const S=[
-{id:'gob',t:'El Gobierno: fórmula y estabilidad',d:'Se resuelve pronto: la primera prueba de tu olfato.',q:[
-['¿Qué fórmula tendrá el Gobierno que salga de la investidura?',['Coalición PP–Vox, con ministros de Vox','Gobierno solo del PP con acuerdo de legislatura con Vox','Gobierno solo del PP investido con la abstención del PSOE','No hay investidura: se repiten las elecciones'],'29N: PP 134 escaños (con UPN), PSOE 116, Vox 52. PP + Vox = 186; la mayoría absoluta es 176.'],
-['¿Santiago Abascal formará parte del Consejo de Ministros en algún momento de la legislatura?',['Sí, desde el primer día','Sí, pero se incorpora más tarde','No'],'Tras el 29N se habla de una vicepresidencia para Vox que podría no ocupar Abascal.'],
-['¿Cuántos ministerios tendrá Vox en el primer Gobierno?',['Ninguno','1 o 2','3 o 4','5 o más'],'La prensa especula con 3 o 4 de unos 15 ministerios (1 dic. 2026).'],
-['¿Cuándo será investido el nuevo presidente?',['Antes del 31 de enero de 2027','En febrero o marzo de 2027','Después de marzo de 2027','No habrá investidura'],'El PP apunta a mediados de enero de 2027.'],
-['Si hay acuerdo PP–Vox, ¿cuánto durará?',['Se rompe en el primer año','Se rompe en el segundo o tercer año','Dura toda la legislatura','No llegó a haber acuerdo formal'],'Los gobiernos autonómicos PP–Vox de 2023 se rompieron en 2024; en 2026 se reeditaron en Extremadura, Aragón, Castilla y León y Andalucía.'],
-['¿Cuándo serán las siguientes elecciones generales?',['Antes de 2029','En 2029','En 2030 (fin ordinario de la legislatura)'],'La legislatura que empieza tras el 29N vence a finales de 2030.'],
-['¿Cuántos Presupuestos Generales nuevos aprobará el Congreso en la legislatura?',['Ninguno','1','2 o 3','4'],''],
-['¿Quién será presidente del Gobierno al acabar la legislatura?',['Alberto Núñez Feijóo','Otra persona del PP','Alguien de otro partido'],'']]},
-{id:'eco',t:'Economía y empleo',d:'Cifras del INE, el Banco de España y el BOE.',q:[
-['Tasa de paro (EPA) al final de la legislatura',['Menos del 8 %','8 – 9,5 %','9,5 – 11 %','11 – 12,5 %','Más del 12,5 %'],'10,18 % (EPA, 3.er trimestre 2026, INE).'],
-['Personas ocupadas (EPA) al final',['Menos de 21,5 millones','21,5 – 22,5 millones','22,5 – 23,5 millones','23,5 – 24,5 millones','Más de 24,5 millones'],'22,85 millones, récord (EPA, 3.er trimestre 2026).'],
-['Crecimiento medio anual del PIB entre 2027 y 2030',['Menos del 1 % (incluida una recesión)','1 – 2 %','2 – 3 %','3 – 4 %','Más del 4 %'],'2026: +2,6 % previsto (Banco de España, oct. 2026); eurozona: +0,9 %.'],
-['Inflación (IPC interanual) en el último dato antes de las elecciones',['Menos del 2 %','2 – 4 %','4 – 6 %','6 – 8 %','Más del 8 %'],'4,9 % en octubre de 2026 (INE), empujada por la energía.'],
-['Deuda pública sobre el PIB al final',['Menos del 91 %','91 – 97 %','97 – 103 %','103 – 109 %','Más del 109 %'],'100,3 % (septiembre 2026, Banco de España).'],
-['Déficit público del último año completo',['Menos del 1 % del PIB (o superávit)','1 – 2 %','2 – 3 %','3 – 4 %','Más del 4 %'],'2,6 % previsto para 2026 (Banco de España).'],
-['Subida del salario mínimo entre 2026 y el último año de la legislatura, comparada con la del IPC en el mismo periodo',REAL,'1.221 €/mes en 14 pagas (2026); ha subido un 66 % desde 2018. Con un IPC del 3 % anual, congelarlo cuatro años supondría perder unos 12 puntos y subirlo un 5 % al año, ganar unos 8. Para evaluarlo, compara la subida total del SMI con la calculadora de IPC del INE.'],
-['¿Se bajará la tarifa estatal del IRPF de forma general (no solo con deducciones)?',['Sí, para todos los tramos','Sí, solo para rentas bajas y medias','No'],'PP y Vox llevaban rebajas del IRPF en sus programas del 29N.'],
-['¿Existirá al final un impuesto estatal específico sobre grandes patrimonios?',['Sí','No'],''],
-['¿Será la jornada laboral máxima legal inferior a 40 horas semanales?',['Sí','No'],'40 horas semanales desde 1983.'],
-['Tasa de temporalidad de los asalariados (EPA) al final',['Menos del 12 %','12 – 14 %','14 – 17 %','17 – 19 %','Más del 19 %'],'15,4 % (EPA, 3.er trimestre 2026); 14,9 % sin el efecto estacional, el mínimo histórico (BBVA Research a partir del INE).'],
-['¿Qué pasará con la reforma laboral de 2021?',['Se deroga','Se reforma en algo importante (contratación, despido o convenios)','Ajustes menores o sigue igual'],'Vox propone derogarla. Feijóo dijo en 2023 que no la derogaría y haría «los ajustes que se acuerden con los agentes sociales».'],
-['¿Seguirá siendo obligatorio el registro diario de la jornada laboral?',['Sí','No'],'Obligatorio desde 2019. Vox propone suprimir la obligación en su programa de desregulación de junio de 2026.']]},
-{id:'pen',t:'Pensiones',d:'Datos de la Seguridad Social.',q:[
-['Subida de la pensión media de jubilación entre agosto de 2026 y el final, comparada con la del IPC en el mismo periodo',REAL,'1.574,9 €/mes (agosto 2026). La media suele crecer algo más que el IPC porque las pensiones nuevas son más altas que las que se extinguen.'],
-['¿Cómo se revalorizarán las pensiones?',['Con el IPC todos los años','Por debajo del IPC algún año','Cambia la ley y dejan de ir ligadas al IPC'],'La ley vigente las liga al IPC medio; el PP promete mantenerlo.'],
-['¿Se aprobará una reforma que endurezca el acceso a la pensión (más edad o más años de cómputo)?',['Sí','No'],'La edad ordinaria llega a 67 años en 2027 por la reforma de 2011.']]},
-{id:'soc',t:'Pobreza y protección social',d:'Datos del INE, la Seguridad Social y Derechos Sociales.',q:[
-['Población en riesgo de pobreza o exclusión social (tasa AROPE) en el último dato',['Menos del 22 %','22 – 24 %','24 – 27,5 %','27,5 – 29,5 %','Más del 29,5 %'],'25,7 % en 2025, mínimo de la serie; 33,9 % entre los menores de 16 años (Encuesta de Condiciones de Vida, INE).'],
-['Personas que cobran el Ingreso Mínimo Vital, o la prestación que lo sustituya, al final',['Menos de 1,8 millones','1,8 – 2,3 millones','2,3 – 3,1 millones','3,1 – 3,6 millones','Más de 3,6 millones'],'2.682.646 personas en 879.225 hogares (julio 2026); el 41 % son menores. El PP propone integrarlo con los subsidios en una «renta de activación» que se pierde al rechazar empleos sin causa de forma reiterada.'],
-['Personas en lista de espera de la dependencia al final',['Menos de 90.000','90.000 – 120.000','120.000 – 165.000','165.000 – 195.000','Más de 195.000'],'142.887 en junio de 2026, mínimo histórico y un 21 % menos en un año; eran 311.445 a finales de 2020 (Derechos Sociales).']]},
-{id:'viv',t:'Vivienda',d:'El asunto que precipitó el adelanto electoral.',q:[
-['Precio medio de la vivienda usada (idealista) al final',['Menos de 2.000 €/m² (cae más del 30 %)','2.000 – 2.550 €/m² (cae entre el 10 y el 30 %)','2.550 – 3.100 €/m² (± 10 %)','3.100 – 3.650 €/m² (sube entre el 10 y el 30 %)','Más de 3.650 €/m² (sube más del 30 %)'],'2.823 €/m², +15,8 % en un año (idealista, junio 2026).'],
-['Precio medio del alquiler (idealista) al final',['Menos de 11 €/m²','11 – 14 €/m²','14 – 16,5 €/m²','16,5 – 19,5 €/m²','Más de 19,5 €/m²'],'15,3 €/m², récord (idealista, junio–julio 2026).'],
-['¿Qué pasará con la Ley de Vivienda de 2023?',['Se deroga entera','Se reforma: desaparecen zonas tensionadas e índices de precios','Sigue como está'],'El PP prometía derogarla, incluidas las zonas tensionadas y los índices de precios.'],
-['Viviendas iniciadas en toda la legislatura',['Menos de 350.000','350.000 – 475.000','475.000 – 675.000','675.000 – 800.000','Más de 800.000'],'137.330 en 2025, el mayor dato en 16 años (Ministerio de Vivienda). A ese ritmo, unas 550.000–600.000 en cuatro años; el PP prometía un millón.'],
-['¿Habrá una ley que permita desalojar una vivienda ocupada en 48 horas o menos?',['Sí, aprobada y aplicándose','Aprobada, pero frenada por los tribunales','No'],'Medida antiokupación de los programas de PP y Vox.'],
-['Desahucios (lanzamientos practicados) en el último año completo',['Menos de 15.000','15.000 – 20.000','20.000 – 30.000','30.000 – 35.000','Más de 35.000'],'25.540 en 2025, un 11 % menos que en 2024 (27.564); en el primer trimestre de 2026, 4.005, un 45 % menos (CGPJ). Incluyen locales y viviendas que no son la residencia habitual.'],
-['Tasa de emancipación de los jóvenes de 16 a 29 años al final',['Menos del 11 %','11 – 13 %','13 – 16 %','16 – 18 %','Más del 18 %'],'14,5 % en 2025, el peor dato de la serie; edad media de emancipación: 30,2 años (Observatorio de Emancipación del Consejo de la Juventud).']]},
-{id:'inm',t:'Inmigración',d:'Datos de Interior, INE e Inclusión.',q:[
-['Llegadas irregulares en el último año completo de la legislatura',['Menos de 25.000','25.000 – 38.000','38.000 – 60.000','60.000 – 90.000','Más de 90.000'],'44.238 hasta el 15 nov. 2026 (+39,4 %); unas 48.000 al cierre del año a ese ritmo, y unas 36.000 en 2025 (Interior). Son en torno al 6 % de las entradas de extranjeros.'],
-['Población nacida en el extranjero, en % del total, al final',['Menos del 18 %','18 – 19,5 %','19,5 – 21 %','21 – 22,5 %','Más del 22,5 %'],'20,3 % en enero de 2026: más de 10 millones de personas.'],
-['¿Qué pasará con los permisos de la regularización extraordinaria de 2026?',['Se renuevan con normalidad','Se endurece la renovación y una parte los pierde','Se anulan de forma general'],'1.174.978 solicitudes; los permisos son de un año.'],
-['¿Habrá una norma estatal de «prioridad nacional» en ayudas o vivienda?',['Sí, y se aplica','Se aprueba, pero la anulan los tribunales','No'],'Ya se aplica en Extremadura, Aragón, Castilla y León y Andalucía; el PP la incluyó en su programa del 29N.'],
-['¿Se endurecerá el acceso a la nacionalidad española?',['Sí','No'],'Propuesta del programa del PP.'],
-['¿Lanzará el Gobierno un programa presentado como de «remigración»?',['Sí','No'],'La remigración es uno de los tres ejes del programa de Vox.']]},
-{id:'vg',t:'Violencia de género e igualdad',d:'Datos de Igualdad, del Observatorio del CGPJ y de la Fiscalía.',q:[
-['Mujeres asesinadas por su pareja o expareja en el último año completo',['Menos de 36','36 – 44','44 – 52','52 – 60','Más de 60'],'47 en 2025 y 49 en 2024; 45 en 2026 hasta el 16 de noviembre (Ministerio de Igualdad).'],
-['Denuncias por violencia de género en los juzgados en el último año completo',['Menos de 165.000','165.000 – 185.000','185.000 – 225.000','225.000 – 245.000','Más de 245.000'],'204.342 en 2025, unas 560 al día (Observatorio del CGPJ). Desde octubre de 2025 incluyen también la violencia sexual fuera de la pareja.'],
-['Porcentaje de sentencias condenatorias en violencia de género en el último año',['Menos del 72 %','72 – 78 %','78 – 86 %','86 – 92 %','Más del 92 %'],'82,36 % en 2025: 50.190 condenas y 10.752 absoluciones (Observatorio del CGPJ).'],
-['Causas por denuncia falsa en violencia de género que recoge la Memoria de la Fiscalía para el último año',['Ninguna, 1 o 2','3 o 4','5 a 8','9 a 15','Más de 15'],'6 en 2025, 17 en 2024 y 12 en 2023; 1 condena firme en 2025. De 2009 a 2025: 191 condenas sobre 2.655.581 denuncias (0,007 %).'],
-['¿Creará el Gobierno una estadística oficial de denuncias falsas con un criterio más amplio que la condena por ese delito?',['Sí','No'],'Hoy solo consta como falsa la denuncia con condena por ese delito. En 2025, el 17,6 % de las sentencias por violencia de género fueron absolutorias.'],
-['¿Qué pasará con la Ley de Violencia de Género de 2004?',['Se sustituye por una ley de «violencia intrafamiliar»','Se reforma sin cambiar su enfoque','Sigue igual'],'Sustituirla es propuesta de Vox; Feijóo situó la igualdad de género entre sus líneas rojas.'],
-['¿Existirá un Ministerio de Igualdad?',['Sí, como ministerio propio','Integrado en otro ministerio','Desaparece por completo'],'']]},
-{id:'san',t:'Sanidad',d:'Datos del Ministerio de Sanidad.',q:[
-['Tiempo medio de espera para una operación no urgente al final',['Menos de 90 días','90 – 110 días','110 – 130 días','130 – 150 días','Más de 150 días'],'122 días (diciembre 2025).'],
-['Pacientes en lista de espera quirúrgica al final',['Menos de 700.000','700.000 – 800.000','800.000 – 900.000','900.000 – 1 millón','Más de 1 millón'],'853.740, récord (diciembre 2025).'],
-['¿Se restringirá la sanidad pública a inmigrantes en situación irregular (salvo urgencias)?',['Sí','No'],'Se restringió en 2012 y se recuperó en 2018.']]},
-{id:'abo',t:'Aborto y eutanasia',d:'Datos del Ministerio de Sanidad.',q:[
-['Interrupciones voluntarias del embarazo en el último año con datos',['Menos de 90.000','90.000 – 100.000','100.000 – 112.000','112.000 – 122.000','Más de 122.000'],'106.172 en 2024, un 3 % más que en 2023; 12,36 por cada 1.000 mujeres de 15 a 44 años (Sanidad).'],
-['Porcentaje de abortos hechos en centros públicos en el último año con datos',['Menos del 13 %','13 – 18 %','18 – 25 %','25 – 30 %','Más del 30 %'],'21,25 % en 2024. Cantabria, Galicia, La Rioja y Navarra superan el 74 %; en 11 comunidades y ciudades autónomas no llega al 10 %.'],
-['¿Qué pasará con la ley del aborto?',['Sin cambios','Cambio menor (p. ej., permiso paterno a los 16–17 años)','Se restringen supuestos o plazos'],'Feijóo planteó revisar el caso de las menores; su programa no lo recoge.'],
-['¿Se incluirá el aborto en la Constitución?',['Sí','No'],'El Gobierno de Sánchez llevó al Congreso en abril de 2026 una reforma del artículo 43. Necesita tres quintos de cada cámara y decayó al disolverse las Cortes.'],
-['¿Se obligará en toda España a ofrecer escuchar el latido fetal o una ecografía 4D antes de abortar?',['Sí','No'],'Vox lo anunció en Castilla y León en 2023, pero no llegó a aplicarse.'],
-['¿Qué pasará con la ley de eutanasia?',['Se mantiene igual','Se restringe','Se deroga'],'Vigente desde 2021; Feijóo admitió en campaña una posible derogación.']]},
-{id:'lgt',t:'Derechos LGTBI',d:'Leyes y agresiones. Datos de Interior e ILGA-Europe.',q:[
-['Delitos e incidentes de odio por orientación sexual o identidad de género en el último año con datos',['Menos de 430','430 – 510','510 – 630','630 – 710','Más de 710'],'571 en 2025 y 528 en 2024 (informe de delitos de odio de Interior). Son los casos conocidos: muchos no se denuncian.'],
-['Puntuación de España en el Rainbow Map de ILGA-Europe al final',['Menos del 79 %','79 – 85 %','85 – 93 %','93 – 97 %','Más del 97 %'],'89 % en mayo de 2026: España es 1.ª de 49 países por primera vez. Mide leyes y políticas, no la vida diaria.'],
-['¿Qué pasará con la Ley Trans?',['Se mantiene','Se reforma (p. ej., requisitos para el cambio registral)','Se deroga'],'Ley 4/2023: cambio registral por autodeterminación desde los 16 años. El PP propone revisarla.'],
-['¿Seguirá vigente el matrimonio entre personas del mismo sexo tal como está?',['Sí','No, se modifica o restringe'],'Vigente desde 2005 y avalado por el Constitucional en 2012; Feijóo situó los derechos LGTBI entre sus líneas rojas.'],
-['¿Seguirán prohibidas y sancionadas las terapias de conversión?',['Sí','No'],'Prohibidas por la Ley 4/2023, con multas de hasta 150.000 €.'],
-['¿Habrá una norma estatal que permita a las familias sacar a sus hijos de las charlas sobre diversidad sexual o educación afectivo-sexual («pin parental»)?',['Sí','No'],'Vox la impulsó en Murcia en 2019–2020; la ley educativa vigente incluye la educación afectivo-sexual.']]},
-{id:'inc',t:'Incendios forestales',d:'Datos del sistema europeo EFFIS y del MITECO.',q:[
-['Superficie quemada en España en el peor año de la legislatura (EFFIS)',['Menos de 150.000 ha','150.000 – 250.000 ha','250.000 – 350.000 ha','350.000 – 450.000 ha','Más de 450.000 ha'],'2026: 301.560 ha entre enero y octubre (EFFIS), el 43 % de lo quemado en la UE. 2025: casi 355.000 ha forestales (MITECO), el peor año desde 1994.'],
-['¿Cuántos años de la legislatura (2027–2030) superarán las 100.000 ha quemadas (EFFIS)?',['Ninguno','1','2','3','Los 4'],'La media de 2006 a 2024 ronda las 100.000 ha al año; 2024 se quedó en unas 50.000, pero 2025 y 2026 la triplicaron.'],
-['¿Se aprobará una reforma de la Ley de Montes de 2003 centrada en la prevención y la gestión activa del monte?',['Sí','No'],'Está en el plan de incendios del PP de agosto de 2025 y en las 50 medidas que PP y Vox llevaron al Congreso en julio de 2026.'],
-['¿Firmarán PP y PSOE un pacto de Estado contra los incendios forestales?',['Sí','No'],'Sánchez lo propuso tras los incendios de 2025; PP y Vox lo rechazaron en julio de 2026.']]},
-{id:'cli',t:'Clima y energía',d:'Datos de Red Eléctrica y del MITECO.',q:[
-['Porcentaje de la electricidad generada con renovables en el último año completo',['Menos del 48 %','48 – 52 %','52 – 59 %','59 – 63 %','Más del 63 %'],'55,5 % en 2025 y 56,8 % en 2024 (Red Eléctrica). Con el autoconsumo, 56,6 % en 2025.'],
-['Emisiones brutas de gases de efecto invernadero en el último año con datos',['Menos de 240 Mt','240 – 255 Mt','255 – 285 Mt','285 – 300 Mt','Más de 300 Mt'],'270,7 millones de toneladas de CO₂ equivalente en 2025, un 1,1 % más que en 2024 y un 4,8 % menos que en 1990 (avance del inventario, MITECO). El plan vigente apunta a un 32 % menos que en 1990 en 2030.'],
-['¿Qué pasará con la Ley de Cambio Climático de 2021?',['Se deroga','Se reforma rebajando objetivos o plazos','Sigue igual o se refuerza'],'Vox propone derogarla. El PP propone «revisar los ritmos de cada sector» y reformular el plan de energía y clima con «neutralidad tecnológica».'],
-['¿Se eliminará el calendario de cierre de las centrales nucleares?',['Sí','No (aunque se prorrogue alguna central)'],'El Gobierno prorrogó Almaraz hasta junio de 2030 en agosto de 2026; Ascó I y Cofrentes cierran en 2030 según el calendario. El PP propone eliminar el calendario de las cinco centrales.']]},
-{id:'ter',t:'Cataluña y modelo territorial',d:'',q:[
-['¿Qué pasará con la Ley de Amnistía?',['Se deroga','Sigue vigente'],'El PP prometía derogarla.'],
-['¿Volverá el delito de sedición al Código Penal?',['Sí','No'],'Se suprimió en 2023; PP y Vox prometen recuperarlo.'],
-['¿Se aplicará el artículo 155 en Cataluña?',['Sí','No'],'Vox defendía una intervención «sostenida»; Feijóo la rechazó.'],
-['¿Volverá al Estado alguna competencia autonómica importante (educación, sanidad, prisiones…)?',['Sí','No'],'Vox defiende recentralizar; Feijóo situó la España autonómica entre sus líneas rojas.'],
-['¿Se ilegalizará algún partido político?',['Sí','No'],'El programa de Vox propone ilegalizar partidos que «atenten contra la unidad de España».']]},
-{id:'ins',t:'Instituciones, seguridad y defensa',d:'',q:[
-['Tasa de criminalidad convencional (delitos por 1.000 habitantes) al final',['Menos de 37','37 – 39','39 – 42','42 – 44','Más de 44'],'40,5 en el primer semestre de 2026, en la banda baja de la serie (Interior). Solo recoge los hechos conocidos: muchos no se denuncian.'],
-['Gasto en defensa sobre el PIB en el último año',['Menos del 1,5 %','1,5 – 1,9 %','1,9 – 2,3 %','2,3 – 2,7 %','Más del 2,7 %'],'2–2,1 % en 2026; la OTAN pide el 3,5 % (más 1,5 % en seguridad).'],
-['¿Se reformará la elección del CGPJ para que los jueces elijan a la mayoría de sus vocales?',['Sí','No'],'Propuesta del programa del PP.'],
-['¿Qué pasará con la Ley de Memoria Democrática?',['Se deroga y se sustituye por una «Ley de Concordia»','Se deroga sin ley alternativa','Sigue vigente'],'Promesa del programa del PP.'],
-['¿Dimitirá o será imputado por corrupción algún ministro de este Gobierno?',['Sí','No'],'En 2026 el Supremo condenó al exministro Ábalos (PSOE) a 24 años; en 2018, la sentencia del caso Gürtel (PP) precipitó la moción de censura contra Rajoy.'],
-['¿Habrá alguna huelga general convocada por CCOO y UGT?',['Sí','No'],'La última fue en 2012.']]},
-{id:'lib',t:'Libertades y acción exterior',d:'Datos de Reporteros Sin Fronteras, Exteriores y la OCDE.',q:[
-['Puesto de España en la Clasificación Mundial de la Libertad de Prensa (RSF) al final',['Del 1.º al 15.º','16.º – 24.º','25.º – 33.º','34.º – 42.º','Peor que el 42.º'],'29.º de 180 en 2026 (75,42 puntos); era 23.º en 2025 (Reporteros Sin Fronteras).'],
-['¿Qué pasará con la Ley de Seguridad Ciudadana de 2015?',['Se endurece','Sigue igual','Se reforma y se suavizan sanciones'],'La reforma que tramitaban el PSOE y sus socios llevaba parada en el Congreso desde 2025 y decayó con la disolución de las Cortes.'],
-['Ayuda Oficial al Desarrollo sobre la renta nacional bruta en el último año con datos',['Menos del 0,15 %','0,15 – 0,22 %','0,22 – 0,32 %','0,32 – 0,40 %','Más del 0,40 %'],'Unos 4.550 millones de euros en 2025, alrededor del 0,27 % de la RNB (Exteriores e INE); la media de los donantes de la OCDE fue el 0,26 %. La Ley 1/2023 fija el 0,7 % para 2030.'],
-['¿Seguirá vigente el embargo de armas a Israel aprobado en 2025?',['Sí','No'],'Real Decreto-ley 10/2025, convalidado por el Congreso el 8 de octubre de 2025 por 178 votos a 169; admite excepciones por «interés nacional».']]},
-{id:'ele',t:'Las siguientes elecciones',d:'El veredicto de las urnas sobre esta legislatura.',q:[
-['Porcentaje de voto de Vox en las siguientes generales',['Menos del 10 %','10 – 14 %','14 – 18 %','18 – 22 %','Más del 22 %'],'16,10 % el 29N.'],
-['Porcentaje de voto del PP en las siguientes generales',['Menos del 25 %','25 – 30 %','30 – 35 %','35 – 40 %','Más del 40 %'],'32,53 % el 29N.'],
-['¿Quién ganará las siguientes generales?',['PP','PSOE','Vox','Otro partido'],'']]}
-];
-const Q=[];S.forEach((s,si)=>s.q.forEach(q=>Q.push({s:si,t:q[0],o:q[1],b:q[2]})));
-const st={voto:-1,ideo:-1,feel:-1,fu:0,src:S.map(()=>-1),a:Q.map(()=>({o:-1,c:-1,v:-1})),date:''};
-const out=Q.map(()=>-1); // -1 sin evaluar, -2 no se puede saber
-let ev=null;
-const $=id=>document.getElementById(id);
-const b36=n=>n.toString(36);
-const radios=(name,list,cls)=>list.map((l,i)=>`<label class="${cls?cls(i):''}"><input type="radio" name="${name}" value="${i}">${l}</label>`).join('');
-
-$('voto').innerHTML=radios('voto',VOTOS);
-$('ideo').innerHTML=radios('ideo',[...Array(11).keys()].map(String));
-$('feel').innerHTML=radios('feel',FEEL,i=>i<3?'f':i>3?'h':'');
-$('fuentes').innerHTML=FUENTES.map((l,i)=>`<label><input type="checkbox" name="fu" value="${i}">${l}</label>`).join('');
-
-let k=0;
-$('qs').innerHTML=S.map((s,si)=>`<div class="block"><header><h2>${s.t}</h2>${s.d?`<p>${s.d}</p>`:''}</header>`+
- s.q.map(()=>{const i=k++,q=Q[i];return `<div class="q" id="q${i}"><div class="n">Pregunta ${i+1} de ${Q.length}</div><h3>${q.t}</h3>${q.b?`<div class="base">Punto de partida: ${q.b}</div>`:''}
- <div class="opts">${radios('o'+i,q.o)}</div>
- <div class="sub"><div><span>¿Cuánta seguridad tienes?</span><div class="opts small">${radios('c'+i,CONF.map(c=>c+' %'))}</div></div>
- <div><span>Si ocurre lo que eliges, para ti es…</span><div class="opts small">${radios('v'+i,VAL.map(v=>v[1]),j=>VAL[j][2])}</div></div></div></div>`}).join('')+
- `<div class="q"><h3 style="font-size:16px">En este bloque, tu idea sale sobre todo de…</h3><div class="opts small">${radios('s'+si,SRC)}</div></div></div>`).join('');
-
-function today(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
-function chk(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%1296;return h.toString(36).padStart(2,'0')}
-function encode(){
- let s='1'+(st.date||today());
- s+=st.voto<0?'-':b36(st.voto);s+=st.ideo<0?'-':b36(st.ideo);s+=st.feel<0?'-':String(st.feel+1);
- s+=st.fu.toString(16).padStart(2,'0');
- s+=st.src.map(x=>x<0?'-':b36(x)).join('');
- s+=st.a.map(a=>(a.o<0?'-':b36(a.o))+(a.c<0?'-':CC[a.c])+(a.v<0?'-':VAL[a.v][0])).join('');
- s+=chk(s);return s.match(/.{1,6}/g).join(' ');
-}
-function decode(raw){
- const s=raw.replace(/\s+/g,'');const need=1+8+5+S.length+Q.length*3+2;
- if(s[0]!=='1'||s.length!==need)throw new Error('El código no tiene el formato esperado.');
- if(chk(s.slice(0,-2))!==s.slice(-2))throw new Error('El código tiene algún carácter mal copiado.');
- const p=x=>x==='-'?-1:parseInt(x,36);let i=9;
- const r={date:s.slice(1,9),voto:p(s[i++]),ideo:p(s[i++]),feel:s[i]==='-'?-1:+s[i]-1,fu:parseInt(s.slice(i+1,i+3),16)};i+=3;
- r.src=S.map(()=>p(s[i++]));
- r.a=Q.map(()=>{const o=p(s[i]),c=s[i+1]==='-'?-1:CC.indexOf(s[i+1]),v=VAL.findIndex(x=>x[0]===s[i+2]);i+=3;return{o,c,v}});
- return r;
-}
-function setRadio(name,v){const e=document.querySelector(`input[name="${name}"][value="${v}"]`);if(e)e.checked=true}
-function applyState(r){
- Object.assign(st,r);document.querySelectorAll('#v-rellenar input[type=radio],#v-rellenar input[type=checkbox]').forEach(e=>e.checked=false);
- setRadio('voto',st.voto);setRadio('ideo',st.ideo);setRadio('feel',st.feel);
- document.querySelectorAll('input[name=fu]').forEach(e=>e.checked=!!(st.fu>>e.value&1));
- st.src.forEach((x,i)=>setRadio('s'+i,x));st.a.forEach((a,i)=>{setRadio('o'+i,a.o);setRadio('c'+i,a.c);setRadio('v'+i,a.v)});refresh();
-}
-function refresh(){
- const n=st.a.filter(a=>a.o>=0).length;
- $('cnt').textContent=`${n} de ${Q.length} respondidas`;$('mi').style.width=(100*n/Q.length)+'%';$('envn').textContent=n+' resp.';
- $('code1').textContent=encode();
-}
-$('v-rellenar').addEventListener('change',e=>{
- const t=e.target,nm=t.name,v=+t.value;
- if(nm==='voto')st.voto=v;else if(nm==='ideo')st.ideo=v;else if(nm==='feel')st.feel=v;
- else if(nm==='fu')st.fu=t.checked?st.fu|1<<v:st.fu&~(1<<v);
- else{const i=+nm.slice(1),c=nm[0];if(c==='o')st.a[i].o=v;else if(c==='c')st.a[i].c=v;else if(c==='v')st.a[i].v=v;else if(c==='s')st.src[i]=v}
- if(!st.date)st.date=today();refresh();
-});
-function copy(text,msgEl){const done=()=>{msgEl.textContent='Copiado.';setTimeout(()=>msgEl.textContent='',2500)};
- try{navigator.clipboard.writeText(text).then(done,()=>{msgEl.textContent='No se pudo copiar: selecciona el código y cópialo a mano.'})}catch(_){msgEl.textContent='Selecciona el código y cópialo a mano.'}}
-$('copy1').onclick=()=>copy($('code1').textContent,$('msg1'));
-$('loadtoggle').onclick=()=>{$('loadbox').hidden=!$('loadbox').hidden};
-$('resumebtn').onclick=()=>{try{applyState(decode($('resume').value));$('msg1').textContent='Respuestas cargadas.'}catch(e){$('msg1').textContent=e.message}};
-
-const fmtDate=d=>d?`${d.slice(6,8)}/${d.slice(4,6)}/${d.slice(0,4)}`:'';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function profileHTML(r,alias){
- const fu=FUENTES.filter((_,i)=>r.fu>>i&1).join(', ')||'—';
- return `<div class="meta"><p><b>Nombre:</b> ${esc(alias||'—')}</p><p><b>Fecha:</b> ${fmtDate(r.date)||'—'}</p><p><b>Voto 29N:</b> ${r.voto<0?'—':VOTOS[r.voto]}</p><p><b>Ideología (0–10):</b> ${r.ideo<0?'—':r.ideo}</p><p><b>Sentimiento:</b> ${r.feel<0?'—':FEEL[r.feel]}</p><p><b>Noticias por:</b> ${fu}</p></div>`;
-}
-function buildReport(){
- if(!st.date)st.date=today();
- let h=`<h1>Cápsula 2026 · Lo que espero y lo que temo del próximo Gobierno</h1><p>Sobre cerrado tras las elecciones generales del 29 de noviembre de 2026. Ábrase al final de la legislatura.</p>${profileHTML(st,$('alias').value)}`;
- S.forEach((s,si)=>{h+=`<h2>${s.t}</h2><p><b>Mi idea sale sobre todo de:</b> ${st.src[si]<0?'—':SRC[st.src[si]]}</p><table><thead><tr><th style="width:4%">#</th><th style="width:40%">Pregunta y punto de partida</th><th style="width:22%">Mi predicción</th><th style="width:8%">Seguridad</th><th style="width:8%">Para mí</th><th style="width:18%">Lo que pasó</th></tr></thead><tbody>`;
-  Q.forEach((q,i)=>{if(q.s!==si)return;const a=st.a[i];
-   h+=`<tr><td>${i+1}</td><td>${q.t}${q.b?`<br><small>Partida: ${q.b}</small>`:''}</td><td>${a.o<0?'(sin responder)':q.o[a.o]}</td><td>${a.c<0?'—':CONF[a.c]+' %'}</td><td>${a.v<0?'—':VAL[a.v][1]}</td><td><span class="box"></span>Acerté<br><span class="box"></span>Fallé<br><span class="box"></span>No se sabe</td></tr>`});
-  h+='</tbody></table>'});
- h+=`<h2>Código para cargar estas respuestas</h2><p>Guárdalo. Al final de la legislatura pégalo en la pestaña «Evaluar al final» de esta misma web.</p><p class="code">${encode()}</p>
- <h2>Si lo evalúas a mano</h2><p>1) Marca «Acerté» o «Fallé» con los datos oficiales. 2) Aciertos ÷ preguntas evaluadas = tu tasa de acierto. 3) Compara la tasa de acierto de las filas marcadas «Esperanza» con la de las marcadas «Miedo». 4) Compara tu seguridad media con tu tasa real: si la seguridad es mucho mayor, pecaste de exceso de confianza.</p>`;
- $('report').innerHTML=h;
-}
-function doPrint(cls){document.body.className=cls;setTimeout(()=>{try{window.print()}catch(_){}},50)}
-$('print1').onclick=()=>{buildReport();doPrint('p1')};
-
-/* ---------- PDF real, generado en el navegador ---------- */
-const LIBS=['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js'];
-let libP=null;
-function loadLibs(){
- if(window.jspdf&&window.jspdf.jsPDF.API.autoTable)return Promise.resolve();
- if(libP)return libP;
- const one=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('lib'));document.head.appendChild(s)});
- libP=one(LIBS[0]).then(()=>one(LIBS[1])).catch(e=>{libP=null;throw e});return libP;
-}
-const inClaude=!!(window.claude&&typeof window.claude.use==='function');
-let DL=null;
-if(inClaude){window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{});document.querySelectorAll('#print1,#print3').forEach(b=>b.hidden=true)}
-async function saveBlob(name,blob,msg){
- if(inClaude){
-  const d=DL||await window.claude.use('downloads').catch(()=>null);
-  if(!d){msg.textContent='Esta vista no permite descargar archivos: abre la página en el navegador de un ordenador.';return}
-  try{await d.save({filename:name,data:blob});msg.textContent='PDF guardado.'}
-  catch(e){const c=e&&e.code;msg.textContent=c==='declined'?'Descarga cancelada.':c==='rate_limited'?'Espera un momento y vuelve a intentarlo.':c==='host_unavailable'?'Esta app no puede guardar archivos: abre la página en un navegador.':'No se pudo guardar el PDF.'}
-  return;
- }
- const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);msg.textContent='PDF descargado.';
-}
-function pdfDoc(){const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});return{doc,M:42,W:doc.internal.pageSize.getWidth()-84,H:doc.internal.pageSize.getHeight(),y:48}}
-function ptext(P,txt,o={}){
- const{size=10,bold=false,gap=4,font='helvetica',color=20}=o,d=P.doc;
- d.setFont(font,bold?'bold':'normal');d.setFontSize(size);d.setTextColor(color);
- const L=d.splitTextToSize(String(txt),P.W),lh=size*1.3;
- if(P.y+L.length*lh>P.H-56){d.addPage();P.y=48}
- d.text(L,P.M,P.y+size);P.y+=L.length*lh+gap;
-}
-function ptable(P,head,body,colW){
- P.doc.autoTable({startY:P.y,head:[head],body,margin:{left:P.M,right:P.M,top:48,bottom:56},rowPageBreak:'avoid',
-  styles:{font:'helvetica',fontSize:8,cellPadding:3,valign:'top',textColor:20,lineColor:200,lineWidth:.5,overflow:'linebreak'},
-  headStyles:{fillColor:[27,30,37],textColor:255,fontStyle:'bold'},
-  columnStyles:Object.fromEntries(colW.map((w,i)=>[i,{cellWidth:i===colW.length-1?'auto':w}]))});
- P.y=P.doc.lastAutoTable.finalY+14;
-}
-function pfooter(P,label){const d=P.doc,n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(110);d.text(`${label} · página ${i} de ${n}`,P.M,P.H-28)}}
-function profileLines(r,alias){const fu=FUENTES.filter((_,i)=>r.fu>>i&1).join(', ')||'—';
- return[`Nombre: ${alias||'—'}   ·   Fecha: ${fmtDate(r.date)||'—'}   ·   Voto 29N: ${r.voto<0?'—':VOTOS[r.voto]}`,`Ideología (0–10): ${r.ideo<0?'—':r.ideo}   ·   Sentimiento: ${r.feel<0?'—':FEEL[r.feel]}`,`Noticias por: ${fu}`]}
-function pdfAnswers(){
- if(!st.date)st.date=today();const P=pdfDoc();
- ptext(P,'Cápsula 2026 · Lo que espero y lo que temo del próximo Gobierno',{size:17,bold:true,gap:6});
- ptext(P,'Sobre cerrado tras las elecciones generales del 29 de noviembre de 2026. Ábrase al final de la legislatura.',{gap:8});
- profileLines(st,$('alias').value.trim()).forEach(l=>ptext(P,l,{size:9.5,gap:1}));P.y+=10;
- S.forEach((s,si)=>{
-  if(P.y>P.H-150){P.doc.addPage();P.y=48}
-  ptext(P,s.t,{size:12.5,bold:true,gap:2});
-  ptext(P,'Mi idea sale sobre todo de: '+(st.src[si]<0?'—':SRC[st.src[si]]),{size:8.5,color:90});
-  const rows=[];Q.forEach((q,i)=>{if(q.s!==si)return;const a=st.a[i];
-   rows.push([String(i+1),q.t+(q.b?'\nPartida: '+q.b:''),a.o<0?'(sin responder)':q.o[a.o],a.c<0?'—':CONF[a.c]+' %',a.v<0?'—':VAL[a.v][1],'[   ] Acerté\n[   ] Fallé\n[   ] No se sabe'])});
-  ptable(P,['#','Pregunta y punto de partida','Mi predicción','Seguridad','Para mí','Lo que pasó'],rows,[20,203,107,46,57,75]);
- });
- if(P.y>P.H-220){P.doc.addPage();P.y=48}
- ptext(P,'Código para cargar estas respuestas',{size:12.5,bold:true,gap:2});
- ptext(P,'Guárdalo. Al final de la legislatura pégalo en la pestaña «Evaluar al final» de la misma web.',{size:9.5});
- ptext(P,encode(),{size:11,font:'courier',gap:12});
- ptext(P,'Si lo evalúas a mano',{size:12.5,bold:true,gap:2});
- ['1) Marca «Acerté» o «Fallé» en cada fila con los datos oficiales.','2) Aciertos ÷ preguntas evaluadas = tu tasa de acierto.','3) Compara la tasa de acierto de las filas «Esperanza» con la de las filas «Miedo».','4) Compara tu seguridad media con tu tasa de acierto: si la seguridad es mucho mayor, pecaste de exceso de confianza.'].forEach(l=>ptext(P,l,{size:9.5,gap:2}));
- pfooter(P,'Cápsula 2026');return P.doc.output('blob');
-}
-function pdfEval(){
- const P=pdfDoc(),R=stats(),f=g=>g.n?[String(g.n),pct(g.hit),pct(g.conf),g.brier.toFixed(2).replace('.',',')]:null;
- ptext(P,'Cápsula 2026 · Evaluación',{size:17,bold:true,gap:6});
- ptext(P,`Respuestas del ${fmtDate(ev.date)} contrastadas el ${fmtDate(today())}.`,{gap:6});
- profileLines(ev,'').slice(0).forEach(l=>ptext(P,l.replace(/^Nombre: —\s+·\s+/,''),{size:9.5,gap:1}));P.y+=10;
- if(R.all.n){
-  ptext(P,`Aciertos: ${pct(R.all.hit)} de ${R.all.n} preguntas · Seguridad media: ${pct(R.all.conf)} · Brier: ${R.all.brier.toFixed(2).replace('.',',')} (0 perfecto; 0,25 = azar)`,{size:10.5,bold:true,gap:6});
-  ptext(P,R.verdict+' '+R.cal,{size:10.5,gap:10});
-  const rows=[];const add=(lab,g)=>{const r=f(g);if(r)rows.push([lab,...r])};
-  add('Esperanza',R.E);add('Miedo',R.M);add('Me da igual',R.N);R.byConf.forEach(r=>add(r[0],r[1]));R.bySrc.forEach(r=>add('Fuente: '+r[0],r[1]));
-  ptable(P,['Grupo','Preguntas','Aciertos','Seguridad media','Brier'],rows,[208,75,75,75,75]);
- }
- ptext(P,'Detalle',{size:12.5,bold:true,gap:4});
- ptable(P,['#','Pregunta','Dijiste','Pasó','Resultado'],Q.map((q,i)=>{const a=ev.a[i];
-  return[String(i+1),q.t,a.o<0?'—':q.o[a.o]+(a.c<0?'':' ('+CONF[a.c]+' %)')+(a.v<0?'':' · '+VAL[a.v][1]),out[i]>=0?q.o[out[i]]:out[i]===-2?'No se sabe':'—',a.o>=0&&out[i]>=0?(a.o===out[i]?'Acierto':'Fallo'):'']}),[20,198,124,110,56]);
- ptext(P,'Código de resultados (compártelo para que otros no tengan que buscar los datos):',{size:9.5});
- ptext(P,rEncode(),{size:11,font:'courier'});
- pfooter(P,'Cápsula 2026 · Evaluación');return P.doc.output('blob');
-}
-async function makePdf(kind,msg,btn){
- msg.textContent='Preparando el PDF…';btn.disabled=true;
- try{await loadLibs()}catch(_){
-  btn.disabled=false;
-  if(inClaude){msg.textContent='No se pudo cargar el generador de PDF. Revisa tu conexión y vuelve a intentarlo.'}
-  else{msg.textContent='Sin conexión para generar el PDF: se abre el diálogo de impresión («Guardar como PDF»).';kind==='a'?(buildReport(),doPrint('p1')):(buildEvalReport(),doPrint('p2'))}
-  return}
- try{const blob=kind==='a'?pdfAnswers():pdfEval();await saveBlob(kind==='a'?`capsula-2026-${st.date||today()}.pdf`:`capsula-2026-evaluacion-${today()}.pdf`,blob,msg)}
- catch(e){msg.textContent='No se pudo generar el PDF.'}
- btn.disabled=false;
-}
-$('pdf1').onclick=()=>makePdf('a',$('msg0'),$('pdf1'));
-$('pdf2').onclick=()=>makePdf('a',$('msg1'),$('pdf2'));
-
-/* ---------- Evaluación ---------- */
-function rEncode(){let s='R1'+out.map(x=>x===-1?'-':x===-2?'x':b36(x)).join('');return s.match(/.{1,6}/g).join(' ')}
-function rDecode(raw){const s=raw.replace(/\s+/g,'');if(!s.startsWith('R1')||s.length!==2+Q.length)throw new Error('El código de resultados no tiene el formato esperado.');
- [...s.slice(2)].forEach((c,i)=>out[i]=c==='-'?-1:c==='x'?-2:parseInt(c,36))}
-function renderEval(){
- $('evqs').innerHTML=S.map((s,si)=>`<div class="block"><header><h2>${s.t}</h2><p>Tu idea salía de: ${ev.src[si]<0?'—':SRC[ev.src[si]]}</p></header>`+
-  Q.map((q,i)=>{if(q.s!==si)return'';const a=ev.a[i];
-   const pred=a.o<0?'<i>No respondiste</i>':`Dijiste: <b>${q.o[a.o]}</b>${a.c<0?'':' · '+CONF[a.c]+' %'}${a.v<0?'':' · '+VAL[a.v][1]}`;
-   return `<div class="q"><div class="n">Pregunta ${i+1}</div><h3>${q.t}</h3><div class="base">${pred}</div><span class="note">¿Qué pasó?</span><div class="opts small">${q.o.map((o,j)=>`<label><input type="radio" name="r${i}" value="${j}"${out[i]===j?' checked':''}>${o}</label>`).join('')}<label><input type="radio" name="r${i}" value="-2"${out[i]===-2?' checked':''}>No se puede saber</label></div></div>`}).join('')+'</div>').join('');
- scores();
-}
-function group(filter){let n=0,h=0,c=0,br=0;Q.forEach((q,i)=>{const a=ev.a[i];if(a.o<0||out[i]<0||!filter(a,i))return;const hit=out[i]===a.o?1:0,p=a.c<0?.5:CONF[a.c]/100;n++;h+=hit;c+=p;br+=(p-hit)**2});return{n,hit:n?h/n:0,conf:n?c/n:0,brier:n?br/n:0}}
-const pct=x=>Math.round(x*100)+' %';
-function hbRow(label,g){return g.n?`<div class="hb"><span>${label}</span><div class="tr"><i style="width:${g.hit*100}%"></i><u style="left:calc(${g.conf*100}% - 1px)"></u></div><em>${pct(g.hit)} · n=${g.n}</em></div>`:''}
-function stats(){
- const all=group(()=>true),E=group(a=>a.v===0),M=group(a=>a.v===1),N=group(a=>a.v===2);
- let verdict='Con pocas preguntas evaluadas todavía no hay un patrón claro.';
- if(E.n>=4&&M.n>=4){const d=E.hit-M.hit;
-  verdict=Math.abs(d)<.1?'Tus esperanzas y tus miedos se cumplieron en proporción parecida: no se aprecia que una emoción te sesgara más que la otra.':
-  d<0?`Tus miedos se cumplieron más (${pct(M.hit)}) que tus esperanzas (${pct(E.hit)}): tendiste a esperar más de lo que el Gobierno acabó haciendo.`:
-  `Tus esperanzas se cumplieron más (${pct(E.hit)}) que tus miedos (${pct(M.hit)}): tendiste a temer escenarios que no llegaron.`}
- const over=all.conf-all.hit;
- const cal=Math.abs(over)<.08?'Tu seguridad estuvo bien ajustada a tus aciertos.':over>0?`Pecaste de exceso de confianza: decías estar seguro al ${pct(all.conf)} de media y acertaste el ${pct(all.hit)}.`:`Fuiste más prudente de la cuenta: acertaste el ${pct(all.hit)} con una seguridad media del ${pct(all.conf)}.`;
- return {all,E,M,N,verdict,cal,byConf:CONF.map((c,j)=>['Dijiste '+c+' %',group(a=>a.c===j)]),bySrc:SRC.map((s,j)=>[s,group((a,i)=>ev.src[Q[i].s]===j)])};
-}
-function scores(){
- $('rcode').textContent=rEncode();
- const {all,E,M,N,verdict,cal,byConf,bySrc}=stats();
- if(!all.n){$('results').innerHTML='<p class="note">Marca qué pasó en cada pregunta y aquí aparecerán tus resultados.</p>';return}
- $('results').innerHTML=`<h2>Tus resultados</h2><div class="kpis"><div class="kpi"><b>${pct(all.hit)}</b><span>aciertos (${all.n} preguntas)</span></div><div class="kpi"><b>${all.brier.toFixed(2).replace('.',',')}</b><span>Brier (0 perfecto · 0,25 = azar)</span></div><div class="kpi"><b>${pct(all.conf)}</b><span>seguridad media</span></div></div>
- <p class="verdict">${verdict} ${cal}</p>
- <div><h3>Aciertos según lo que sentías</h3><p class="note">La barra es tu tasa de acierto; la marca ámbar, tu seguridad media. Si la marca va muy por delante de la barra, te fiaste demasiado.</p>${hbRow('Esperanza',E)}${hbRow('Miedo',M)}${hbRow('Me da igual',N)}</div>
- <div><h3>Calibración</h3>${byConf.map(r=>hbRow(r[0],r[1])).join('')}</div>
- <div><h3>Según de dónde salía tu idea</h3>${bySrc.map(r=>hbRow(r[0],r[1])).join('')||'<p class="note">No indicaste fuentes.</p>'}</div>`;
-}
-$('evload').onclick=()=>{try{ev=decode($('evcode').value);$('evwrap').hidden=false;$('msg2').textContent=`Respuestas del ${fmtDate(ev.date)} cargadas.`;renderEval()}catch(e){$('msg2').textContent=e.message}};
-$('evqs').addEventListener('change',e=>{const t=e.target;if(t.name&&t.name[0]==='r'){out[+t.name.slice(1)]=+t.value;scores()}});
-$('copy2').onclick=()=>copy($('rcode').textContent,$('msg2'));
-$('rtoggle').onclick=()=>{$('rbox').hidden=!$('rbox').hidden};
-$('rload').onclick=()=>{try{rDecode($('rin').value);renderEval();$('msg2').textContent='Resultados aplicados.'}catch(e){$('msg2').textContent=e.message}};
-function buildEvalReport(){
- let h=`<h1>Cápsula 2026 · Evaluación</h1><p>Respuestas del ${fmtDate(ev.date)} contrastadas el ${fmtDate(today())}.</p>${profileHTML(ev,'')}${$('results').innerHTML.replace(/<div class="hb">/g,'<div class="hb" style="display:grid;grid-template-columns:9em 1fr 7em;gap:6px">')}
- <h2>Detalle</h2><table><thead><tr><th>#</th><th>Pregunta</th><th>Dijiste</th><th>Pasó</th><th>Resultado</th></tr></thead><tbody>`+
- Q.map((q,i)=>{const a=ev.a[i];return `<tr><td>${i+1}</td><td>${q.t}</td><td>${a.o<0?'—':q.o[a.o]+(a.c<0?'':' ('+CONF[a.c]+' %)')+(a.v<0?'':' · '+VAL[a.v][1])}</td><td>${out[i]>=0?q.o[out[i]]:out[i]===-2?'No se sabe':'—'}</td><td>${a.o>=0&&out[i]>=0?(a.o===out[i]?'Acierto':'Fallo'):''}</td></tr>`}).join('')+`</tbody></table><p class="code">${rEncode()}</p>`;
- $('report2').innerHTML=h}
-$('print3').onclick=()=>{buildEvalReport();doPrint('p2')};
-$('pdf3').onclick=()=>makePdf('e',$('msg3'),$('pdf3'));
-
-/* ---------- Navegación ---------- */
-function route(){const v=(location.hash||'#rellenar').slice(1);const ok=['rellenar','evaluar','como'].includes(v)?v:'rellenar';
- document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
- document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+ok));
- document.querySelectorAll('nav.tabs a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
- $('bar').style.display=ok==='rellenar'?'':'none'}
-addEventListener('hashchange',route);route();
-addEventListener('beforeunload',e=>{if(st.a.some(a=>a.o>=0)){e.preventDefault();e.returnValue=''}});
-refresh();
-}
-</script>
+<div id="report2" class="rp">
+  <template x-if="imprimiendo === 'evaluacion' && ev">
+    <div>
+      <h1>Cápsula 2026 · Evaluación</h1>
+      <p x-text="`Respuestas del ${C.fecha(ev.estado.fecha)} contrastadas el ${C.fecha(Codigo.hoy())}.`"></p>
+      <div class="meta"><template x-for="l in C.lineasPerfil(ev.estado, '').slice(1)"><p x-text="l"></p></template></div>
+      <template x-if="stats.todo.n">
+        <div>
+          <p><b x-text="`Aciertos: ${pct(stats.todo.acierto)} de ${stats.todo.n} preguntas · Seguridad media: ${pct(stats.todo.seguridad)} · Brier: ${decimal(stats.todo.brier)}`"></b></p>
+          <p x-text="stats.veredicto + ' ' + stats.calibracion"></p>
+          <table>
+            <thead><tr><th>Grupo</th><th>Preguntas</th><th>Aciertos</th><th>Seguridad media</th><th>Brier</th></tr></thead>
+            <tbody>
+              <template x-for="g in [...barras(stats.porValoracion), ...barras(stats.porSeguridad), ...barras(stats.porOrigen)]">
+                <tr><td x-text="g.etiqueta"></td><td x-text="g.n"></td><td x-text="pct(g.acierto)"></td><td x-text="pct(g.seguridad)"></td><td x-text="decimal(g.brier)"></td></tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+      <h2>Detalle</h2>
+      <table>
+        <thead><tr><th>#</th><th>Pregunta</th><th>Dijiste</th><th>Pasó</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <template x-for="p in ev.edicion.preguntas" :key="p.indice">
+            <tr>
+              <td x-text="p.indice + 1"></td>
+              <td x-text="p.texto"></td>
+              <td x-text="C.textoRespuesta(p, ev.estado.respuestas[p.indice])"></td>
+              <td x-text="C.textoResultado(p, resultados[p.indice])"></td>
+              <td x-text="C.textoAcierto(ev.estado.respuestas[p.indice], resultados[p.indice])"></td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+      <p class="code" x-text="codigoResultados"></p>
+    </div>
+  </template>
+</div>
 </body>
 </html>

@@ -1,0 +1,155 @@
+/* Estado y acciones de la página. El HTML (index.html) lee y escribe este estado con Alpine:
+   x-model enlaza cada radio con estado.respuestas[i], y lo demás (contador, código,
+   resultados) se recalcula solo. */
+
+document.addEventListener('alpine:init', () => {
+  Alpine.data('capsula', () => ({
+    C: Capsula,
+    pct: Estadisticas.pct,
+    decimal: Estadisticas.decimal,
+
+    vista: 'rellenar',
+
+    // --- Rellenar ---
+    edicion: Capsula.activa(),
+    estado: Codigo.estadoVacio(Capsula.activa()),
+    alias: '',
+    retomarAbierto: false,
+    textoRetomar: '',
+
+    // --- Evaluar ---
+    textoEvaluar: '',
+    ev: null, // { edicion, estado } de las respuestas cargadas
+    resultados: [], // por pregunta: -1 sin evaluar, -2 no se puede saber, n = opción que ocurrió
+    ajenosAbierto: false,
+    textoAjenos: '',
+
+    // Mensajes junto a cada grupo de botones
+    msg: { barra: '', sobre: '', evaluar: '', evaluacion: '' },
+    generando: false,
+    imprimiendo: '', // 'respuestas' | 'evaluacion' mientras se imprime
+
+    init() {
+      this.irAVista();
+      window.addEventListener('hashchange', () => this.irAVista());
+      window.addEventListener('afterprint', () => { this.imprimiendo = ''; });
+      window.addEventListener('beforeunload', e => {
+        if (this.respondidas > 0) { e.preventDefault(); e.returnValue = ''; }
+      });
+    },
+
+    irAVista() {
+      const v = location.hash.slice(1);
+      this.vista = ['rellenar', 'evaluar', 'como'].includes(v) ? v : 'rellenar';
+    },
+
+    // ---------- Rellenar ----------
+
+    get respondidas() {
+      return this.estado.respuestas.filter(r => r.opcion >= 0).length;
+    },
+
+    get codigo() {
+      return Codigo.codificar(this.edicion, this.estado);
+    },
+
+    retomar() {
+      try {
+        const { edicion, estado } = Codigo.decodificar(this.textoRetomar);
+        // Se compara el identificador: Alpine envuelve this.edicion en un proxy reactivo.
+        if (edicion.edicion !== this.edicion.edicion) {
+          this.msg.sobre = 'Ese código es de una edición anterior del cuestionario: cárgalo en «Evaluar al final».';
+          return;
+        }
+        this.estado = estado;
+        this.msg.sobre = 'Respuestas cargadas.';
+      } catch (e) {
+        this.msg.sobre = e.message;
+      }
+    },
+
+    // ---------- Evaluar ----------
+
+    cargarEvaluacion() {
+      try {
+        this.ev = Codigo.decodificar(this.textoEvaluar);
+        this.resultados = this.ev.edicion.preguntas.map(() => -1);
+        this.msg.evaluar = `Respuestas del ${Capsula.fecha(this.ev.estado.fecha)} cargadas.`;
+      } catch (e) {
+        this.msg.evaluar = e.message;
+      }
+    },
+
+    aplicarResultadosAjenos() {
+      try {
+        this.resultados = Codigo.decodificarResultados(this.ev.edicion, this.textoAjenos);
+        this.msg.evaluar = 'Resultados aplicados.';
+      } catch (e) {
+        this.msg.evaluar = e.message;
+      }
+    },
+
+    get codigoResultados() {
+      return this.ev ? Codigo.codificarResultados(this.ev.edicion, this.resultados) : '';
+    },
+
+    get stats() {
+      return Estadisticas.calcular(this.ev.edicion, this.ev.estado, this.resultados);
+    },
+
+    // Filas para las barras: solo los grupos con alguna pregunta evaluada.
+    barras(lista) {
+      return lista.filter(([, g]) => g.n).map(([etiqueta, g]) => ({ etiqueta, ...g }));
+    },
+
+    // ---------- Copiar, PDF e imprimir ----------
+
+    async copiar(texto, clave) {
+      try {
+        await navigator.clipboard.writeText(texto);
+        this.msg[clave] = 'Copiado.';
+        setTimeout(() => { this.msg[clave] = ''; }, 2500);
+      } catch (_) {
+        this.msg[clave] = 'No se pudo copiar: selecciona el código y cópialo a mano.';
+      }
+    },
+
+    async descargar(tipo, clave) {
+      if (!this.estado.fecha) this.estado.fecha = Codigo.hoy();
+      this.msg[clave] = 'Preparando el PDF…';
+      this.generando = true;
+      try {
+        await Pdf.cargarLibrerias();
+      } catch (_) {
+        this.generando = false;
+        if (Pdf.enClaude) {
+          this.msg[clave] = 'No se pudo cargar el generador de PDF. Vuelve a intentarlo.';
+        } else {
+          this.msg[clave] = 'No se pudo cargar el generador de PDF: se abre el diálogo de impresión («Guardar como PDF»).';
+          this.imprimir(tipo);
+        }
+        return;
+      }
+      try {
+        const blob = tipo === 'respuestas'
+          ? Pdf.respuestas(this.edicion, this.estado, this.alias.trim(), this.codigo)
+          : Pdf.evaluacion(this.ev.edicion, this.ev.estado, this.resultados, this.stats, this.codigoResultados);
+        const nombre = tipo === 'respuestas'
+          ? `capsula-2026-${this.estado.fecha}.pdf`
+          : `capsula-2026-evaluacion-${Codigo.hoy()}.pdf`;
+        this.msg[clave] = await Pdf.guardar(nombre, blob);
+      } catch (_) {
+        this.msg[clave] = 'No se pudo generar el PDF.';
+      }
+      this.generando = false;
+    },
+
+    // Plan B sin jsPDF: se pinta el informe (plantillas al final de index.html) y se imprime.
+    async imprimir(tipo) {
+      if (!this.estado.fecha) this.estado.fecha = Codigo.hoy();
+      this.imprimiendo = tipo;
+      await this.$nextTick();
+      try { window.print(); } catch (_) { /* algunos visores no permiten imprimir */ }
+    },
+  }));
+});

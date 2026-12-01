@@ -2,12 +2,42 @@
 
 Un cuestionario para dejar escrito, con cifras, qué esperas y qué temes del Gobierno que salga de las elecciones generales del 29 de noviembre de 2026, y comprobarlo al final de la legislatura.
 
-- **72 preguntas en 13 bloques**: formación y estabilidad del Gobierno, economía, pensiones, vivienda, inmigración, violencia de género e igualdad, sanidad, aborto y eutanasia, derechos LGTBI, incendios forestales, Cataluña, instituciones y seguridad, y las siguientes elecciones.
+- **88 preguntas en 16 bloques**: formación y estabilidad del Gobierno, economía, pensiones, pobreza y protección social, vivienda, inmigración, violencia de género e igualdad, sanidad, aborto y eutanasia, derechos LGTBI, incendios forestales, clima y energía, Cataluña, instituciones y seguridad, libertades y acción exterior, y las siguientes elecciones.
 - En las preguntas con cifras, la opción central contiene el dato de hoy, con el mismo recorrido hacia arriba que hacia abajo.
 - En cada pregunta marcas lo que crees que pasará, cuánta seguridad tienes y si para ti sería una esperanza o un miedo.
 - **Nada se guarda ni se envía**: el PDF se genera en tu navegador e incluye un código para recuperar tus respuestas.
 - Al final de la legislatura, la pestaña «Evaluar al final» calcula tus aciertos, tu calibración y si se cumplieron más tus miedos o tus esperanzas.
 
-Las cifras de partida son las publicadas a 1 de diciembre de 2026 por el INE, el Banco de España, la Seguridad Social, Interior, Sanidad, Igualdad, el CGPJ, la Fiscalía, ILGA-Europe, EFFIS, el MITECO, el Ministerio de Vivienda, el BOE e idealista.
+Las cifras de partida son las publicadas a 1 de diciembre de 2026 por el INE, el Banco de España, la Seguridad Social, Interior, Sanidad, Igualdad, el CGPJ, la Fiscalía, ILGA-Europe, EFFIS, el MITECO, Red Eléctrica, Derechos Sociales, el Consejo de la Juventud, Reporteros Sin Fronteras, Exteriores, la OCDE, el Ministerio de Vivienda, el BOE e idealista.
 
-Todo está en un único archivo, `index.html`, sin dependencias de servidor. El PDF usa jsPDF y jspdf-autotable, que se cargan desde jsDelivr; sin conexión, la página recurre al diálogo de imprimir.
+## Cómo está hecho
+
+Web estática, sin servidor ni paso de compilación: GitHub Pages sirve los archivos tal cual. La interfaz usa [Alpine.js](https://alpinejs.dev) y el PDF, jsPDF y jspdf-autotable. Las tres librerías están copiadas en `vendor/` para que la página siga funcionando aunque desaparezca un CDN; jsPDF solo se carga al pulsar «Descargar PDF». Si no carga, la página recurre al diálogo de imprimir.
+
+```
+index.html             La página: maquetado con atributos de Alpine (x-for, x-model…)
+estilos.css            Estilos de pantalla y de impresión
+preguntas/             Una edición del cuestionario por archivo (solo datos)
+js/comun.js            Listas comunes (votos, fuentes, seguridad…), registro de ediciones y textos
+js/codigo.js           Formato de los códigos de respuestas y de resultados
+js/estadisticas.js     Aciertos, calibración, Brier y veredicto esperanza/miedo
+js/pdf.js              Generación y descarga de los PDF
+js/app.js              Estado de la página y acciones de los botones
+tests/compatibilidad.mjs  Comprueba que los códigos de las ediciones publicadas se siguen leyendo
+```
+
+Para probarla en local: `python3 -m http.server 8765` y abre http://localhost:8765.
+
+## Ediciones y códigos
+
+El código guarda las respuestas **por posición**, así que una edición publicada no se puede tocar: cambiar el número o el orden de bloques, preguntas u opciones haría que los códigos ya impresos dejaran de cargar o cargaran mal. Corregir una errata en un texto sí es seguro.
+
+Para cambiar el cuestionario:
+
+1. Copia la última edición en `preguntas/edicion-04.js` y edítala.
+2. Pon `edicion: '04'`, un `prefijo` de un carácter que no use ninguna otra edición (por ejemplo `'4'`) y `activa: true`; en la edición anterior pon `activa: false`.
+3. Añade su `<script>` en `index.html`, junto a las demás ediciones.
+
+La página rellena siempre la edición activa, pero «Evaluar al final» acepta códigos de cualquier edición registrada. Las ediciones 01–03 comparten el prefijo `1` porque se publicaron antes de que existiera el versionado; se distinguen por la longitud del código (198, 245 y 296 caracteres).
+
+Antes de publicar, ejecuta `node tests/compatibilidad.mjs`: genera códigos con el código original de cada edición publicada y comprueba que la página actual los lee igual. Cuando publiques una edición nueva, añade su commit a la lista `publicadas` del test.
