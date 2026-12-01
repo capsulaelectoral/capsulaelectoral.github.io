@@ -1,4 +1,4 @@
-/* Cápsula 2026 · el cuestionario (19 bloques, 116 preguntas). Solo datos.
+/* Cápsula 2026 · el cuestionario (19 bloques, 121 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README).
@@ -385,7 +385,7 @@ Capsula.registrar({
     {
       id: "cvi",
       titulo: "Coste de la vida",
-      descripcion: "Datos del INE y de la Agencia Tributaria.",
+      descripcion: "Datos del INE, la CNMC y la Agencia Tributaria.",
       preguntas: [
         {
           texto: "Subida de los precios de los alimentos (IPC de alimentos y bebidas no alcohólicas, de diciembre sobre diciembre) en el último año completo",
@@ -417,6 +417,36 @@ Capsula.registrar({
             "Más del 4 %"
           ],
           base: "4 %, el tipo superreducido; el aceite de oliva entró en él en 2025 (Agencia Tributaria). En 2023 y 2024 bajó temporalmente al 0 %. La carne y el pescado pagan el 10 %.",
+        },
+        {
+          texto: "Precio medio del mercado mayorista de la electricidad en el último año completo, en euros de 2025 (descontada la inflación)",
+          opciones: [
+            "Menos de 40 €/MWh",
+            "40 – 55 €/MWh",
+            "55 – 75 €/MWh",
+            "75 – 90 €/MWh",
+            "Más de 90 €/MWh"
+          ],
+          base: "65,3 €/MWh en 2025, 63,0 en 2024 y 87,1 en 2023 (CNMC, mercado diario). Marca buena parte de la factura de quien tiene la tarifa regulada (PVPC).",
+        },
+        {
+          texto: "¿Qué IVA pagará la factura de la luz de los hogares al final?",
+          opciones: [
+            "Menos del 21 %",
+            "21 %, como ahora"
+          ],
+          base: "21 %. Se rebajó temporalmente al 10 % entre marzo y junio de 2026, junto con el impuesto especial sobre la electricidad (Real Decreto-ley 7/2026); entre 2021 y 2024 llegó a bajar al 5 %.",
+        },
+        {
+          texto: "Personas que no pueden permitirse mantener su vivienda a una temperatura adecuada, en el último dato",
+          opciones: [
+            "Menos del 11 %",
+            "11 – 13,5 %",
+            "13,5 – 18,5 %",
+            "18,5 – 21 %",
+            "Más del 21 %"
+          ],
+          base: "15,9 % en 2025, 17,6 % en 2024 y 20,7 % en 2023 (Encuesta de Condiciones de Vida, INE). Es el indicador más usado de pobreza energética.",
         }
       ],
     },
@@ -455,6 +485,23 @@ Capsula.registrar({
             "Sigue como está"
           ],
           base: "El PP prometía derogarla, incluidas las zonas tensionadas y los índices de precios.",
+        },
+        {
+          texto: "¿Habrá una norma estatal que limite o encarezca la compra de vivienda por fondos, grandes tenedores o no residentes de fuera de la UE?",
+          opciones: [
+            "Sí, que limita o prohíbe esas compras",
+            "Sí, pero solo un recargo fiscal",
+            "No"
+          ],
+          base: "No la hay. El impuesto de hasta el 100 % a compradores no residentes de fuera de la UE que el Gobierno anunció en enero de 2025 sigue sin debatirse en el Congreso. La Ley de Vivienda solo obliga a los grandes tenedores (desde 5 viviendas) a ajustar el alquiler al índice de precios en las zonas tensionadas.",
+        },
+        {
+          texto: "¿Seguirá existiendo al final Casa 47, la empresa estatal de vivienda pública en alquiler?",
+          opciones: [
+            "Sí",
+            "No (se disuelve, se privatiza o se integra en otro organismo)"
+          ],
+          base: "Nació de la antigua Sepes y empieza con unas 800 viviendas en alquiler y otras 1.500 previstas. El Gobierno quiere que el parque público llegue al 8 % de las viviendas, la media europea; el social ronda hoy el 3,4 % (Ministerio de Vivienda).",
         },
         {
           texto: "Viviendas iniciadas en toda la legislatura",

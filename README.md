@@ -2,7 +2,7 @@
 
 Un cuestionario para dejar escrito, con cifras, qué esperas y qué temes del Gobierno que salga de las elecciones generales del 29 de noviembre de 2026, y comprobarlo al final de la legislatura.
 
-- **116 preguntas en 19 bloques**: formación y estabilidad del Gobierno, economía, pensiones, pobreza y protección social, coste de la vida, vivienda, inmigración, violencia de género e igualdad, sanidad, educación, aborto y eutanasia, derechos LGTBI, incendios forestales, clima y energía, Cataluña, instituciones y seguridad, libertades y cooperación, relaciones con Israel, Estados Unidos y Marruecos, y las siguientes elecciones.
+- **121 preguntas en 19 bloques**: formación y estabilidad del Gobierno, economía, pensiones, pobreza y protección social, coste de la vida, vivienda, inmigración, violencia de género e igualdad, sanidad, educación, aborto y eutanasia, derechos LGTBI, incendios forestales, clima y energía, Cataluña, instituciones y seguridad, libertades y cooperación, relaciones con Israel, Estados Unidos y Marruecos, y las siguientes elecciones.
 - En las preguntas con cifras, la opción central contiene el dato de hoy, con el mismo recorrido hacia arriba que hacia abajo.
 - Los datos de partida anuales son de años completos, y las cantidades en euros (SMI, salario medio, pensión, becas, vivienda, alquiler) se preguntan **deflactadas**, en euros del año de partida: para evaluarlas, multiplica el valor final por el IPC de partida y divídelo por el IPC final (índice general del INE).
 - En cada pregunta marcas lo que crees que pasará, cuánta seguridad tienes y si para ti sería una esperanza o un miedo.
@@ -11,7 +11,7 @@ Un cuestionario para dejar escrito, con cifras, qué esperas y qué temes del Go
 - El PDF lleva un **QR** que abre «Evaluar al final» con tus respuestas ya cargadas. El código va tras `#evaluar=`, la parte del enlace que el navegador nunca envía al servidor. Apunta a la dirección de `URL_WEB` en `js/comun.js`: si la web cambia de sitio, los QR impresos dejan de funcionar (el código escrito sigue valiendo).
 - La pestaña «Evaluar al final» compara tus respuestas con los **resultados oficiales** que publica quien mantiene la web, y calcula tus aciertos, tu calibración y si se cumplieron más tus miedos o tus esperanzas.
 
-Las cifras de partida son las publicadas a 1 de diciembre de 2026 por el INE, el Banco de España, Hacienda, Eurostat, la OTAN, la Comisión Europea, la Seguridad Social, Interior, Sanidad, Igualdad, el CGPJ, la Fiscalía, ILGA-Europe, EFFIS, el MITECO, Red Eléctrica, Derechos Sociales, el Consejo de la Juventud, Reporteros Sin Fronteras, Exteriores, la OCDE, el Ministerio de Vivienda, el Ministerio de Trabajo, el SEPE, el Ministerio de Educación, la Agencia Tributaria, el BOE e idealista.
+Las cifras de partida son las publicadas a 1 de diciembre de 2026 por el INE, el Banco de España, Hacienda, Eurostat, la OTAN, la Comisión Europea, la Seguridad Social, Interior, Sanidad, Igualdad, el CGPJ, la Fiscalía, ILGA-Europe, EFFIS, el MITECO, Red Eléctrica, Derechos Sociales, el Consejo de la Juventud, Reporteros Sin Fronteras, Exteriores, la OCDE, el Ministerio de Vivienda, el Ministerio de Trabajo, el SEPE, el Ministerio de Educación, la Agencia Tributaria, la CNMC, el BOE e idealista.
 
 ## Cómo está hecho
 
