@@ -1,4 +1,4 @@
-/* Cápsula 2026 · el cuestionario (17 bloques, 106 preguntas). Solo datos.
+/* Cápsula 2026 · el cuestionario (18 bloques, 113 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README).
@@ -1064,7 +1064,7 @@ Capsula.registrar({
     },
     {
       id: "lib",
-      titulo: "Libertades y acción exterior",
+      titulo: "Libertades y cooperación",
       descripcion: "Datos de Reporteros Sin Fronteras, Exteriores y la OCDE.",
       preguntas: [
         {
@@ -1097,6 +1097,21 @@ Capsula.registrar({
             "Más del 0,40 %"
           ],
           base: "Unos 4.550 millones de euros en 2025, alrededor del 0,27 % de la RNB (Exteriores e INE); la media de los donantes de la OCDE fue el 0,26 %. La Ley 1/2023 fija el 0,7 % para 2030.",
+        }
+      ],
+    },
+    {
+      id: "ext",
+      titulo: "Relaciones exteriores: Israel, Estados Unidos y Marruecos",
+      descripcion: "Tres relaciones que el Gobierno de Sánchez cambió y que PP y Vox han criticado.",
+      preguntas: [
+        {
+          texto: "¿Ocupará Vox el Ministerio de Asuntos Exteriores en algún momento de la legislatura?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "Vox mantiene una relación estrecha con el Likud de Netanyahu y con el entorno de Trump: Netanyahu recibió en 2026 a Jorge Buxadé en Jerusalén para agradecer el apoyo de Vox a Israel.",
         },
         {
           texto: "¿Seguirá vigente el embargo de armas a Israel aprobado en 2025?",
@@ -1105,6 +1120,63 @@ Capsula.registrar({
             "No"
           ],
           base: "Real Decreto-ley 10/2025, convalidado por el Congreso el 8 de octubre de 2025 por 178 votos a 169; admite excepciones por «interés nacional».",
+        },
+        {
+          texto: "¿Retirará España el reconocimiento del Estado de Palestina?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "España lo reconoció el 28 de mayo de 2024. Ese día Abascal se reunió con Netanyahu en Jerusalén y prometió revertirlo si llegaba al Gobierno. El PP criticó el momento elegido, pero defiende oficialmente la solución de dos Estados.",
+        },
+        {
+          texto: "¿Qué hará España con Jerusalén?",
+          opciones: [
+            "Traslada allí su embajada en Israel",
+            "La reconoce como capital de Israel sin trasladar la embajada",
+            "Ninguna de las dos cosas"
+          ],
+          base: "La embajada española está en Tel Aviv, como la de casi todos los países de la UE. Estados Unidos trasladó la suya a Jerusalén en 2018 y Argentina ha anunciado que lo hará.",
+        },
+        {
+          texto: "¿Retirará España su intervención en la demanda por genocidio contra Israel ante la Corte Internacional de Justicia?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "España pidió intervenir el 28 de junio de 2024 en la demanda de Sudáfrica, para defender una interpretación de la Convención sobre el Genocidio. No es parte en el pleito.",
+        },
+        {
+          texto: "¿Hará el presidente del Gobierno una visita oficial a Israel?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "Sánchez fue en noviembre de 2023, en plena guerra de Gaza. En enero de 2026 Abascal canceló su viaje a una cumbre en Jerusalén a la que lo había invitado el Gobierno de Netanyahu.",
+        },
+        {
+          texto: "¿Será recibido el presidente del Gobierno en la Casa Blanca en una visita bilateral?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "La última fue la de Sánchez con Biden en mayo de 2023. Con Trump la relación ha sido tensa: España rechazó en 2025 el objetivo OTAN del 5 % y en marzo de 2026, tras negar el uso de Rota y Morón contra Irán, Trump dijo que cortaría «todo comercio con España».",
+        },
+        {
+          texto: "¿Qué posición tendrá el Gobierno sobre el Sáhara Occidental?",
+          opciones: [
+            "Mantiene el apoyo al plan de autonomía marroquí",
+            "Vuelve a la neutralidad o al apoyo al referéndum de autodeterminación"
+          ],
+          base: "Sánchez lo apoyó en 2022 como «la base más seria, realista y creíble». La ONU (Resolución 2797, 2025) y la UE (enero de 2026) lo toman ya como base de negociación. Vox pide revertirlo; Feijóo no se ha comprometido.",
+        },
+        {
+          texto: "¿Habrá una crisis diplomática con Marruecos en la que uno de los dos países retire a su embajador?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "La última fue en mayo de 2021, tras la acogida en España del líder del Polisario: Marruecos llamó a consultas a su embajadora y entraron en Ceuta unas 10.000 personas en dos días.",
         }
       ],
     },

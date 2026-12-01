@@ -2,7 +2,7 @@
 
 Un cuestionario para dejar escrito, con cifras, qué esperas y qué temes del Gobierno que salga de las elecciones generales del 29 de noviembre de 2026, y comprobarlo al final de la legislatura.
 
-- **106 preguntas en 17 bloques**: formación y estabilidad del Gobierno, economía, pensiones, pobreza y protección social, vivienda, inmigración, violencia de género e igualdad, sanidad, educación, aborto y eutanasia, derechos LGTBI, incendios forestales, clima y energía, Cataluña, instituciones y seguridad, libertades y acción exterior, y las siguientes elecciones.
+- **113 preguntas en 18 bloques**: formación y estabilidad del Gobierno, economía, pensiones, pobreza y protección social, vivienda, inmigración, violencia de género e igualdad, sanidad, educación, aborto y eutanasia, derechos LGTBI, incendios forestales, clima y energía, Cataluña, instituciones y seguridad, libertades y cooperación, relaciones con Israel, Estados Unidos y Marruecos, y las siguientes elecciones.
 - En las preguntas con cifras, la opción central contiene el dato de hoy, con el mismo recorrido hacia arriba que hacia abajo.
 - Los datos de partida anuales son de años completos, y las cantidades en euros (SMI, pensión, becas, vivienda, alquiler) se preguntan **deflactadas**, en euros del año de partida: para evaluarlas, multiplica el valor final por el IPC de partida y divídelo por el IPC final (índice general del INE).
 - En cada pregunta marcas lo que crees que pasará, cuánta seguridad tienes y si para ti sería una esperanza o un miedo.
