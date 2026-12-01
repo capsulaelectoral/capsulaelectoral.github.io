@@ -1,6 +1,6 @@
 /* Códigos que guardan las respuestas sin servidor.
 
-   Código de respuestas (ejemplo con una edición de prefijo '1'):
+   Código de respuestas:
      1 20261201 3 7 5 0a 4-2… 2c-E 0-M … k3
      │ │        │ │ │ │  │      │          └ suma de control (2 caracteres)
      │ │        │ │ │ │  │      └ por pregunta: opción (base 36), seguridad (LETRAS_SEGURIDAD), valoración (E/M/N)
@@ -10,12 +10,13 @@
      │ │        │ └ ideología 0–10 en base 36 (10 = 'a')
      │ │        └ voto (índice en base 36)
      │ └ fecha en que se rellenó (AAAAMMDD)
-     └ prefijo de la edición
+     └ versión del formato (siempre '1')
    Un '-' significa «sin responder». Se muestra en grupos de 6 separados por espacios.
 
    El formato debe seguir siendo exactamente este: hay códigos impresos en PDF. */
 
 const Codigo = (() => {
+  const PREFIJO = '1';
   const base36 = n => n.toString(36);
   const leer36 = c => (c === '-' ? -1 : parseInt(c, 36));
   const enGrupos = s => s.match(/.{1,6}/g).join(' ');
@@ -31,21 +32,21 @@ const Codigo = (() => {
     return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
   }
 
-  function estadoVacio(edicion) {
+  function estadoVacio(cuestionario) {
     return {
       fecha: '',
       voto: -1,
       ideologia: -1,
       sentimiento: -1,
       fuentes: Capsula.FUENTES.map(() => false),
-      origen: edicion.bloques.map(() => -1),
-      respuestas: edicion.preguntas.map(() => ({ opcion: -1, seguridad: -1, valoracion: -1 })),
+      origen: cuestionario.bloques.map(() => -1),
+      respuestas: cuestionario.preguntas.map(() => ({ opcion: -1, seguridad: -1, valoracion: -1 })),
     };
   }
 
-  function codificar(edicion, estado) {
+  function codificar(cuestionario, estado) {
     const mascara = estado.fuentes.reduce((m, marcada, i) => (marcada ? m | (1 << i) : m), 0);
-    let s = edicion.prefijo + (estado.fecha || hoy());
+    let s = PREFIJO + (estado.fecha || hoy());
     s += estado.voto < 0 ? '-' : base36(estado.voto);
     s += estado.ideologia < 0 ? '-' : base36(estado.ideologia);
     s += estado.sentimiento < 0 ? '-' : String(estado.sentimiento + 1);
@@ -59,14 +60,14 @@ const Codigo = (() => {
     return enGrupos(s + sumaControl(s));
   }
 
-  /* Devuelve { edicion, estado }. La edición se reconoce por el prefijo y la longitud. */
+  /* Devuelve { cuestionario, estado }. */
   function decodificar(texto) {
     const s = texto.replace(/\s+/g, '');
-    const edicion = Capsula.ediciones.find(e => e.prefijo === s[0] && e.longitudCodigo === s.length);
-    if (!edicion) throw new Error('El código no tiene el formato esperado: comprueba que lo has copiado entero.');
+    const cuestionario = Capsula.cuestionario;
+    if (s[0] !== PREFIJO || s.length !== cuestionario.longitudCodigo) throw new Error('El código no tiene el formato esperado: comprueba que lo has copiado entero.');
     if (sumaControl(s.slice(0, -2)) !== s.slice(-2)) throw new Error('El código tiene algún carácter mal copiado.');
 
-    const estado = estadoVacio(edicion);
+    const estado = estadoVacio(cuestionario);
     let i = 1;
     estado.fecha = s.slice(i, i + 8); i += 8;
     estado.voto = leer36(s[i++]);
@@ -74,8 +75,8 @@ const Codigo = (() => {
     estado.sentimiento = s[i] === '-' ? -1 : Number(s[i]) - 1; i++;
     const mascara = parseInt(s.slice(i, i + 2), 16); i += 2;
     estado.fuentes = Capsula.FUENTES.map((_, f) => Boolean((mascara >> f) & 1));
-    estado.origen = edicion.bloques.map(() => leer36(s[i++]));
-    estado.respuestas = edicion.preguntas.map(() => {
+    estado.origen = cuestionario.bloques.map(() => leer36(s[i++]));
+    estado.respuestas = cuestionario.preguntas.map(() => {
       const r = {
         opcion: leer36(s[i]),
         seguridad: s[i + 1] === '-' ? -1 : Capsula.LETRAS_SEGURIDAD.indexOf(s[i + 1]),
@@ -84,7 +85,7 @@ const Codigo = (() => {
       i += 3;
       return r;
     });
-    return { edicion, estado };
+    return { cuestionario, estado };
   }
 
   return { hoy, estadoVacio, codificar, decodificar };

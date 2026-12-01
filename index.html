@@ -8,13 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 
-<!-- Orden de carga: librería QR → datos comunes → ediciones del cuestionario → lógica → Alpine (siempre el último). -->
+<!-- Orden de carga: librería QR → datos comunes → preguntas → lógica → Alpine (siempre el último). -->
 <script defer src="vendor/qrcode-generator-2.0.4.js"></script>
 <script defer src="js/comun.js"></script>
-<script defer src="preguntas/edicion-01.js"></script>
-<script defer src="preguntas/edicion-02.js"></script>
-<script defer src="preguntas/edicion-03.js"></script>
-<script defer src="preguntas/edicion-04.js"></script>
+<script defer src="preguntas.js"></script>
 <script defer src="resultados/oficiales.js"></script>
 <script defer src="js/codigo.js"></script>
 <script defer src="js/estadisticas.js"></script>
@@ -44,8 +41,8 @@
 
 <!-- Barra fija con el progreso (solo al rellenar) -->
 <div class="bar" x-show="vista === 'rellenar'"><div class="wrap">
-  <div class="meter" aria-hidden="true"><i :style="{ width: (100 * respondidas / edicion.preguntas.length) + '%' }"></i></div>
-  <span class="count" x-text="`${respondidas} de ${edicion.preguntas.length} respondidas`"></span>
+  <div class="meter" aria-hidden="true"><i :style="{ width: (100 * respondidas / cuestionario.preguntas.length) + '%' }"></i></div>
+  <span class="count" x-text="`${respondidas} de ${cuestionario.preguntas.length} respondidas`"></span>
   <span class="note" role="status" x-text="msg.barra"></span>
   <button @click="descargar('respuestas', 'barra')" :disabled="generando">Descargar PDF</button>
 </div></div>
@@ -99,7 +96,7 @@
   <p class="note" style="margin-top:28px">En cada pregunta: elige lo que <b>crees</b> que pasará (no lo que quieres), di cuánta seguridad tienes y si, para ti, eso sería una esperanza o un miedo. «Al final» significa el último dato oficial publicado antes de las siguientes elecciones generales, salvo que la pregunta diga otra cosa. En las preguntas con cifras, la opción del medio contiene el dato de hoy y hay el mismo recorrido hacia arriba que hacia abajo.</p>
 
   <!-- Un bloque por tema; en cada pregunta: opción, seguridad y esperanza/miedo -->
-  <template x-for="(bloque, b) in edicion.bloques" :key="bloque.id">
+  <template x-for="(bloque, b) in cuestionario.bloques" :key="bloque.id">
     <div class="block">
       <header>
         <h2 x-text="bloque.titulo"></h2>
@@ -108,7 +105,7 @@
 
       <template x-for="p in bloque.lista" :key="p.indice">
         <div class="q">
-          <div class="n" x-text="`Pregunta ${p.indice + 1} de ${edicion.preguntas.length}`"></div>
+          <div class="n" x-text="`Pregunta ${p.indice + 1} de ${cuestionario.preguntas.length}`"></div>
           <h3 x-text="p.texto"></h3>
           <div class="base" x-show="p.base" x-text="'Punto de partida: ' + p.base"></div>
           <div class="opts">
@@ -178,7 +175,7 @@
 
   <template x-if="ev">
     <div>
-      <p class="note" style="margin-top:20px" x-text="`Resultados oficiales${C.oficiales.actualizado ? ' actualizados el ' + C.fecha(C.oficiales.actualizado) : ''}: ${resueltas} de ${ev.edicion.preguntas.length} preguntas resueltas. Las pendientes no cuentan en la puntuación.`"></p>
+      <p class="note" style="margin-top:20px" x-text="`Resultados oficiales${C.oficiales.actualizado ? ' actualizados el ' + C.fecha(C.oficiales.actualizado) : ''}: ${resueltas} de ${ev.cuestionario.preguntas.length} preguntas resueltas. Las pendientes no cuentan en la puntuación.`"></p>
 
       <!-- Puntuación con las preguntas ya resueltas -->
       <div class="res">
@@ -217,7 +214,7 @@
       </div>
 
       <!-- Qué pasó en cada pregunta -->
-      <template x-for="(bloque, b) in ev.edicion.bloques" :key="bloque.id">
+      <template x-for="(bloque, b) in ev.cuestionario.bloques" :key="bloque.id">
         <div class="block">
           <header><h2 x-text="bloque.titulo"></h2><p x-text="'Tu idea salía de: ' + C.textoOrigen(ev.estado, b)"></p></header>
           <template x-for="p in bloque.lista" :key="p.indice">
@@ -277,10 +274,10 @@
       <div class="row" style="margin-top:12px">
         <label for="adminFecha">Actualizado el</label>
         <input type="date" id="adminFecha" x-model="adminFecha" style="width:auto">
-        <span class="count" x-text="`${adminResueltas} de ${edicion.preguntas.length} resueltas`"></span>
+        <span class="count" x-text="`${adminResueltas} de ${cuestionario.preguntas.length} resueltas`"></span>
       </div>
 
-      <template x-for="(bloque, b) in edicion.bloques" :key="bloque.id">
+      <template x-for="(bloque, b) in cuestionario.bloques" :key="bloque.id">
         <div class="block">
           <header><h2 x-text="bloque.titulo"></h2></header>
           <template x-for="p in bloque.lista" :key="p.indice">
@@ -330,7 +327,7 @@
         <div x-html="qrSvg"></div>
         <p><b>Abre el sobre con este QR.</b> Escanéalo con el móvil al final de la legislatura: abre la web en «Evaluar al final» con todas tus respuestas ya cargadas. Si el enlace no funciona, pega el código escrito al final de este documento.</p>
       </div>
-      <template x-for="(bloque, b) in edicion.bloques" :key="bloque.id">
+      <template x-for="(bloque, b) in cuestionario.bloques" :key="bloque.id">
         <div>
           <h2 x-text="bloque.titulo"></h2>
           <p><b>Mi idea sale sobre todo de:</b> <span x-text="C.textoOrigen(estado, b)"></span></p>
@@ -384,7 +381,7 @@
       <table>
         <thead><tr><th>#</th><th>Pregunta</th><th>Dijiste</th><th>Pasó</th><th>Resultado</th></tr></thead>
         <tbody>
-          <template x-for="p in ev.edicion.preguntas" :key="p.indice">
+          <template x-for="p in ev.cuestionario.preguntas" :key="p.indice">
             <tr>
               <td x-text="p.indice + 1"></td>
               <td x-text="p.texto"></td>
@@ -395,7 +392,7 @@
           </template>
         </tbody>
       </table>
-      <p x-text="`Resultados oficiales${C.oficiales.actualizado ? ' actualizados el ' + C.fecha(C.oficiales.actualizado) : ''}: ${resueltas} de ${ev.edicion.preguntas.length} preguntas resueltas.`"></p>
+      <p x-text="`Resultados oficiales${C.oficiales.actualizado ? ' actualizados el ' + C.fecha(C.oficiales.actualizado) : ''}: ${resueltas} de ${ev.cuestionario.preguntas.length} preguntas resueltas.`"></p>
     </div>
   </template>
 </div>

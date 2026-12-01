@@ -18,31 +18,20 @@ Web estática, sin servidor ni paso de compilación: GitHub Pages sirve los arch
 ```
 index.html             La página: maquetado con atributos de Alpine (x-for, x-model…)
 estilos.css            Estilos de pantalla y de impresión
-preguntas/             Una edición del cuestionario por archivo (solo datos)
+preguntas.js           Bloques, preguntas y opciones (solo datos)
 resultados/oficiales.js  Qué pasó de verdad en cada pregunta
-js/comun.js            Listas comunes (votos, fuentes, seguridad…), registro de ediciones y textos
+js/comun.js            Listas comunes (votos, fuentes, seguridad…), registro del cuestionario y textos
 js/codigo.js           Formato del código de respuestas
 js/estadisticas.js     Aciertos, calibración, Brier y veredicto esperanza/miedo
 js/pdf.js              Generación y descarga de los PDF
 js/app.js              Estado de la página y acciones de los botones
-tests/compatibilidad.mjs  Comprueba que los códigos de las ediciones publicadas se siguen leyendo
 ```
 
 Para probarla en local: `python3 -m http.server 8765` y abre http://localhost:8765.
 
-## Ediciones y códigos
+## Códigos y cambios en las preguntas
 
-El código guarda las respuestas **por posición**, así que una edición publicada no se puede tocar: cambiar el número o el orden de bloques, preguntas u opciones haría que los códigos ya impresos dejaran de cargar o cargaran mal. Corregir una errata en un texto sí es seguro.
-
-Para cambiar el cuestionario:
-
-1. Copia la última edición en `preguntas/edicion-05.js` y edítala.
-2. Pon `edicion: '05'`, un `prefijo` de un carácter que no use ninguna otra edición (por ejemplo `'5'`) y `activa: true`; en la edición anterior pon `activa: false`.
-3. Añade su `<script>` en `index.html`, junto a las demás ediciones.
-
-La página rellena siempre la edición activa, pero «Evaluar al final» acepta códigos de cualquier edición registrada. Las ediciones 01–03 comparten el prefijo `1` porque se publicaron antes de que existiera el versionado; se distinguen por la longitud del código (198, 245 y 296 caracteres). La 04 usa el prefijo `4`.
-
-Antes de publicar, ejecuta `node tests/compatibilidad.mjs`: genera códigos con el código original de cada edición publicada y comprueba que la página actual los lee igual. Cuando publiques una edición nueva, añade su commit a la lista `publicadas` del test.
+El código guarda las respuestas **por posición**. Hasta que se publique la web, las preguntas de `preguntas.js` se pueden cambiar con libertad. Una vez publicada, no cambies el número ni el orden de bloques, preguntas u opciones: los códigos ya impresos dejarían de cargar o cargarían mal. Corregir una errata en un texto sí es seguro.
 
 ## Resultados oficiales
 
@@ -53,5 +42,5 @@ Para rellenarlos, abre la vista oculta `/#resultados`, que no está enlazada des
 1. Marca qué pasó en cada pregunta, o «No se puede saber». Puedes añadir el dato concreto y el enlace a la fuente.
 2. Descarga `oficiales.js`, sustituye con él `resultados/oficiales.js` y publica.
 
-La vista carga los resultados ya publicados, así que cada vez solo añades los nuevos. Cada entrada identifica la pregunta y la opción por su **texto exacto**, de modo que un resultado vale para todas las ediciones que tengan esa misma pregunta y esa misma opción. Si una edición antigua tenía otros tramos, esa pregunta queda pendiente en ella.
+La vista carga los resultados ya publicados, así que cada vez solo añades los nuevos. Cada entrada identifica la pregunta y la opción por su **texto exacto**: si cambias el texto de una pregunta u opción, vuelve a marcar su resultado.
 

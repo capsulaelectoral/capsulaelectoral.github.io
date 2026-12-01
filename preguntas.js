@@ -1,12 +1,9 @@
-/* Cápsula 2026 · edición 02
-   Segunda versión publicada (13 bloques, 72 preguntas).
-   Publicada en el commit d17273e.
+/* Cápsula 2026 · el cuestionario (17 bloques, 96 preguntas). Solo datos.
 
-   NO CAMBIES EL NÚMERO NI EL ORDEN de bloques, preguntas u opciones de una edición ya publicada:
-   los códigos guardan las respuestas por posición y dejarían de cargar (o cargarían mal).
-   Para cambiar el cuestionario, crea una edición nueva (ver README). */
+   Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
+   número ni el orden de bloques, preguntas u opciones (ver README). */
 
-const REAL_02 = [
+const REAL = [
   "Pierde más de 10 puntos frente al IPC",
   "Pierde entre 3 y 10 puntos",
   "Va a la par del IPC (± 3 puntos)",
@@ -15,9 +12,6 @@ const REAL_02 = [
 ];
 
 Capsula.registrar({
-  edicion: '02',
-  prefijo: '1', // las ediciones 01–03 comparten prefijo y se distinguen por la longitud del código
-  activa: false,
   bloques: [
     {
       id: "gob",
@@ -176,8 +170,8 @@ Capsula.registrar({
         },
         {
           texto: "Subida del salario mínimo entre 2026 y el último año de la legislatura, comparada con la del IPC en el mismo periodo",
-          opciones: REAL_02,
-          base: "1.221 €/mes en 14 pagas (2026); ha subido un 66 % desde 2018. Congelarlo cuatro años con un IPC del 3 % supondría perder unos 12 puntos. Para evaluarlo, compara la subida total del SMI con la calculadora de IPC del INE.",
+          opciones: REAL,
+          base: "1.221 €/mes en 14 pagas (2026); ha subido un 66 % desde 2018. Con un IPC del 3 % anual, congelarlo cuatro años supondría perder unos 12 puntos y subirlo un 5 % al año, ganar unos 8. Para evaluarlo, compara la subida total del SMI con la calculadora de IPC del INE.",
         },
         {
           texto: "¿Se bajará la tarifa estatal del IRPF de forma general (no solo con deducciones)?",
@@ -203,6 +197,56 @@ Capsula.registrar({
             "No"
           ],
           base: "40 horas semanales desde 1983.",
+        },
+        {
+          texto: "Tasa de temporalidad de los asalariados (EPA) al final",
+          opciones: [
+            "Menos del 12 %",
+            "12 – 14 %",
+            "14 – 17 %",
+            "17 – 19 %",
+            "Más del 19 %"
+          ],
+          base: "15,4 % (EPA, 3.er trimestre 2026); 14,9 % sin el efecto estacional, el mínimo histórico (BBVA Research a partir del INE).",
+        },
+        {
+          texto: "¿Qué pasará con la reforma laboral de 2021?",
+          opciones: [
+            "Se deroga",
+            "Se reforma en algo importante (contratación, despido o convenios)",
+            "Ajustes menores o sigue igual"
+          ],
+          base: "Vox propone derogarla. Feijóo dijo en 2023 que no la derogaría y haría «los ajustes que se acuerden con los agentes sociales».",
+        },
+        {
+          texto: "¿Seguirá siendo obligatorio el registro diario de la jornada laboral?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "Obligatorio desde 2019. Vox propone suprimir la obligación en su programa de desregulación de junio de 2026.",
+        },
+        {
+          texto: "Personas muertas en accidente de trabajo en el último año completo (incluidos los de camino al trabajo)",
+          opciones: [
+            "Menos de 550",
+            "550 – 650",
+            "650 – 820",
+            "820 – 920",
+            "Más de 920"
+          ],
+          base: "735 en 2025, 61 menos que en 2024; 584 de ellas durante la jornada (avance del Ministerio de Trabajo).",
+        },
+        {
+          texto: "Tasa de cobertura de las prestaciones por desempleo en diciembre del último año completo",
+          opciones: [
+            "Menos del 65 %",
+            "65 – 73 %",
+            "73 – 85 %",
+            "85 – 93 %",
+            "Más del 93 %"
+          ],
+          base: "79,09 % en diciembre de 2025, la más alta desde 2009; 78 % en mayo de 2026 (SEPE). Mide parados registrados que cobran una prestación o subsidio.",
         }
       ],
     },
@@ -213,7 +257,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "Subida de la pensión media de jubilación entre agosto de 2026 y el final, comparada con la del IPC en el mismo periodo",
-          opciones: REAL_02,
+          opciones: REAL,
           base: "1.574,9 €/mes (agosto 2026). La media suele crecer algo más que el IPC porque las pensiones nuevas son más altas que las que se extinguen.",
         },
         {
@@ -232,6 +276,57 @@ Capsula.registrar({
             "No"
           ],
           base: "La edad ordinaria llega a 67 años en 2027 por la reforma de 2011.",
+        }
+      ],
+    },
+    {
+      id: "soc",
+      titulo: "Pobreza y protección social",
+      descripcion: "Datos del INE, la Seguridad Social y Derechos Sociales.",
+      preguntas: [
+        {
+          texto: "Población en riesgo de pobreza o exclusión social (tasa AROPE) en el último dato",
+          opciones: [
+            "Menos del 22 %",
+            "22 – 24 %",
+            "24 – 27,5 %",
+            "27,5 – 29,5 %",
+            "Más del 29,5 %"
+          ],
+          base: "25,7 % en 2025, mínimo de la serie; 33,9 % entre los menores de 16 años (Encuesta de Condiciones de Vida, INE).",
+        },
+        {
+          texto: "Personas que cobran el Ingreso Mínimo Vital, o la prestación que lo sustituya, al final",
+          opciones: [
+            "Menos de 1,8 millones",
+            "1,8 – 2,3 millones",
+            "2,3 – 3,1 millones",
+            "3,1 – 3,6 millones",
+            "Más de 3,6 millones"
+          ],
+          base: "2.682.646 personas en 879.225 hogares (julio 2026); el 41 % son menores. El PP propone integrarlo con los subsidios en una «renta de activación» que se pierde al rechazar empleos sin causa de forma reiterada.",
+        },
+        {
+          texto: "Personas en lista de espera de la dependencia al final",
+          opciones: [
+            "Menos de 90.000",
+            "90.000 – 120.000",
+            "120.000 – 165.000",
+            "165.000 – 195.000",
+            "Más de 195.000"
+          ],
+          base: "142.887 en junio de 2026, mínimo histórico y un 21 % menos en un año; eran 311.445 a finales de 2020 (Derechos Sociales).",
+        },
+        {
+          texto: "Desigualdad de la renta (coeficiente de Gini) en el último dato",
+          opciones: [
+            "Menos de 29",
+            "29 – 30",
+            "30 – 31,6",
+            "31,6 – 32,6",
+            "Más de 32,6"
+          ],
+          base: "30,8 en 2025; 31,2 en 2024 y 32,0 en 2022 (Encuesta de Condiciones de Vida, INE). 0 sería igualdad total y 100, que una persona lo tuviera todo. El 20 % más rico ingresa 5,2 veces lo que el 20 % más pobre.",
         }
       ],
     },
@@ -289,7 +384,40 @@ Capsula.registrar({
             "Aprobada, pero frenada por los tribunales",
             "No"
           ],
-          base: "Medida antiokupación de los programas de PP y Vox.",
+          base: "Medida contra la ocupación ilegal de los programas de PP y Vox; hoy el desalojo por vía civil o penal suele tardar meses.",
+        },
+        {
+          texto: "Allanamientos y usurpaciones de inmuebles conocidos por la policía en el último año completo",
+          opciones: [
+            "Menos de 10.000",
+            "10.000 – 12.500",
+            "12.500 – 17.500",
+            "17.500 – 20.000",
+            "Más de 20.000"
+          ],
+          base: "14.875 en 2025, un 9,4 % menos que en 2024 (16.426) (Interior). La estadística no separa la ocupación de viviendas de otros inmuebles ni el allanamiento de la usurpación.",
+        },
+        {
+          texto: "Desahucios (lanzamientos practicados) en el último año completo",
+          opciones: [
+            "Menos de 15.000",
+            "15.000 – 20.000",
+            "20.000 – 30.000",
+            "30.000 – 35.000",
+            "Más de 35.000"
+          ],
+          base: "25.540 en 2025, un 11 % menos que en 2024 (27.564); en el primer trimestre de 2026, 4.005, un 45 % menos (CGPJ). Incluyen locales y viviendas que no son la residencia habitual.",
+        },
+        {
+          texto: "Tasa de emancipación de los jóvenes de 16 a 29 años al final",
+          opciones: [
+            "Menos del 11 %",
+            "11 – 13 %",
+            "13 – 16 %",
+            "16 – 18 %",
+            "Más del 18 %"
+          ],
+          base: "14,5 % en 2025, el peor dato de la serie; edad media de emancipación: 30,2 años (Observatorio de Emancipación del Consejo de la Juventud).",
         }
       ],
     },
@@ -406,7 +534,7 @@ Capsula.registrar({
           base: "6 en 2025, 17 en 2024 y 12 en 2023; 1 condena firme en 2025. De 2009 a 2025: 191 condenas sobre 2.655.581 denuncias (0,007 %).",
         },
         {
-          texto: "¿Creará el Gobierno una estadística oficial que cuente como «denuncias falsas» también las que acaban en archivo o absolución?",
+          texto: "¿Creará el Gobierno una estadística oficial de denuncias falsas con un criterio más amplio que la condena por ese delito?",
           opciones: [
             "Sí",
             "No"
@@ -467,6 +595,38 @@ Capsula.registrar({
             "No"
           ],
           base: "Se restringió en 2012 y se recuperó en 2018.",
+        }
+      ],
+    },
+    {
+      id: "edu",
+      titulo: "Educación",
+      descripcion: "Datos del Ministerio de Educación.",
+      preguntas: [
+        {
+          texto: "Gasto público en educación sobre el PIB en el último año con datos",
+          opciones: [
+            "Menos del 3,9 %",
+            "3,9 – 4,2 %",
+            "4,2 – 4,85 %",
+            "4,85 – 5,15 %",
+            "Más del 5,15 %"
+          ],
+          base: "4,53 % en 2023, último dato de la estadística del Ministerio de Educación. La LOMLOE fija como objetivo el 5 %.",
+        },
+        {
+          texto: "Presupuesto de la convocatoria general de becas del último curso de la legislatura, comparado con el de 2025-2026 y con el IPC del periodo",
+          opciones: REAL,
+          base: "2.544 millones de euros para 2025-2026, récord; en 2024-2025 se gastaron 2.565 millones en casi un millón de becarios (Ministerio de Educación).",
+        },
+        {
+          texto: "¿Qué pasará con la ley educativa de 2020 (LOMLOE)?",
+          opciones: [
+            "Se deroga y la sustituye una ley nueva",
+            "Se reforma en algo importante (religión, lengua vehicular, evaluación o conciertos)",
+            "Ajustes menores o sigue igual"
+          ],
+          base: "Se aprobó en 2020 con el voto en contra de PP y Vox.",
         }
       ],
     },
@@ -641,6 +801,61 @@ Capsula.registrar({
       ],
     },
     {
+      id: "cli",
+      titulo: "Clima y energía",
+      descripcion: "Datos de Red Eléctrica y del MITECO.",
+      preguntas: [
+        {
+          texto: "Porcentaje de la electricidad generada con renovables en el último año completo",
+          opciones: [
+            "Menos del 48 %",
+            "48 – 52 %",
+            "52 – 59 %",
+            "59 – 63 %",
+            "Más del 63 %"
+          ],
+          base: "55,5 % en 2025 y 56,8 % en 2024 (Red Eléctrica). Con el autoconsumo, 56,6 % en 2025.",
+        },
+        {
+          texto: "Emisiones brutas de gases de efecto invernadero en el último año con datos",
+          opciones: [
+            "Menos de 240 Mt",
+            "240 – 255 Mt",
+            "255 – 285 Mt",
+            "285 – 300 Mt",
+            "Más de 300 Mt"
+          ],
+          base: "270,7 millones de toneladas de CO₂ equivalente en 2025, un 1,1 % más que en 2024 y un 4,8 % menos que en 1990 (avance del inventario, MITECO). El plan vigente apunta a un 32 % menos que en 1990 en 2030.",
+        },
+        {
+          texto: "¿Qué pasará con la Ley de Cambio Climático de 2021?",
+          opciones: [
+            "Se deroga",
+            "Se reforma rebajando objetivos o plazos",
+            "Sigue igual o se refuerza"
+          ],
+          base: "Vox propone derogarla. El PP propone «revisar los ritmos de cada sector» y reformular el plan de energía y clima con «neutralidad tecnológica».",
+        },
+        {
+          texto: "¿Se eliminará el calendario de cierre de las centrales nucleares?",
+          opciones: [
+            "Sí",
+            "No (aunque se prorrogue alguna central)"
+          ],
+          base: "El Gobierno prorrogó Almaraz hasta junio de 2030 en agosto de 2026; Ascó I y Cofrentes cierran en 2030 según el calendario. El PP propone eliminar el calendario de las cinco centrales.",
+        },
+        {
+          texto: "¿Seguirán siendo obligatorias las zonas de bajas emisiones en los municipios de más de 50.000 habitantes?",
+          opciones: [
+            "Sí",
+            "Siguen, pero sin plazo ni sanciones para quien no las aplique",
+            "No, dejan de ser obligatorias"
+          ],
+          base: "Las impone la Ley de Cambio Climático de 2021.",
+        }
+      ],
+    },
+    {
       id: "ter",
       titulo: "Cataluña y modelo territorial",
       descripcion: "",
@@ -701,7 +916,7 @@ Capsula.registrar({
             "42 – 44",
             "Más de 44"
           ],
-          base: "40,5 en el primer semestre de 2026, en la banda baja de la serie (Interior).",
+          base: "40,5 en el primer semestre de 2026, en la banda baja de la serie (Interior). Solo recoge los hechos conocidos: muchos no se denuncian.",
         },
         {
           texto: "Gasto en defensa sobre el PIB en el último año",
@@ -737,7 +952,7 @@ Capsula.registrar({
             "Sí",
             "No"
           ],
-          base: "En 2026 el Supremo condenó al exministro Ábalos a 24 años.",
+          base: "En 2026 el Supremo condenó al exministro Ábalos (PSOE) a 24 años; en 2018, la sentencia del caso Gürtel (PP) precipitó la moción de censura contra Rajoy.",
         },
         {
           texto: "¿Habrá alguna huelga general convocada por CCOO y UGT?",
@@ -746,6 +961,52 @@ Capsula.registrar({
             "No"
           ],
           base: "La última fue en 2012.",
+        }
+      ],
+    },
+    {
+      id: "lib",
+      titulo: "Libertades y acción exterior",
+      descripcion: "Datos de Reporteros Sin Fronteras, Exteriores y la OCDE.",
+      preguntas: [
+        {
+          texto: "Puesto de España en la Clasificación Mundial de la Libertad de Prensa (RSF) al final",
+          opciones: [
+            "Del 1.º al 15.º",
+            "16.º – 24.º",
+            "25.º – 33.º",
+            "34.º – 42.º",
+            "Peor que el 42.º"
+          ],
+          base: "29.º de 180 en 2026 (75,42 puntos); era 23.º en 2025 (Reporteros Sin Fronteras).",
+        },
+        {
+          texto: "¿Qué pasará con la Ley de Seguridad Ciudadana de 2015?",
+          opciones: [
+            "Se endurece",
+            "Sigue igual",
+            "Se reforma y se suavizan sanciones"
+          ],
+          base: "La reforma que tramitaban el PSOE y sus socios llevaba parada en el Congreso desde 2025 y decayó con la disolución de las Cortes.",
+        },
+        {
+          texto: "Ayuda Oficial al Desarrollo sobre la renta nacional bruta en el último año con datos",
+          opciones: [
+            "Menos del 0,15 %",
+            "0,15 – 0,22 %",
+            "0,22 – 0,32 %",
+            "0,32 – 0,40 %",
+            "Más del 0,40 %"
+          ],
+          base: "Unos 4.550 millones de euros en 2025, alrededor del 0,27 % de la RNB (Exteriores e INE); la media de los donantes de la OCDE fue el 0,26 %. La Ley 1/2023 fija el 0,7 % para 2030.",
+        },
+        {
+          texto: "¿Seguirá vigente el embargo de armas a Israel aprobado en 2025?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "Real Decreto-ley 10/2025, convalidado por el Congreso el 8 de octubre de 2025 por 178 votos a 169; admite excepciones por «interés nacional».",
         }
       ],
     },

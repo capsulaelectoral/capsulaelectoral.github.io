@@ -1,5 +1,5 @@
-/* Datos comunes a todas las ediciones y registro de ediciones.
-   Se carga antes que los archivos de preguntas/, que llaman a Capsula.registrar(). */
+/* Datos comunes y registro del cuestionario.
+   Se carga antes que preguntas.js, que llama a Capsula.registrar(). */
 
 const Capsula = {
   // Nivel de seguridad y su letra en el código ('5' = 50 %, '6' = 60 %… '0' = 99 %).
@@ -27,31 +27,26 @@ const Capsula = {
   // los QR ya impresos dejan de funcionar (el código escrito sigue valiendo).
   URL_WEB: 'https://gontxomde.github.io/capsula-2026/',
 
-  ediciones: [],
+  cuestionario: null,
 
-  /* Cada archivo de preguntas/ registra una edición. Se añade la lista plana de preguntas
+  /* preguntas.js registra el cuestionario. Se añade la lista plana de preguntas
      (cada una sabe a qué bloque pertenece) y la longitud de sus códigos. */
-  registrar(edicion) {
-    edicion.preguntas = edicion.bloques.flatMap((bloque, b) =>
+  registrar(cuestionario) {
+    cuestionario.preguntas = cuestionario.bloques.flatMap((bloque, b) =>
       bloque.preguntas.map(p => ({ ...p, bloque: b })));
-    edicion.preguntas.forEach((p, i) => { p.indice = i; });
-    edicion.bloques.forEach((bloque, b) => {
-      bloque.lista = edicion.preguntas.filter(p => p.bloque === b);
+    cuestionario.preguntas.forEach((p, i) => { p.indice = i; });
+    cuestionario.bloques.forEach((bloque, b) => {
+      bloque.lista = cuestionario.preguntas.filter(p => p.bloque === b);
     });
     // prefijo + fecha (8) + voto, ideología, sentimiento (3) + fuentes (2) + un origen por bloque
     // + tres caracteres por pregunta + suma de control (2)
-    edicion.longitudCodigo = 1 + 8 + 5 + edicion.bloques.length + edicion.preguntas.length * 3 + 2;
-    this.ediciones.push(edicion);
-  },
-
-  activa() {
-    return this.ediciones.find(e => e.activa);
+    cuestionario.longitudCodigo = 1 + 8 + 5 + cuestionario.bloques.length + cuestionario.preguntas.length * 3 + 2;
+    this.cuestionario = cuestionario;
   },
 
   /* ---- Resultados oficiales (resultados/oficiales.js) ----
      Los pone quien mantiene la web, no cada persona. Cada entrada identifica la pregunta y
-     la opción que ocurrió por su texto exacto, así valen para todas las ediciones que
-     compartan esa pregunta y esa opción. */
+     la opción que ocurrió por su texto exacto. */
 
   oficiales: { actualizado: '', entradas: [] },
 
@@ -59,12 +54,12 @@ const Capsula = {
     this.oficiales = oficiales;
   },
 
-  /* Resultado de cada pregunta de una edición: { opcion, dato, fuente }.
+  /* Resultado de cada pregunta: { opcion, dato, fuente }.
      opcion: n = la que ocurrió · -2 = no se puede saber · -1 = pendiente (sin dato todavía,
-     o la opción que ocurrió no existe en esta edición porque sus tramos eran otros). */
-  resultadosDe(edicion) {
+     o el texto de la opción no coincide con ninguna de la pregunta). */
+  resultadosDe(cuestionario) {
     const porTexto = new Map(this.oficiales.entradas.map(e => [e.pregunta, e]));
-    return edicion.preguntas.map(p => {
+    return cuestionario.preguntas.map(p => {
       const e = porTexto.get(p.texto);
       if (!e) return { opcion: -1, dato: '', fuente: '' };
       const opcion = e.ocurrio === null ? -2 : p.opciones.indexOf(e.ocurrio);

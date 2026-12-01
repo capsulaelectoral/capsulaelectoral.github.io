@@ -102,7 +102,7 @@ const Pdf = (() => {
 
   /* ---- Documentos ---- */
 
-  function respuestas(edicion, estado, alias, codigo) {
+  function respuestas(cuestionario, estado, alias, codigo) {
     const P = nuevo();
     texto(P, 'Cápsula 2026 · Lo que espero y lo que temo del próximo Gobierno', { size: 17, bold: true, gap: 6 });
     texto(P, 'Sobre cerrado tras las elecciones generales del 29 de noviembre de 2026. Ábrase al final de la legislatura.', { gap: 8 });
@@ -113,12 +113,12 @@ const Pdf = (() => {
       + 'Si el enlace no funciona, pega el código escrito al final de este documento.';
     bloqueQr(P, enlace, 'Abre el sobre con este QR', explicacionQr);
 
-    edicion.bloques.forEach((bloque, b) => {
+    cuestionario.bloques.forEach((bloque, b) => {
       saltoSiFalta(P, 150);
       texto(P, bloque.titulo, { size: 12.5, bold: true, gap: 2 });
       texto(P, 'Mi idea sale sobre todo de: ' + Capsula.textoOrigen(estado, b), { size: 8.5, color: 90 });
       const filas = [];
-      edicion.preguntas.forEach((p, i) => {
+      cuestionario.preguntas.forEach((p, i) => {
         if (p.bloque !== b) return;
         const r = estado.respuestas[i];
         filas.push([
@@ -149,7 +149,7 @@ const Pdf = (() => {
     return P.doc.output('blob');
   }
 
-  function evaluacion(edicion, estado, oficiales, stats) {
+  function evaluacion(cuestionario, estado, oficiales, stats) {
     const { pct, decimal } = Estadisticas;
     const resultados = oficiales.map(o => o.opcion);
     const resueltas = resultados.filter(r => r !== -1).length;
@@ -159,7 +159,7 @@ const Pdf = (() => {
     Capsula.lineasPerfil(estado, '').forEach(l => texto(P, l.replace(/^Nombre: —\s+·\s+/, ''), { size: 9.5, gap: 1 }));
     P.y += 6;
     const act = Capsula.oficiales.actualizado;
-    texto(P, `Resultados oficiales${act ? ' actualizados el ' + Capsula.fecha(act) : ''}: ${resueltas} de ${edicion.preguntas.length} preguntas resueltas. Las pendientes no cuentan.`, { size: 9.5, color: 60, gap: 10 });
+    texto(P, `Resultados oficiales${act ? ' actualizados el ' + Capsula.fecha(act) : ''}: ${resueltas} de ${cuestionario.preguntas.length} preguntas resueltas. Las pendientes no cuentan.`, { size: 9.5, color: 60, gap: 10 });
 
     const t = stats.todo;
     if (t.n) {
@@ -174,7 +174,7 @@ const Pdf = (() => {
     }
 
     texto(P, 'Detalle', { size: 12.5, bold: true, gap: 4 });
-    tabla(P, ['#', 'Pregunta', 'Dijiste', 'Pasó', 'Resultado'], edicion.preguntas.map((p, i) => [
+    tabla(P, ['#', 'Pregunta', 'Dijiste', 'Pasó', 'Resultado'], cuestionario.preguntas.map((p, i) => [
       String(i + 1),
       p.texto,
       Capsula.textoRespuesta(p, estado.respuestas[i]),

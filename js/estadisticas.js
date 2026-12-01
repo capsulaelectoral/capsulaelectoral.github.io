@@ -7,9 +7,9 @@ const Estadisticas = (() => {
 
   /* Agrupa las preguntas que cumplen el filtro.
      n: preguntas · acierto: tasa de acierto · seguridad: seguridad media · brier: error cuadrático medio. */
-  function grupo(edicion, estado, resultados, filtro) {
+  function grupo(cuestionario, estado, resultados, filtro) {
     let n = 0, aciertos = 0, seguridad = 0, brier = 0;
-    edicion.preguntas.forEach((p, i) => {
+    cuestionario.preguntas.forEach((p, i) => {
       const r = estado.respuestas[i];
       if (r.opcion < 0 || resultados[i] < 0 || !filtro(r, p)) return;
       const acierto = resultados[i] === r.opcion ? 1 : 0;
@@ -37,8 +37,8 @@ const Estadisticas = (() => {
     return `Fuiste más prudente de la cuenta: acertaste el ${pct(todo.acierto)} con una seguridad media del ${pct(todo.seguridad)}.`;
   }
 
-  function calcular(edicion, estado, resultados) {
-    const g = filtro => grupo(edicion, estado, resultados, filtro);
+  function calcular(cuestionario, estado, resultados) {
+    const g = filtro => grupo(cuestionario, estado, resultados, filtro);
     const todo = g(() => true);
     const porValoracion = Capsula.VALORACION.map((v, j) => [v[1], g(r => r.valoracion === j)]);
     const [esperanza, miedo] = porValoracion.map(x => x[1]);
