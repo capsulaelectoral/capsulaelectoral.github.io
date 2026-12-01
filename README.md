@@ -15,7 +15,7 @@ Las cifras de partida son las publicadas a 1 de diciembre de 2026 por el INE, el
 
 ## Cómo está hecho
 
-Web estática, sin servidor ni paso de compilación: GitHub Pages sirve los archivos tal cual. La interfaz usa [Alpine.js](https://alpinejs.dev); el PDF, jsPDF y jspdf-autotable, y el QR, qrcode-generator. Las cuatro librerías están copiadas en `vendor/` para que la página siga funcionando aunque desaparezca un CDN; jsPDF solo se carga al pulsar «Descargar PDF». Si no carga, la página recurre al diálogo de imprimir.
+Web estática, sin servidor ni paso de compilación: GitHub Pages sirve los archivos tal cual. La interfaz usa [Alpine.js](https://alpinejs.dev); el PDF, jsPDF y jspdf-autotable, y el QR, qrcode-generator. Las cuatro librerías y las tipografías (Newsreader y Public Sans, en `vendor/fuentes/`) están copiadas en `vendor/` para que la página siga funcionando aunque desaparezca un CDN; jsPDF solo se carga al pulsar «Descargar PDF». Si no carga, la página recurre al diálogo de imprimir.
 
 ```
 index.html             La página: maquetado con atributos de Alpine (x-for, x-model…)
