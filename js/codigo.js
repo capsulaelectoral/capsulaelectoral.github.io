@@ -7,7 +7,7 @@
      │ │        │ │ │ │  └ por bloque: de dónde sale la idea (base 36)
      │ │        │ │ │ └ fuentes de noticias: máscara de bits en hexadecimal
      │ │        │ │ └ sentimiento + 1
-     │ │        │ └ ideología 0–10 en base 36 (10 = 'a')
+     │ │        │ └ ideología 0-10 en base 36 (10 = 'a')
      │ │        └ voto (índice en base 36)
      │ └ fecha en que se rellenó (AAAAMMDD)
      └ versión del formato (siempre '1')

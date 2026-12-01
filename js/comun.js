@@ -94,7 +94,7 @@ const Capsula = {
     const o = (lista, i) => (i < 0 ? '—' : lista[i]);
     return [
       `Nombre: ${alias || '—'}   ·   Fecha: ${this.fecha(estado.fecha) || '—'}   ·   Voto 29N: ${o(this.VOTOS, estado.voto)}`,
-      `Ideología (0–10): ${estado.ideologia < 0 ? '—' : estado.ideologia}   ·   Sentimiento: ${o(this.SENTIMIENTO, estado.sentimiento)}`,
+      `Ideología (0-10): ${estado.ideologia < 0 ? '—' : estado.ideologia}   ·   Sentimiento: ${o(this.SENTIMIENTO, estado.sentimiento)}`,
       `Noticias por: ${fuentes}`,
     ];
   },

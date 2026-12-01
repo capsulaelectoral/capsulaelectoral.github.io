@@ -16,7 +16,7 @@ Capsula.registrar({
         {
           texto: "¿Qué fórmula tendrá el Gobierno que salga de la investidura?",
           opciones: [
-            "Coalición PP–Vox, con ministros de Vox",
+            "Coalición PP-Vox, con ministros de Vox",
             "Gobierno solo del PP con acuerdo de legislatura con Vox",
             "Gobierno solo del PP investido con la abstención del PSOE",
             "No hay investidura: se repiten las elecciones"
@@ -44,14 +44,14 @@ Capsula.registrar({
           base: "El PP apunta a mediados de enero de 2027.",
         },
         {
-          texto: "Si hay acuerdo PP–Vox, ¿cuánto durará?",
+          texto: "Si hay acuerdo PP-Vox, ¿cuánto durará?",
           opciones: [
             "Se rompe en el primer año",
             "Se rompe en el segundo o tercer año",
             "Dura toda la legislatura",
             "No llegó a haber acuerdo formal"
           ],
-          base: "Los gobiernos autonómicos PP–Vox de 2023 se rompieron en 2024; en 2026 se reeditaron en Extremadura, Aragón, Castilla y León y Andalucía.",
+          base: "Los gobiernos autonómicos PP-Vox de 2023 se rompieron en 2024; en 2026 se reeditaron en Extremadura, Aragón, Castilla y León y Andalucía.",
         },
         {
           texto: "¿Cuándo serán las siguientes elecciones generales?",
@@ -92,9 +92,9 @@ Capsula.registrar({
           texto: "Tasa de paro (EPA) al final de la legislatura",
           opciones: [
             "Menos del 8 %",
-            "8 – 9,5 %",
-            "9,5 – 11 %",
-            "11 – 12,5 %",
+            "8 - 9,5 %",
+            "9,5 - 11 %",
+            "11 - 12,5 %",
             "Más del 12,5 %"
           ],
           base: "10,18 % (EPA, 3.er trimestre 2026, INE).",
@@ -103,9 +103,9 @@ Capsula.registrar({
           texto: "Afiliados autónomos a la Seguridad Social (RETA) al final",
           opciones: [
             "Menos de 3,2 millones",
-            "3,2 – 3,4 millones",
-            "3,4 – 3,6 millones",
-            "3,6 – 3,8 millones",
+            "3,2 - 3,4 millones",
+            "3,4 - 3,6 millones",
+            "3,6 - 3,8 millones",
             "Más de 3,8 millones"
           ],
           base: "Superaron por primera vez los 3,5 millones en octubre de 2026 (Seguridad Social). Desde 2023 cotizan según sus rendimientos reales, con un sistema que se completa hasta 2032.",
@@ -114,9 +114,9 @@ Capsula.registrar({
           texto: "Asalariados del sector público (EPA) al final",
           opciones: [
             "Menos de 3,3 millones",
-            "3,3 – 3,55 millones",
-            "3,55 – 3,9 millones",
-            "3,9 – 4,15 millones",
+            "3,3 - 3,55 millones",
+            "3,55 - 3,9 millones",
+            "3,9 - 4,15 millones",
             "Más de 4,15 millones"
           ],
           base: "3,74 millones (EPA, 3.er trimestre 2026), unos 204.000 más que un año antes (INE).",
@@ -125,9 +125,9 @@ Capsula.registrar({
           texto: "Crecimiento real medio anual del PIB (descontada la inflación) entre 2027 y 2030",
           opciones: [
             "Menos del 1 % (incluida una recesión)",
-            "1 – 2 %",
-            "2 – 3 %",
-            "3 – 4 %",
+            "1 - 2 %",
+            "2 - 3 %",
+            "3 - 4 %",
             "Más del 4 %"
           ],
           base: "+2,6 % en 2025, en volumen (Contabilidad Nacional Trimestral, INE).",
@@ -136,9 +136,9 @@ Capsula.registrar({
           texto: "Inflación (IPC de diciembre sobre diciembre) en el último año completo de la legislatura",
           opciones: [
             "Menos del 1 %",
-            "1 – 2 %",
-            "2 – 4 %",
-            "4 – 5 %",
+            "1 - 2 %",
+            "2 - 4 %",
+            "4 - 5 %",
             "Más del 5 %"
           ],
           base: "2,9 % en 2025 y 2,8 % en 2024 (IPC, INE).",
@@ -147,9 +147,9 @@ Capsula.registrar({
           texto: "Deuda pública sobre el PIB al final",
           opciones: [
             "Menos del 91 %",
-            "91 – 97 %",
-            "97 – 103 %",
-            "103 – 109 %",
+            "91 - 97 %",
+            "97 - 103 %",
+            "103 - 109 %",
             "Más del 109 %"
           ],
           base: "100,3 % (septiembre 2026, Banco de España).",
@@ -158,9 +158,9 @@ Capsula.registrar({
           texto: "Déficit público del último año completo",
           opciones: [
             "Menos del 1 % del PIB (o superávit)",
-            "1 – 2 %",
-            "2 – 3 %",
-            "3 – 4 %",
+            "1 - 2 %",
+            "2 - 3 %",
+            "3 - 4 %",
             "Más del 4 %"
           ],
           base: "2,4 % en 2025 (2,2 % sin el gasto por la DANA) y 3,2 % en 2024 (notificación a Eurostat).",
@@ -169,9 +169,9 @@ Capsula.registrar({
           texto: "Presión fiscal (impuestos y cotizaciones sociales sobre el PIB) en el último año con datos",
           opciones: [
             "Menos del 35 %",
-            "35 – 36,5 %",
-            "36,5 – 39,1 %",
-            "39,1 – 40,6 %",
+            "35 - 36,5 %",
+            "36,5 - 39,1 %",
+            "39,1 - 40,6 %",
             "Más del 40,6 %"
           ],
           base: "37,8 % en 2025 y 36,8 % en 2024; la media de la eurozona fue el 40,3 % en 2025. Es el país de la UE donde más ha subido en la última década, casi todo por los impuestos sobre el trabajo (Comisión Europea).",
@@ -180,9 +180,9 @@ Capsula.registrar({
           texto: "Salario mínimo del último año de la legislatura, en euros de 2026 (descontada la inflación)",
           opciones: [
             "Menos de 1.100 €/mes (pierde más del 10 % de poder de compra)",
-            "1.100 – 1.185 €/mes (pierde entre el 3 y el 10 %)",
-            "1.185 – 1.260 €/mes (lo mantiene, ± 3 %)",
-            "1.260 – 1.345 €/mes (gana entre el 3 y el 10 %)",
+            "1.100 - 1.185 €/mes (pierde entre el 3 y el 10 %)",
+            "1.185 - 1.260 €/mes (lo mantiene, ± 3 %)",
+            "1.260 - 1.345 €/mes (gana entre el 3 y el 10 %)",
             "Más de 1.345 €/mes (gana más del 10 %)"
           ],
           base: "1.221 €/mes en 14 pagas en 2026 (BOE). Con una inflación del 3 % anual, un SMI de 1.375 € en 2030 equivaldría a esos mismos 1.221 € de 2026: subirlo menos es perder poder de compra.",
@@ -217,9 +217,9 @@ Capsula.registrar({
           texto: "Tasa de temporalidad de los asalariados (EPA) al final",
           opciones: [
             "Menos del 12 %",
-            "12 – 14 %",
-            "14 – 17 %",
-            "17 – 19 %",
+            "12 - 14 %",
+            "14 - 17 %",
+            "17 - 19 %",
             "Más del 19 %"
           ],
           base: "15,4 % (EPA, 3.er trimestre 2026); 14,9 % sin el efecto estacional, el mínimo histórico (BBVA Research a partir del INE).",
@@ -245,9 +245,9 @@ Capsula.registrar({
           texto: "Personas muertas en accidente de trabajo en el último año completo (incluidos los de camino al trabajo)",
           opciones: [
             "Menos de 550",
-            "550 – 650",
-            "650 – 820",
-            "820 – 920",
+            "550 - 650",
+            "650 - 820",
+            "820 - 920",
             "Más de 920"
           ],
           base: "735 en 2025, 61 menos que en 2024; 584 de ellas durante la jornada (avance del Ministerio de Trabajo).",
@@ -256,9 +256,9 @@ Capsula.registrar({
           texto: "Tasa de cobertura de las prestaciones por desempleo en diciembre del último año completo",
           opciones: [
             "Menos del 65 %",
-            "65 – 73 %",
-            "73 – 85 %",
-            "85 – 93 %",
+            "65 - 73 %",
+            "73 - 85 %",
+            "85 - 93 %",
             "Más del 93 %"
           ],
           base: "79,09 % en diciembre de 2025, la más alta desde 2009 (SEPE). Mide parados registrados que cobran una prestación o subsidio.",
@@ -274,9 +274,9 @@ Capsula.registrar({
           texto: "Pensión media de jubilación al final, en euros de agosto de 2026 (descontada la inflación)",
           opciones: [
             "Menos de 1.415 €/mes (pierde más del 10 % de poder de compra)",
-            "1.415 – 1.530 €/mes (pierde entre el 3 y el 10 %)",
-            "1.530 – 1.620 €/mes (la mantiene, ± 3 %)",
-            "1.620 – 1.730 €/mes (gana entre el 3 y el 10 %)",
+            "1.415 - 1.530 €/mes (pierde entre el 3 y el 10 %)",
+            "1.530 - 1.620 €/mes (la mantiene, ± 3 %)",
+            "1.620 - 1.730 €/mes (gana entre el 3 y el 10 %)",
             "Más de 1.730 €/mes (gana más del 10 %)"
           ],
           base: "1.574,9 €/mes (agosto 2026, Seguridad Social). La media suele crecer algo más que el IPC aunque cada pensión solo se actualice con él, porque las pensiones nuevas son más altas que las que se extinguen.",
@@ -309,9 +309,9 @@ Capsula.registrar({
           texto: "Población en riesgo de pobreza o exclusión social (tasa AROPE) en el último dato",
           opciones: [
             "Menos del 22 %",
-            "22 – 24 %",
-            "24 – 27,5 %",
-            "27,5 – 29,5 %",
+            "22 - 24 %",
+            "24 - 27,5 %",
+            "27,5 - 29,5 %",
             "Más del 29,5 %"
           ],
           base: "25,7 % en 2025, mínimo de la serie; 33,9 % entre los menores de 16 años (Encuesta de Condiciones de Vida, INE).",
@@ -320,9 +320,9 @@ Capsula.registrar({
           texto: "Personas que cobran el Ingreso Mínimo Vital, o la prestación que lo sustituya, al final",
           opciones: [
             "Menos de 1,8 millones",
-            "1,8 – 2,3 millones",
-            "2,3 – 3,1 millones",
-            "3,1 – 3,6 millones",
+            "1,8 - 2,3 millones",
+            "2,3 - 3,1 millones",
+            "3,1 - 3,6 millones",
             "Más de 3,6 millones"
           ],
           base: "2.682.646 personas en 879.225 hogares (julio 2026); el 41 % son menores. El PP propone integrarlo con los subsidios en una «renta de activación» que se pierde al rechazar empleos sin causa de forma reiterada.",
@@ -331,9 +331,9 @@ Capsula.registrar({
           texto: "Personas en lista de espera de la dependencia al final",
           opciones: [
             "Menos de 90.000",
-            "90.000 – 120.000",
-            "120.000 – 165.000",
-            "165.000 – 195.000",
+            "90.000 - 120.000",
+            "120.000 - 165.000",
+            "165.000 - 195.000",
             "Más de 195.000"
           ],
           base: "142.887 en junio de 2026, mínimo histórico y un 21 % menos en un año; eran 311.445 a finales de 2020 (Derechos Sociales).",
@@ -342,9 +342,9 @@ Capsula.registrar({
           texto: "Desigualdad de la renta (coeficiente de Gini) en el último dato",
           opciones: [
             "Menos de 29",
-            "29 – 30",
-            "30 – 31,6",
-            "31,6 – 32,6",
+            "29 - 30",
+            "30 - 31,6",
+            "31,6 - 32,6",
             "Más de 32,6"
           ],
           base: "30,8 en 2025; 31,2 en 2024 y 32,0 en 2022 (Encuesta de Condiciones de Vida, INE). 0 sería igualdad total y 100, que una persona lo tuviera todo. El 20 % más rico ingresa 5,2 veces lo que el 20 % más pobre.",
@@ -353,9 +353,9 @@ Capsula.registrar({
           texto: "Hijos por mujer (indicador coyuntural de fecundidad) en el último dato",
           opciones: [
             "Menos de 1,00",
-            "1,00 – 1,06",
-            "1,06 – 1,16",
-            "1,16 – 1,22",
+            "1,00 - 1,06",
+            "1,06 - 1,16",
+            "1,16 - 1,22",
             "Más de 1,22"
           ],
           base: "1,11 en 2025, 1,10 en 2024 y 1,16 en 2022 (INE). Para que una generación se reemplace a sí misma hacen falta unos 2,1.",
@@ -371,9 +371,9 @@ Capsula.registrar({
           texto: "Subida de los precios de los alimentos (IPC de alimentos y bebidas no alcohólicas, de diciembre sobre diciembre) en el último año completo",
           opciones: [
             "Menos del 0 % (bajan)",
-            "0 – 2 %",
-            "2 – 4 %",
-            "4 – 6 %",
+            "0 - 2 %",
+            "2 - 4 %",
+            "4 - 6 %",
             "Más del 6 %"
           ],
           base: "3,0 % en 2025 y 1,8 % en 2024; 2,4 % en octubre de 2026 (IPC, INE).",
@@ -382,9 +382,9 @@ Capsula.registrar({
           texto: "Salario bruto anual medio (Encuesta Anual de Estructura Salarial) en el último dato, en euros de 2024 (descontada la inflación)",
           opciones: [
             "Menos de 27.000 € (pierde más del 8 % de poder de compra)",
-            "27.000 – 28.700 € (pierde entre el 3 y el 8 %)",
-            "28.700 – 30.400 € (lo mantiene, ± 3 %)",
-            "30.400 – 32.100 € (gana entre el 3 y el 8 %)",
+            "27.000 - 28.700 € (pierde entre el 3 y el 8 %)",
+            "28.700 - 30.400 € (lo mantiene, ± 3 %)",
+            "30.400 - 32.100 € (gana entre el 3 y el 8 %)",
             "Más de 32.100 € (gana más del 8 %)"
           ],
           base: "29.540 € en 2024 y 28.050 € en 2023; la mediana, 24.497 € en 2024 (INE). La encuesta sale con año y medio de retraso: al final de la legislatura, el último dato será de 2028 o 2029.",
@@ -402,9 +402,9 @@ Capsula.registrar({
           texto: "Precio medio del mercado mayorista de la electricidad en el último año completo, en euros de 2025 (descontada la inflación)",
           opciones: [
             "Menos de 40 €/MWh",
-            "40 – 55 €/MWh",
-            "55 – 75 €/MWh",
-            "75 – 90 €/MWh",
+            "40 - 55 €/MWh",
+            "55 - 75 €/MWh",
+            "75 - 90 €/MWh",
             "Más de 90 €/MWh"
           ],
           base: "65,3 €/MWh en 2025, 63,0 en 2024 y 87,1 en 2023 (CNMC, mercado diario). Marca buena parte de la factura de quien tiene la tarifa regulada (PVPC).",
@@ -421,9 +421,9 @@ Capsula.registrar({
           texto: "Personas que no pueden permitirse mantener su vivienda a una temperatura adecuada, en el último dato",
           opciones: [
             "Menos del 11 %",
-            "11 – 13,5 %",
-            "13,5 – 18,5 %",
-            "18,5 – 21 %",
+            "11 - 13,5 %",
+            "13,5 - 18,5 %",
+            "18,5 - 21 %",
             "Más del 21 %"
           ],
           base: "15,9 % en 2025, 17,6 % en 2024 y 20,7 % en 2023 (Encuesta de Condiciones de Vida, INE). Es el indicador más usado de pobreza energética.",
@@ -439,9 +439,9 @@ Capsula.registrar({
           texto: "Precio medio de la vivienda usada (idealista) al final, en euros de junio de 2026 (descontada la inflación)",
           opciones: [
             "Menos de 2.000 €/m² (cae más del 30 % en términos reales)",
-            "2.000 – 2.550 €/m² (cae entre el 10 y el 30 %)",
-            "2.550 – 3.100 €/m² (± 10 %)",
-            "3.100 – 3.650 €/m² (sube entre el 10 y el 30 %)",
+            "2.000 - 2.550 €/m² (cae entre el 10 y el 30 %)",
+            "2.550 - 3.100 €/m² (± 10 %)",
+            "3.100 - 3.650 €/m² (sube entre el 10 y el 30 %)",
             "Más de 3.650 €/m² (sube más del 30 %)"
           ],
           base: "2.823 €/m² en junio de 2026, un 15,8 % más que un año antes (idealista): unos 12 puntos por encima del IPC (3,2 %).",
@@ -450,12 +450,12 @@ Capsula.registrar({
           texto: "Precio medio del alquiler (idealista) al final, en euros de julio de 2026 (descontada la inflación)",
           opciones: [
             "Menos de 11 €/m²",
-            "11 – 14 €/m²",
-            "14 – 16,5 €/m²",
-            "16,5 – 19,5 €/m²",
+            "11 - 14 €/m²",
+            "14 - 16,5 €/m²",
+            "16,5 - 19,5 €/m²",
             "Más de 19,5 €/m²"
           ],
-          base: "15,3 €/m², récord (idealista, junio–julio 2026).",
+          base: "15,3 €/m², récord (idealista, junio-julio 2026).",
         },
         {
           texto: "¿Qué pasará con la Ley de Vivienda de 2023?",
@@ -496,9 +496,9 @@ Capsula.registrar({
           texto: "Llegadas irregulares en el último año completo de la legislatura",
           opciones: [
             "Menos de 15.000",
-            "15.000 – 25.000",
-            "25.000 – 50.000",
-            "50.000 – 60.000",
+            "15.000 - 25.000",
+            "25.000 - 50.000",
+            "50.000 - 60.000",
             "Más de 60.000"
           ],
           base: "36.775 en 2025, un 42,6 % menos que en 2024 (64.019); 32.925 llegaron por mar (Interior). Son en torno al 6 % de las entradas de extranjeros.",
@@ -507,9 +507,9 @@ Capsula.registrar({
           texto: "Población nacida en el extranjero, en % del total, al final",
           opciones: [
             "Menos del 18 %",
-            "18 – 19,5 %",
-            "19,5 – 21 %",
-            "21 – 22,5 %",
+            "18 - 19,5 %",
+            "19,5 - 21 %",
+            "21 - 22,5 %",
             "Más del 22,5 %"
           ],
           base: "20,3 % en enero de 2026: más de 10 millones de personas.",
@@ -560,9 +560,9 @@ Capsula.registrar({
           texto: "Mujeres asesinadas por su pareja o expareja en el último año completo",
           opciones: [
             "Menos de 36",
-            "36 – 44",
-            "44 – 52",
-            "52 – 60",
+            "36 - 44",
+            "44 - 52",
+            "52 - 60",
             "Más de 60"
           ],
           base: "47 en 2025 y 49 en 2024 (Ministerio de Igualdad).",
@@ -571,9 +571,9 @@ Capsula.registrar({
           texto: "Denuncias por violencia de género en los juzgados en el último año completo",
           opciones: [
             "Menos de 165.000",
-            "165.000 – 185.000",
-            "185.000 – 225.000",
-            "225.000 – 245.000",
+            "165.000 - 185.000",
+            "185.000 - 225.000",
+            "225.000 - 245.000",
             "Más de 245.000"
           ],
           base: "204.342 en 2025, unas 560 al día (Observatorio del CGPJ). Desde octubre de 2025 incluyen también la violencia sexual fuera de la pareja.",
@@ -582,9 +582,9 @@ Capsula.registrar({
           texto: "De las causas por violencia de género que llegaron a sentencia en el último año (sin contar las archivadas o sobreseídas), porcentaje que acabó en condena",
           opciones: [
             "Menos del 72 %",
-            "72 – 78 %",
-            "78 – 86 %",
-            "86 – 92 %",
+            "72 - 78 %",
+            "78 - 86 %",
+            "86 - 92 %",
             "Más del 92 %"
           ],
           base: "82,36 % en 2025: 50.190 condenas y 10.752 absoluciones sobre 60.942 sentencias (Observatorio del CGPJ). Las condenas incluyen las conformidades del acusado. La mayoría de las 204.342 denuncias no llega a sentencia: se archiva, se sobresee o sigue en trámite.",
@@ -637,9 +637,9 @@ Capsula.registrar({
           texto: "Tiempo medio de espera para una operación no urgente al final",
           opciones: [
             "Menos de 90 días",
-            "90 – 110 días",
-            "110 – 130 días",
-            "130 – 150 días",
+            "90 - 110 días",
+            "110 - 130 días",
+            "130 - 150 días",
             "Más de 150 días"
           ],
           base: "122 días (diciembre 2025).",
@@ -648,9 +648,9 @@ Capsula.registrar({
           texto: "Gasto sanitario público sobre el PIB en el último año con datos",
           opciones: [
             "Menos del 5,6 %",
-            "5,6 – 6 %",
-            "6 – 6,8 %",
-            "6,8 – 7,2 %",
+            "5,6 - 6 %",
+            "6 - 6,8 %",
+            "6,8 - 7,2 %",
             "Más del 7,2 %"
           ],
           base: "6,4 % en 2024: 101.739 millones, 2.084 € por habitante (Estadística de Gasto Sanitario Público, Sanidad).",
@@ -659,9 +659,9 @@ Capsula.registrar({
           texto: "Parte del gasto sanitario total que pagan los hogares y los seguros privados en el último año con datos",
           opciones: [
             "Menos del 23 %",
-            "23 – 25 %",
-            "25 – 30 %",
-            "30 – 32 %",
+            "23 - 25 %",
+            "25 - 30 %",
+            "30 - 32 %",
             "Más del 32 %"
           ],
           base: "27 % en 2024: 2,6 de los 9,5 puntos de PIB del gasto total. En un año, el gasto privado creció un 10,2 % y el público, un 4,1 % (Sistema de Cuentas de Salud, Sanidad).",
@@ -685,9 +685,9 @@ Capsula.registrar({
           texto: "Gasto público en educación sobre el PIB en el último año con datos",
           opciones: [
             "Menos del 3,9 %",
-            "3,9 – 4,2 %",
-            "4,2 – 4,85 %",
-            "4,85 – 5,15 %",
+            "3,9 - 4,2 %",
+            "4,2 - 4,85 %",
+            "4,85 - 5,15 %",
             "Más del 5,15 %"
           ],
           base: "4,53 % en 2023, último dato de la estadística del Ministerio de Educación. La LOMLOE fija como objetivo el 5 %.",
@@ -696,9 +696,9 @@ Capsula.registrar({
           texto: "Presupuesto de la convocatoria general de becas del último curso de la legislatura, en euros de 2025 (descontada la inflación)",
           opciones: [
             "Menos de 2.290 millones (pierde más del 10 %)",
-            "2.290 – 2.470 millones (pierde entre el 3 y el 10 %)",
-            "2.470 – 2.620 millones (se mantiene, ± 3 %)",
-            "2.620 – 2.800 millones (gana entre el 3 y el 10 %)",
+            "2.290 - 2.470 millones (pierde entre el 3 y el 10 %)",
+            "2.470 - 2.620 millones (se mantiene, ± 3 %)",
+            "2.620 - 2.800 millones (gana entre el 3 y el 10 %)",
             "Más de 2.800 millones (gana más del 10 %)"
           ],
           base: "2.544 millones de euros para 2025-2026, récord; en 2024-2025 se gastaron 2.565 millones en casi un millón de becarios (Ministerio de Educación).",
@@ -723,9 +723,9 @@ Capsula.registrar({
           texto: "Interrupciones voluntarias del embarazo en el último año con datos",
           opciones: [
             "Menos de 90.000",
-            "90.000 – 100.000",
-            "100.000 – 112.000",
-            "112.000 – 122.000",
+            "90.000 - 100.000",
+            "100.000 - 112.000",
+            "112.000 - 122.000",
             "Más de 122.000"
           ],
           base: "106.172 en 2024, un 3 % más que en 2023; 12,36 por cada 1.000 mujeres de 15 a 44 años (Sanidad).",
@@ -734,9 +734,9 @@ Capsula.registrar({
           texto: "Porcentaje de abortos hechos en centros públicos en el último año con datos",
           opciones: [
             "Menos del 13 %",
-            "13 – 18 %",
-            "18 – 25 %",
-            "25 – 30 %",
+            "13 - 18 %",
+            "18 - 25 %",
+            "25 - 30 %",
             "Más del 30 %"
           ],
           base: "21,25 % en 2024. Cantabria, Galicia, La Rioja y Navarra superan el 74 %; en 11 comunidades y ciudades autónomas no llega al 10 %.",
@@ -745,7 +745,7 @@ Capsula.registrar({
           texto: "¿Qué pasará con la ley del aborto?",
           opciones: [
             "Sin cambios",
-            "Cambio menor (p. ej., permiso paterno a los 16–17 años)",
+            "Cambio menor (p. ej., permiso paterno a los 16-17 años)",
             "Se restringen supuestos o plazos"
           ],
           base: "Feijóo planteó revisar el caso de las menores; su programa no lo recoge.",
@@ -786,9 +786,9 @@ Capsula.registrar({
           texto: "Delitos e incidentes de odio por orientación sexual o identidad de género en el último año con datos",
           opciones: [
             "Menos de 430",
-            "430 – 510",
-            "510 – 630",
-            "630 – 710",
+            "430 - 510",
+            "510 - 630",
+            "630 - 710",
             "Más de 710"
           ],
           base: "571 en 2025 y 528 en 2024 (informe de delitos de odio de Interior). Son los casos conocidos: muchos no se denuncian.",
@@ -797,9 +797,9 @@ Capsula.registrar({
           texto: "Puntuación de España en el Rainbow Map de ILGA-Europe al final",
           opciones: [
             "Menos del 79 %",
-            "79 – 85 %",
-            "85 – 93 %",
-            "93 – 97 %",
+            "79 - 85 %",
+            "85 - 93 %",
+            "93 - 97 %",
             "Más del 97 %"
           ],
           base: "89 % en mayo de 2026: España es 1.ª de 49 países por primera vez. Mide leyes y políticas, no la vida diaria.",
@@ -835,7 +835,7 @@ Capsula.registrar({
             "Sí",
             "No"
           ],
-          base: "Vox la impulsó en Murcia en 2019–2020; la ley educativa vigente incluye la educación afectivo-sexual.",
+          base: "Vox la impulsó en Murcia en 2019-2020; la ley educativa vigente incluye la educación afectivo-sexual.",
         }
       ],
     },
@@ -848,9 +848,9 @@ Capsula.registrar({
           texto: "Porcentaje de la electricidad generada con renovables en el último año completo",
           opciones: [
             "Menos del 48 %",
-            "48 – 52 %",
-            "52 – 59 %",
-            "59 – 63 %",
+            "48 - 52 %",
+            "52 - 59 %",
+            "59 - 63 %",
             "Más del 63 %"
           ],
           base: "55,5 % en 2025 y 56,8 % en 2024 (Red Eléctrica). Con el autoconsumo, 56,6 % en 2025.",
@@ -859,9 +859,9 @@ Capsula.registrar({
           texto: "Emisiones brutas de gases de efecto invernadero en el último año con datos",
           opciones: [
             "Menos de 240 Mt",
-            "240 – 255 Mt",
-            "255 – 285 Mt",
-            "285 – 300 Mt",
+            "240 - 255 Mt",
+            "255 - 285 Mt",
+            "285 - 300 Mt",
             "Más de 300 Mt"
           ],
           base: "270,7 millones de toneladas de CO₂ equivalente en 2025, un 1,1 % más que en 2024 y un 4,8 % menos que en 1990 (avance del inventario, MITECO). El plan vigente apunta a un 32 % menos que en 1990 en 2030.",
@@ -896,9 +896,9 @@ Capsula.registrar({
           texto: "Superficie quemada en España en el peor año completo de la legislatura (EFFIS)",
           opciones: [
             "Menos de 150.000 ha",
-            "150.000 – 250.000 ha",
-            "250.000 – 450.000 ha",
-            "450.000 – 550.000 ha",
+            "150.000 - 250.000 ha",
+            "250.000 - 450.000 ha",
+            "450.000 - 550.000 ha",
             "Más de 550.000 ha"
           ],
           base: "Unas 355.000 ha en 2025 (EFFIS y MITECO), el peor año desde 1994 y en torno al 40 % de lo quemado en la UE; el anterior máximo de EFFIS era 2022, con unas 307.000 ha.",
@@ -985,9 +985,9 @@ Capsula.registrar({
           texto: "Tasa de criminalidad convencional (infracciones penales por 1.000 habitantes) en el último año completo",
           opciones: [
             "Menos de 37",
-            "37 – 39",
-            "39 – 42",
-            "42 – 44",
+            "37 - 39",
+            "39 - 42",
+            "42 - 44",
             "Más de 44"
           ],
           base: "Unas 40,4 en 2025: 1.984.908 infracciones, un 0,2 % menos que en 2024 (Balance de Criminalidad, Interior). Solo recoge los hechos conocidos: muchos no se denuncian.",
@@ -996,9 +996,9 @@ Capsula.registrar({
           texto: "Delitos contra la libertad sexual conocidos por la policía en el último año completo",
           opciones: [
             "Menos de 17.000",
-            "17.000 – 20.000",
-            "20.000 – 24.000",
-            "24.000 – 27.000",
+            "17.000 - 20.000",
+            "20.000 - 24.000",
+            "24.000 - 27.000",
             "Más de 27.000"
           ],
           base: "21.659 en 2025, un 2,3 % más que en 2024 (21.170); 5.363 fueron agresiones sexuales con penetración (Balance de Criminalidad, Interior). Solo recoge los hechos conocidos.",
@@ -1007,9 +1007,9 @@ Capsula.registrar({
           texto: "Gasto en defensa sobre el PIB en el último año completo",
           opciones: [
             "Menos del 1,5 %",
-            "1,5 – 1,9 %",
-            "1,9 – 2,3 %",
-            "2,3 – 2,7 %",
+            "1,5 - 1,9 %",
+            "1,9 - 2,3 %",
+            "2,3 - 2,7 %",
             "Más del 2,7 %"
           ],
           base: "2,0 % en 2025 según la OTAN, por primera vez; era el 0,9 % en 2018. La OTAN pide el 3,5 % (más 1,5 % en seguridad).",
@@ -1067,9 +1067,9 @@ Capsula.registrar({
           texto: "Puesto de España en la Clasificación Mundial de la Libertad de Prensa (RSF) al final",
           opciones: [
             "Del 1.º al 15.º",
-            "16.º – 24.º",
-            "25.º – 33.º",
-            "34.º – 42.º",
+            "16.º - 24.º",
+            "25.º - 33.º",
+            "34.º - 42.º",
             "Peor que el 42.º"
           ],
           base: "29.º de 180 en 2026 (75,42 puntos); era 23.º en 2025 (Reporteros Sin Fronteras).",
@@ -1087,9 +1087,9 @@ Capsula.registrar({
           texto: "Ayuda Oficial al Desarrollo sobre la renta nacional bruta en el último año con datos",
           opciones: [
             "Menos del 0,15 %",
-            "0,15 – 0,22 %",
-            "0,22 – 0,32 %",
-            "0,32 – 0,40 %",
+            "0,15 - 0,22 %",
+            "0,22 - 0,32 %",
+            "0,32 - 0,40 %",
             "Más del 0,40 %"
           ],
           base: "Unos 4.550 millones de euros en 2025, alrededor del 0,27 % de la RNB (Exteriores e INE); la media de los donantes de la OCDE fue el 0,26 %. La Ley 1/2023 fija el 0,7 % para 2030.",
