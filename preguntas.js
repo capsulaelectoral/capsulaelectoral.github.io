@@ -1,15 +1,10 @@
 /* Cápsula 2026 · el cuestionario (17 bloques, 106 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
-   número ni el orden de bloques, preguntas u opciones (ver README). */
+   número ni el orden de bloques, preguntas u opciones (ver README).
 
-const REAL = [
-  "Pierde más de 10 puntos frente al IPC",
-  "Pierde entre 3 y 10 puntos",
-  "Va a la par del IPC (± 3 puntos)",
-  "Gana entre 3 y 10 puntos",
-  "Gana más de 10 puntos"
-];
+   Las cantidades en euros van deflactadas: se preguntan en euros del año de partida, descontada la
+   inflación con el IPC general del INE (valor final × IPC de partida / IPC final). */
 
 Capsula.registrar({
   bloques: [
@@ -147,7 +142,7 @@ Capsula.registrar({
           base: "3,74 millones (EPA, 3.er trimestre 2026), unos 204.000 más que un año antes (INE).",
         },
         {
-          texto: "Crecimiento medio anual del PIB entre 2027 y 2030",
+          texto: "Crecimiento real medio anual del PIB (descontada la inflación) entre 2027 y 2030",
           opciones: [
             "Menos del 1 % (incluida una recesión)",
             "1 – 2 %",
@@ -155,18 +150,18 @@ Capsula.registrar({
             "3 – 4 %",
             "Más del 4 %"
           ],
-          base: "2026: +2,6 % previsto (Banco de España, oct. 2026); eurozona: +0,9 %.",
+          base: "+2,6 % en 2025, en volumen (Contabilidad Nacional Trimestral, INE).",
         },
         {
-          texto: "Inflación (IPC interanual) en el último dato antes de las elecciones",
+          texto: "Inflación (IPC de diciembre sobre diciembre) en el último año completo de la legislatura",
           opciones: [
-            "Menos del 2 %",
+            "Menos del 1 %",
+            "1 – 2 %",
             "2 – 4 %",
-            "4 – 6 %",
-            "6 – 8 %",
-            "Más del 8 %"
+            "4 – 5 %",
+            "Más del 5 %"
           ],
-          base: "4,9 % en octubre de 2026 (INE), empujada por la energía.",
+          base: "2,9 % en 2025 y 2,8 % en 2024 (IPC, INE).",
         },
         {
           texto: "Deuda pública sobre el PIB al final",
@@ -188,7 +183,7 @@ Capsula.registrar({
             "3 – 4 %",
             "Más del 4 %"
           ],
-          base: "2,6 % previsto para 2026 (Banco de España).",
+          base: "2,4 % en 2025 (2,2 % sin el gasto por la DANA) y 3,2 % en 2024 (notificación a Eurostat).",
         },
         {
           texto: "Presión fiscal (impuestos y cotizaciones sociales sobre el PIB) en el último año con datos",
@@ -202,18 +197,25 @@ Capsula.registrar({
           base: "37,8 % en 2025 y 36,8 % en 2024; la media de la eurozona fue el 40,3 % en 2025. Es el país de la UE donde más ha subido en la última década, casi todo por los impuestos sobre el trabajo (Comisión Europea).",
         },
         {
-          texto: "Subida del salario mínimo entre 2026 y el último año de la legislatura, comparada con la del IPC en el mismo periodo",
-          opciones: REAL,
-          base: "1.221 €/mes en 14 pagas (2026); ha subido un 66 % desde 2018. Con un IPC del 3 % anual, congelarlo cuatro años supondría perder unos 12 puntos y subirlo un 5 % al año, ganar unos 8. Para evaluarlo, compara la subida total del SMI con la calculadora de IPC del INE.",
+          texto: "Salario mínimo del último año de la legislatura, en euros de 2026 (descontada la inflación)",
+          opciones: [
+            "Menos de 1.100 €/mes (pierde más del 10 % de poder de compra)",
+            "1.100 – 1.185 €/mes (pierde entre el 3 y el 10 %)",
+            "1.185 – 1.260 €/mes (lo mantiene, ± 3 %)",
+            "1.260 – 1.345 €/mes (gana entre el 3 y el 10 %)",
+            "Más de 1.345 €/mes (gana más del 10 %)"
+          ],
+          base: "1.221 €/mes en 14 pagas en 2026 (BOE). Con una inflación del 3 % anual, un SMI de 1.375 € en 2030 equivaldría a esos mismos 1.221 € de 2026: subirlo menos es perder poder de compra.",
         },
         {
-          texto: "¿Se bajará la tarifa estatal del IRPF de forma general (no solo con deducciones)?",
+          texto: "¿Qué pasará con la tarifa estatal del IRPF?",
           opciones: [
-            "Sí, en todos los tramos, también los más altos",
-            "Sí, solo en los tramos de rentas bajas y medias",
-            "No"
+            "Se rebajan los tipos más allá de la inflación, en todos los tramos",
+            "Se rebajan más allá de la inflación, solo en rentas bajas y medias",
+            "Solo se deflacta: los tramos se actualizan con el IPC",
+            "No se toca"
           ],
-          base: "PP y Vox llevaban rebajas del IRPF en sus programas del 29N.",
+          base: "PP y Vox llevaban rebajas del IRPF en sus programas del 29N. Si los tramos no se actualizan con la inflación, quien solo mantiene su poder de compra paga un tipo mayor: es una subida de impuestos encubierta.",
         },
         {
           texto: "¿Existirá al final un impuesto estatal específico sobre grandes patrimonios?",
@@ -279,7 +281,7 @@ Capsula.registrar({
             "85 – 93 %",
             "Más del 93 %"
           ],
-          base: "79,09 % en diciembre de 2025, la más alta desde 2009; 78 % en mayo de 2026 (SEPE). Mide parados registrados que cobran una prestación o subsidio.",
+          base: "79,09 % en diciembre de 2025, la más alta desde 2009 (SEPE). Mide parados registrados que cobran una prestación o subsidio.",
         }
       ],
     },
@@ -289,9 +291,15 @@ Capsula.registrar({
       descripcion: "Datos de la Seguridad Social.",
       preguntas: [
         {
-          texto: "Subida de la pensión media de jubilación entre agosto de 2026 y el final, comparada con la del IPC en el mismo periodo",
-          opciones: REAL,
-          base: "1.574,9 €/mes (agosto 2026). La media suele crecer algo más que el IPC porque las pensiones nuevas son más altas que las que se extinguen.",
+          texto: "Pensión media de jubilación al final, en euros de agosto de 2026 (descontada la inflación)",
+          opciones: [
+            "Menos de 1.415 €/mes (pierde más del 10 % de poder de compra)",
+            "1.415 – 1.530 €/mes (pierde entre el 3 y el 10 %)",
+            "1.530 – 1.620 €/mes (la mantiene, ± 3 %)",
+            "1.620 – 1.730 €/mes (gana entre el 3 y el 10 %)",
+            "Más de 1.730 €/mes (gana más del 10 %)"
+          ],
+          base: "1.574,9 €/mes (agosto 2026, Seguridad Social). La media suele crecer algo más que el IPC aunque cada pensión solo se actualice con él, porque las pensiones nuevas son más altas que las que se extinguen.",
         },
         {
           texto: "¿Cómo se revalorizarán las pensiones?",
@@ -380,18 +388,18 @@ Capsula.registrar({
       descripcion: "El asunto que precipitó el adelanto electoral.",
       preguntas: [
         {
-          texto: "Precio medio de la vivienda usada (idealista) al final",
+          texto: "Precio medio de la vivienda usada (idealista) al final, en euros de junio de 2026 (descontada la inflación)",
           opciones: [
-            "Menos de 2.000 €/m² (cae más del 30 %)",
+            "Menos de 2.000 €/m² (cae más del 30 % en términos reales)",
             "2.000 – 2.550 €/m² (cae entre el 10 y el 30 %)",
             "2.550 – 3.100 €/m² (± 10 %)",
             "3.100 – 3.650 €/m² (sube entre el 10 y el 30 %)",
             "Más de 3.650 €/m² (sube más del 30 %)"
           ],
-          base: "2.823 €/m², +15,8 % en un año (idealista, junio 2026).",
+          base: "2.823 €/m² en junio de 2026, un 15,8 % más que un año antes (idealista): unos 12 puntos por encima del IPC (3,2 %).",
         },
         {
-          texto: "Precio medio del alquiler (idealista) al final",
+          texto: "Precio medio del alquiler (idealista) al final, en euros de julio de 2026 (descontada la inflación)",
           opciones: [
             "Menos de 11 €/m²",
             "11 – 14 €/m²",
@@ -450,7 +458,7 @@ Capsula.registrar({
             "30.000 – 35.000",
             "Más de 35.000"
           ],
-          base: "25.540 en 2025, un 11 % menos que en 2024 (27.564); en el primer trimestre de 2026, 4.005, un 45 % menos (CGPJ). Incluyen locales y viviendas que no son la residencia habitual.",
+          base: "25.540 en 2025, un 11 % menos que en 2024 (27.564) (CGPJ). Incluyen locales y viviendas que no son la residencia habitual.",
         },
         {
           texto: "Tasa de emancipación de los jóvenes de 16 a 29 años al final",
@@ -473,13 +481,13 @@ Capsula.registrar({
         {
           texto: "Llegadas irregulares en el último año completo de la legislatura",
           opciones: [
-            "Menos de 25.000",
-            "25.000 – 38.000",
-            "38.000 – 60.000",
-            "60.000 – 90.000",
-            "Más de 90.000"
+            "Menos de 15.000",
+            "15.000 – 25.000",
+            "25.000 – 50.000",
+            "50.000 – 60.000",
+            "Más de 60.000"
           ],
-          base: "44.238 hasta el 15 nov. 2026 (+39,4 %); unas 48.000 al cierre del año a ese ritmo, y unas 36.000 en 2025 (Interior). Son en torno al 6 % de las entradas de extranjeros.",
+          base: "36.775 en 2025, un 42,6 % menos que en 2024 (64.019); 32.925 llegaron por mar (Interior). Son en torno al 6 % de las entradas de extranjeros.",
         },
         {
           texto: "Población nacida en el extranjero, en % del total, al final",
@@ -543,7 +551,7 @@ Capsula.registrar({
             "52 – 60",
             "Más de 60"
           ],
-          base: "47 en 2025 y 49 en 2024; 45 en 2026 hasta el 16 de noviembre (Ministerio de Igualdad).",
+          base: "47 en 2025 y 49 en 2024 (Ministerio de Igualdad).",
         },
         {
           texto: "Denuncias por violencia de género en los juzgados en el último año completo",
@@ -682,8 +690,14 @@ Capsula.registrar({
           base: "4,53 % en 2023, último dato de la estadística del Ministerio de Educación. La LOMLOE fija como objetivo el 5 %.",
         },
         {
-          texto: "Presupuesto de la convocatoria general de becas del último curso de la legislatura, comparado con el de 2025-2026 y con el IPC del periodo",
-          opciones: REAL,
+          texto: "Presupuesto de la convocatoria general de becas del último curso de la legislatura, en euros de 2025 (descontada la inflación)",
+          opciones: [
+            "Menos de 2.290 millones (pierde más del 10 %)",
+            "2.290 – 2.470 millones (pierde entre el 3 y el 10 %)",
+            "2.470 – 2.620 millones (se mantiene, ± 3 %)",
+            "2.620 – 2.800 millones (gana entre el 3 y el 10 %)",
+            "Más de 2.800 millones (gana más del 10 %)"
+          ],
           base: "2.544 millones de euros para 2025-2026, récord; en 2024-2025 se gastaron 2.565 millones en casi un millón de becarios (Ministerio de Educación).",
         },
         {
@@ -828,15 +842,15 @@ Capsula.registrar({
       descripcion: "Datos del sistema europeo EFFIS y del MITECO.",
       preguntas: [
         {
-          texto: "Superficie quemada en España en el peor año de la legislatura (EFFIS)",
+          texto: "Superficie quemada en España en el peor año completo de la legislatura (EFFIS)",
           opciones: [
             "Menos de 150.000 ha",
             "150.000 – 250.000 ha",
-            "250.000 – 350.000 ha",
-            "350.000 – 450.000 ha",
-            "Más de 450.000 ha"
+            "250.000 – 450.000 ha",
+            "450.000 – 550.000 ha",
+            "Más de 550.000 ha"
           ],
-          base: "2026: 301.560 ha entre enero y octubre (EFFIS), el 43 % de lo quemado en la UE. 2025: casi 355.000 ha forestales (MITECO), el peor año desde 1994.",
+          base: "Unas 355.000 ha en 2025 (EFFIS y MITECO), el peor año desde 1994 y en torno al 40 % de lo quemado en la UE; el anterior máximo de EFFIS era 2022, con unas 307.000 ha.",
         },
         {
           texto: "¿Se aprobará una reforma de la Ley de Montes de 2003 centrada en la prevención y la gestión activa del monte?",
@@ -972,7 +986,7 @@ Capsula.registrar({
       descripcion: "",
       preguntas: [
         {
-          texto: "Tasa de criminalidad convencional (delitos por 1.000 habitantes) al final",
+          texto: "Tasa de criminalidad convencional (infracciones penales por 1.000 habitantes) en el último año completo",
           opciones: [
             "Menos de 37",
             "37 – 39",
@@ -980,7 +994,7 @@ Capsula.registrar({
             "42 – 44",
             "Más de 44"
           ],
-          base: "40,5 en el primer semestre de 2026, en la banda baja de la serie (Interior). Solo recoge los hechos conocidos: muchos no se denuncian.",
+          base: "Unas 40,4 en 2025: 1.984.908 infracciones, un 0,2 % menos que en 2024 (Balance de Criminalidad, Interior). Solo recoge los hechos conocidos: muchos no se denuncian.",
         },
         {
           texto: "Delitos contra la libertad sexual conocidos por la policía en el último año completo",
@@ -994,7 +1008,7 @@ Capsula.registrar({
           base: "21.659 en 2025, un 2,3 % más que en 2024 (21.170); 5.363 fueron agresiones sexuales con penetración (Balance de Criminalidad, Interior). Solo recoge los hechos conocidos.",
         },
         {
-          texto: "Gasto en defensa sobre el PIB en el último año",
+          texto: "Gasto en defensa sobre el PIB en el último año completo",
           opciones: [
             "Menos del 1,5 %",
             "1,5 – 1,9 %",
@@ -1002,7 +1016,7 @@ Capsula.registrar({
             "2,3 – 2,7 %",
             "Más del 2,7 %"
           ],
-          base: "2–2,1 % en 2026; la OTAN pide el 3,5 % (más 1,5 % en seguridad).",
+          base: "2,0 % en 2025 según la OTAN, por primera vez; era el 0,9 % en 2018. La OTAN pide el 3,5 % (más 1,5 % en seguridad).",
         },
         {
           texto: "¿Se reformará la elección del CGPJ para que los jueces elijan a la mayoría de sus vocales?",
