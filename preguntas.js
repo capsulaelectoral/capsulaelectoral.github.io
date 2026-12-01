@@ -1,4 +1,4 @@
-/* Cápsula 2026 · el cuestionario (17 bloques, 97 preguntas). Solo datos.
+/* Cápsula 2026 · el cuestionario (17 bloques, 98 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README). */
@@ -167,6 +167,17 @@ Capsula.registrar({
             "Más del 4 %"
           ],
           base: "2,6 % previsto para 2026 (Banco de España).",
+        },
+        {
+          texto: "Presión fiscal (impuestos y cotizaciones sociales sobre el PIB) en el último año con datos",
+          opciones: [
+            "Menos del 35 %",
+            "35 – 36,5 %",
+            "36,5 – 39,1 %",
+            "39,1 – 40,6 %",
+            "Más del 40,6 %"
+          ],
+          base: "37,8 % en 2025 y 36,8 % en 2024; la media de la eurozona fue el 40,3 % en 2025. Es el país de la UE donde más ha subido en la última década, casi todo por los impuestos sobre el trabajo (Comisión Europea).",
         },
         {
           texto: "Subida del salario mínimo entre 2026 y el último año de la legislatura, comparada con la del IPC en el mismo periodo",

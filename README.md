@@ -2,14 +2,14 @@
 
 Un cuestionario para dejar escrito, con cifras, qué esperas y qué temes del Gobierno que salga de las elecciones generales del 29 de noviembre de 2026, y comprobarlo al final de la legislatura.
 
-- **97 preguntas en 17 bloques**: formación y estabilidad del Gobierno, economía, pensiones, pobreza y protección social, vivienda, inmigración, violencia de género e igualdad, sanidad, educación, aborto y eutanasia, derechos LGTBI, incendios forestales, clima y energía, Cataluña, instituciones y seguridad, libertades y acción exterior, y las siguientes elecciones.
+- **98 preguntas en 17 bloques**: formación y estabilidad del Gobierno, economía, pensiones, pobreza y protección social, vivienda, inmigración, violencia de género e igualdad, sanidad, educación, aborto y eutanasia, derechos LGTBI, incendios forestales, clima y energía, Cataluña, instituciones y seguridad, libertades y acción exterior, y las siguientes elecciones.
 - En las preguntas con cifras, la opción central contiene el dato de hoy, con el mismo recorrido hacia arriba que hacia abajo.
 - En cada pregunta marcas lo que crees que pasará, cuánta seguridad tienes y si para ti sería una esperanza o un miedo.
 - **Nada se guarda ni se envía**: el PDF se genera en tu navegador e incluye un código para recuperar tus respuestas.
 - El PDF lleva un **QR** que abre «Evaluar al final» con tus respuestas ya cargadas. El código va tras `#evaluar=`, la parte del enlace que el navegador nunca envía al servidor. Apunta a la dirección de `URL_WEB` en `js/comun.js`: si la web cambia de sitio, los QR impresos dejan de funcionar (el código escrito sigue valiendo).
 - La pestaña «Evaluar al final» compara tus respuestas con los **resultados oficiales** que publica quien mantiene la web, y calcula tus aciertos, tu calibración y si se cumplieron más tus miedos o tus esperanzas.
 
-Las cifras de partida son las publicadas a 1 de diciembre de 2026 por el INE, el Banco de España, la Seguridad Social, Interior, Sanidad, Igualdad, el CGPJ, la Fiscalía, ILGA-Europe, EFFIS, el MITECO, Red Eléctrica, Derechos Sociales, el Consejo de la Juventud, Reporteros Sin Fronteras, Exteriores, la OCDE, el Ministerio de Vivienda, el Ministerio de Trabajo, el SEPE, el Ministerio de Educación, el BOE e idealista.
+Las cifras de partida son las publicadas a 1 de diciembre de 2026 por el INE, el Banco de España, la Comisión Europea, la Seguridad Social, Interior, Sanidad, Igualdad, el CGPJ, la Fiscalía, ILGA-Europe, EFFIS, el MITECO, Red Eléctrica, Derechos Sociales, el Consejo de la Juventud, Reporteros Sin Fronteras, Exteriores, la OCDE, el Ministerio de Vivienda, el Ministerio de Trabajo, el SEPE, el Ministerio de Educación, el BOE e idealista.
 
 ## Cómo está hecho
 
