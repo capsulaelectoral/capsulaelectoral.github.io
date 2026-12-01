@@ -25,7 +25,7 @@ const Capsula = {
 
   // Dirección pública de la web. El QR del PDF apunta aquí: si la web cambia de sitio,
   // los QR ya impresos dejan de funcionar (el código escrito sigue valiendo).
-  URL_WEB: 'https://gontxomde.github.io/capsula-2026/',
+  URL_WEB: 'https://capsulaelectoral.github.io/',
 
   cuestionario: null,
 

@@ -8,7 +8,7 @@ window.goatcounter = { no_onload: true };
 
 const Analitica = {
   SITIO: 'https://capsula2026.goatcounter.com/count',
-  REPO: 'https://github.com/gontxomde/capsula-2026',
+  REPO: 'https://github.com/capsulaelectoral/capsulaelectoral.github.io',
 
   contar(path, title, event) {
     try {
