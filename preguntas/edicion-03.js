@@ -17,7 +17,7 @@ const REAL_03 = [
 Capsula.registrar({
   edicion: '03',
   prefijo: '1', // las ediciones 01–03 comparten prefijo y se distinguen por la longitud del código
-  activa: true,
+  activa: false,
   bloques: [
     {
       id: "gob",
