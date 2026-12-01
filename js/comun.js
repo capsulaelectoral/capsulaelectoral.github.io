@@ -23,6 +23,10 @@ const Capsula = {
   // De dónde sale la idea de la persona en cada bloque.
   ORIGENES: ['Medios que suelo seguir', 'Medios con los que no coincido', 'Redes sociales', 'Conversaciones', 'Datos oficiales o estudios', 'Intuición o experiencia'],
 
+  // Dirección pública de la web. El QR del PDF apunta aquí: si la web cambia de sitio,
+  // los QR ya impresos dejan de funcionar (el código escrito sigue valiendo).
+  URL_WEB: 'https://gontxomde.github.io/capsula-2026/',
+
   ediciones: [],
 
   /* Cada archivo de preguntas/ registra una edición. Se añade la lista plana de preguntas
@@ -43,6 +47,21 @@ const Capsula = {
 
   activa() {
     return this.ediciones.find(e => e.activa);
+  },
+
+  /* Enlace que abre «Evaluar al final» con las respuestas ya cargadas.
+     El código va tras '#': esa parte de la dirección nunca se envía al servidor. */
+  enlaceEvaluacion(codigo) {
+    return this.URL_WEB + '#evaluar=' + codigo.replace(/\s+/g, '');
+  },
+
+  // Matriz del QR (librería vendor/qrcode-generator). Corrección de errores M: aguanta
+  // manchas y arrugas pequeñas sin que el código crezca demasiado.
+  qr(texto) {
+    const q = qrcode(0, 'M');
+    q.addData(texto);
+    q.make();
+    return q;
   },
 
   /* ---- Textos que comparten la página y los PDF ---- */

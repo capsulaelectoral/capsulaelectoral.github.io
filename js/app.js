@@ -40,6 +40,14 @@ document.addEventListener('alpine:init', () => {
 
     irAVista() {
       const v = location.hash.slice(1);
+      // Llegada desde el QR del PDF: #evaluar=<código>
+      if (v.startsWith('evaluar=')) {
+        this.textoEvaluar = decodeURIComponent(v.slice('evaluar='.length));
+        history.replaceState(null, '', '#evaluar'); // quita el código de la barra de direcciones
+        this.vista = 'evaluar';
+        this.cargarEvaluacion();
+        return;
+      }
       this.vista = ['rellenar', 'evaluar', 'como'].includes(v) ? v : 'rellenar';
     },
 
@@ -51,6 +59,11 @@ document.addEventListener('alpine:init', () => {
 
     get codigo() {
       return Codigo.codificar(this.edicion, this.estado);
+    },
+
+    // QR en SVG para el informe impreso (el PDF lo dibuja por su cuenta).
+    get qrSvg() {
+      return Capsula.qr(Capsula.enlaceEvaluacion(this.codigo)).createSvgTag({ cellSize: 3, margin: 12, scalable: true }); // margen de 4 módulos, el mínimo del estándar
     },
 
     retomar() {

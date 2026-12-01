@@ -71,4 +71,5 @@ textarea{min-height:96px;font-family:ui-monospace,Menlo,monospace;font-size:15px
   .rp .box{display:inline-block;width:9pt;height:9pt;border:0.8pt solid #000;margin-right:3pt;vertical-align:-1pt}
   .rp .code{background:none;border:1pt dashed #000;font-size:10pt}
   .rp .meta{columns:2;font-size:9.5pt}.rp p{margin:4pt 0}
+  .rp .qr{display:flex;gap:12pt;align-items:center;margin:8pt 0;break-inside:avoid}.rp .qr>div{flex:none;width:42mm}.rp .qr svg{width:42mm;height:42mm;display:block}
 }

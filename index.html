@@ -8,7 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 
-<!-- Orden de carga: datos comunes → ediciones del cuestionario → lógica → Alpine (siempre el último). -->
+<!-- Orden de carga: librería QR → datos comunes → ediciones del cuestionario → lógica → Alpine (siempre el último). -->
+<script defer src="vendor/qrcode-generator-2.0.4.js"></script>
 <script defer src="js/comun.js"></script>
 <script defer src="preguntas/edicion-01.js"></script>
 <script defer src="preguntas/edicion-02.js"></script>
@@ -285,6 +286,10 @@
       <h1>Cápsula 2026 · Lo que espero y lo que temo del próximo Gobierno</h1>
       <p>Sobre cerrado tras las elecciones generales del 29 de noviembre de 2026. Ábrase al final de la legislatura.</p>
       <div class="meta"><template x-for="l in C.lineasPerfil(estado, alias)"><p x-text="l"></p></template></div>
+      <div class="qr">
+        <div x-html="qrSvg"></div>
+        <p><b>Abre el sobre con este QR.</b> Escanéalo con el móvil al final de la legislatura: abre la web en «Evaluar al final» con todas tus respuestas ya cargadas. Si el enlace no funciona, pega el código escrito al final de este documento.</p>
+      </div>
       <template x-for="(bloque, b) in edicion.bloques" :key="bloque.id">
         <div>
           <h2 x-text="bloque.titulo"></h2>

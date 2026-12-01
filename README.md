@@ -6,13 +6,14 @@ Un cuestionario para dejar escrito, con cifras, qué esperas y qué temes del Go
 - En las preguntas con cifras, la opción central contiene el dato de hoy, con el mismo recorrido hacia arriba que hacia abajo.
 - En cada pregunta marcas lo que crees que pasará, cuánta seguridad tienes y si para ti sería una esperanza o un miedo.
 - **Nada se guarda ni se envía**: el PDF se genera en tu navegador e incluye un código para recuperar tus respuestas.
+- El PDF lleva un **QR** que abre «Evaluar al final» con tus respuestas ya cargadas. El código va tras `#evaluar=`, la parte del enlace que el navegador nunca envía al servidor. Apunta a la dirección de `URL_WEB` en `js/comun.js`: si la web cambia de sitio, los QR impresos dejan de funcionar (el código escrito sigue valiendo).
 - Al final de la legislatura, la pestaña «Evaluar al final» calcula tus aciertos, tu calibración y si se cumplieron más tus miedos o tus esperanzas.
 
 Las cifras de partida son las publicadas a 1 de diciembre de 2026 por el INE, el Banco de España, la Seguridad Social, Interior, Sanidad, Igualdad, el CGPJ, la Fiscalía, ILGA-Europe, EFFIS, el MITECO, Red Eléctrica, Derechos Sociales, el Consejo de la Juventud, Reporteros Sin Fronteras, Exteriores, la OCDE, el Ministerio de Vivienda, el BOE e idealista.
 
 ## Cómo está hecho
 
-Web estática, sin servidor ni paso de compilación: GitHub Pages sirve los archivos tal cual. La interfaz usa [Alpine.js](https://alpinejs.dev) y el PDF, jsPDF y jspdf-autotable. Las tres librerías están copiadas en `vendor/` para que la página siga funcionando aunque desaparezca un CDN; jsPDF solo se carga al pulsar «Descargar PDF». Si no carga, la página recurre al diálogo de imprimir.
+Web estática, sin servidor ni paso de compilación: GitHub Pages sirve los archivos tal cual. La interfaz usa [Alpine.js](https://alpinejs.dev); el PDF, jsPDF y jspdf-autotable, y el QR, qrcode-generator. Las cuatro librerías están copiadas en `vendor/` para que la página siga funcionando aunque desaparezca un CDN; jsPDF solo se carga al pulsar «Descargar PDF». Si no carga, la página recurre al diálogo de imprimir.
 
 ```
 index.html             La página: maquetado con atributos de Alpine (x-for, x-model…)

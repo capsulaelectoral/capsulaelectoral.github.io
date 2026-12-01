@@ -22,7 +22,7 @@ const Pdf = (() => {
   /* ---- Maquetación ---- */
 
   function nuevo() {
-    const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4', compress: true });
     return { doc, margen: 42, ancho: doc.internal.pageSize.getWidth() - 84, alto: doc.internal.pageSize.getHeight(), y: 48 };
   }
 
@@ -57,6 +57,38 @@ const Pdf = (() => {
     P.y = P.doc.lastAutoTable.finalY + 14;
   }
 
+  // Dibuja el QR en vectorial (nítido a cualquier tamaño). Cada tramo seguido de módulos
+  // negros de una fila es un solo rectángulo, para que el PDF no pese de más.
+  function dibujarQr(P, enlace, x, y, lado) {
+    const q = Capsula.qr(enlace), n = q.getModuleCount(), m = lado / n;
+    P.doc.setFillColor(0);
+    for (let f = 0; f < n; f++) {
+      for (let c = 0; c < n; c++) {
+        if (!q.isDark(f, c)) continue;
+        const inicio = c;
+        while (c + 1 < n && q.isDark(f, c + 1)) c++;
+        // Un poco más de alto que el módulo para que no queden rayas finas entre filas.
+        P.doc.rect(x + inicio * m, y + f * m, (c - inicio + 1) * m, m + 0.05, 'F');
+      }
+    }
+  }
+
+  // QR a la izquierda (unos 4 cm) y su explicación a la derecha.
+  function bloqueQr(P, enlace, titulo, explicacion) {
+    const lado = 116, hueco = 18, d = P.doc;
+    saltoSiFalta(P, lado + 40);
+    dibujarQr(P, enlace, P.margen, P.y, lado);
+    const x = P.margen + lado + hueco, ancho = P.ancho - lado - hueco;
+    let y = P.y + 12;
+    d.setFont('helvetica', 'bold'); d.setFontSize(11); d.setTextColor(20);
+    d.text(titulo, x, y);
+    y += 16;
+    d.setFont('helvetica', 'normal'); d.setFontSize(9.5); d.setTextColor(60);
+    const lineas = d.splitTextToSize(explicacion, ancho);
+    d.text(lineas, x, y);
+    P.y += lado + 16;
+  }
+
   function piePagina(P, etiqueta) {
     const d = P.doc, n = d.getNumberOfPages();
     for (let i = 1; i <= n; i++) {
@@ -75,7 +107,11 @@ const Pdf = (() => {
     texto(P, 'Cápsula 2026 · Lo que espero y lo que temo del próximo Gobierno', { size: 17, bold: true, gap: 6 });
     texto(P, 'Sobre cerrado tras las elecciones generales del 29 de noviembre de 2026. Ábrase al final de la legislatura.', { gap: 8 });
     Capsula.lineasPerfil(estado, alias).forEach(l => texto(P, l, { size: 9.5, gap: 1 }));
-    P.y += 10;
+    P.y += 14;
+    const enlace = Capsula.enlaceEvaluacion(codigo);
+    const explicacionQr = 'Escanéalo con el móvil al final de la legislatura: abre la web en «Evaluar al final» con todas tus respuestas ya cargadas. '
+      + 'Si el enlace no funciona, pega el código escrito al final de este documento.';
+    bloqueQr(P, enlace, 'Abre el sobre con este QR', explicacionQr);
 
     edicion.bloques.forEach((bloque, b) => {
       saltoSiFalta(P, 150);
@@ -101,6 +137,7 @@ const Pdf = (() => {
     texto(P, 'Código para cargar estas respuestas', { size: 12.5, bold: true, gap: 2 });
     texto(P, 'Guárdalo. Al final de la legislatura pégalo en la pestaña «Evaluar al final» de la misma web.', { size: 9.5 });
     texto(P, codigo, { size: 11, font: 'courier', gap: 12 });
+    bloqueQr(P, enlace, 'O escanea este QR', 'Lleva a ' + Capsula.URL_WEB + ' con tus respuestas cargadas. Tus respuestas no pasan por ningún servidor: van en la parte del enlace que el navegador no envía.');
     texto(P, 'Si lo evalúas a mano', { size: 12.5, bold: true, gap: 2 });
     [
       '1) Marca «Acerté» o «Fallé» en cada fila con los datos oficiales.',
