@@ -191,6 +191,7 @@ document.addEventListener('alpine:init', () => {
           ? `capsula-2026-${this.estado.fecha}.pdf`
           : `capsula-2026-evaluacion-${Codigo.hoy()}.pdf`;
         this.msg[clave] = await Pdf.guardar(nombre, blob);
+        Analitica.pdf(tipo);
       } catch (_) {
         this.msg[clave] = 'No se pudo generar el PDF.';
       }

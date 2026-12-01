@@ -6,7 +6,8 @@ Un cuestionario para dejar escrito, con cifras, qué esperas y qué temes del Go
 - En las preguntas con cifras, la opción central contiene el dato de hoy, con el mismo recorrido hacia arriba que hacia abajo.
 - Los datos de partida anuales son de años completos, y las cantidades en euros (SMI, pensión, becas, vivienda, alquiler) se preguntan **deflactadas**, en euros del año de partida: para evaluarlas, multiplica el valor final por el IPC de partida y divídelo por el IPC final (índice general del INE).
 - En cada pregunta marcas lo que crees que pasará, cuánta seguridad tienes y si para ti sería una esperanza o un miedo.
-- **Nada se guarda ni se envía**: el PDF se genera en tu navegador e incluye un código para recuperar tus respuestas.
+- **Las respuestas no se guardan ni se envían**: el PDF se genera en tu navegador e incluye un código para recuperar tus respuestas.
+- **Analítica anónima** con [GoatCounter](https://www.goatcounter.com), sin cookies: una visita por carga de página (siempre con la ruta «/», nunca lo que va tras `#`) y un evento por PDF descargado (`pdf-respuestas` o `pdf-evaluacion`), sin contenido. Todo está en `js/analitica.js`. El panel está en `https://capsula2026.goatcounter.com`; si cambia el nombre de la cuenta, cambia `SITIO` en ese archivo.
 - El PDF lleva un **QR** que abre «Evaluar al final» con tus respuestas ya cargadas. El código va tras `#evaluar=`, la parte del enlace que el navegador nunca envía al servidor. Apunta a la dirección de `URL_WEB` en `js/comun.js`: si la web cambia de sitio, los QR impresos dejan de funcionar (el código escrito sigue valiendo).
 - La pestaña «Evaluar al final» compara tus respuestas con los **resultados oficiales** que publica quien mantiene la web, y calcula tus aciertos, tu calibración y si se cumplieron más tus miedos o tus esperanzas.
 
