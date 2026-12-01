@@ -1,4 +1,4 @@
-/* Cápsula 2026 · el cuestionario (17 bloques, 96 preguntas). Solo datos.
+/* Cápsula 2026 · el cuestionario (17 bloques, 97 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README). */
@@ -176,8 +176,8 @@ Capsula.registrar({
         {
           texto: "¿Se bajará la tarifa estatal del IRPF de forma general (no solo con deducciones)?",
           opciones: [
-            "Sí, para todos los tramos",
-            "Sí, solo para rentas bajas y medias",
+            "Sí, en todos los tramos, también los más altos",
+            "Sí, solo en los tramos de rentas bajas y medias",
             "No"
           ],
           base: "PP y Vox llevaban rebajas del IRPF en sus programas del 29N.",
@@ -196,7 +196,7 @@ Capsula.registrar({
             "Sí",
             "No"
           ],
-          base: "40 horas semanales desde 1983.",
+          base: "40 horas semanales desde 1983. En septiembre de 2025 el Congreso tumbó la rebaja a 37,5 horas con los votos de PP, Vox, Junts y UPN (178 a 170).",
         },
         {
           texto: "Tasa de temporalidad de los asalariados (EPA) al final",
@@ -469,7 +469,8 @@ Capsula.registrar({
         {
           texto: "¿Se endurecerá el acceso a la nacionalidad española?",
           opciones: [
-            "Sí",
+            "Sí, se alargan los años de residencia exigidos",
+            "Sí, con otros requisitos (exámenes, ingresos, antecedentes…)",
             "No"
           ],
           base: "Propuesta del programa del PP.",
@@ -587,6 +588,28 @@ Capsula.registrar({
             "Más de 1 millón"
           ],
           base: "853.740, récord (diciembre 2025).",
+        },
+        {
+          texto: "Gasto sanitario público sobre el PIB en el último año con datos",
+          opciones: [
+            "Menos del 5,6 %",
+            "5,6 – 6 %",
+            "6 – 6,8 %",
+            "6,8 – 7,2 %",
+            "Más del 7,2 %"
+          ],
+          base: "6,4 % en 2024: 101.739 millones, 2.084 € por habitante (Estadística de Gasto Sanitario Público, Sanidad).",
+        },
+        {
+          texto: "Parte del gasto sanitario total que pagan los hogares y los seguros privados en el último año con datos",
+          opciones: [
+            "Menos del 23 %",
+            "23 – 25 %",
+            "25 – 30 %",
+            "30 – 32 %",
+            "Más del 32 %"
+          ],
+          base: "27 % en 2024: 2,6 de los 9,5 puntos de PIB del gasto total. En un año, el gasto privado creció un 10,2 % y el público, un 4,1 % (Sistema de Cuentas de Salud, Sanidad).",
         },
         {
           texto: "¿Se restringirá la sanidad pública a inmigrantes en situación irregular (salvo urgencias)?",
@@ -770,17 +793,6 @@ Capsula.registrar({
             "Más de 450.000 ha"
           ],
           base: "2026: 301.560 ha entre enero y octubre (EFFIS), el 43 % de lo quemado en la UE. 2025: casi 355.000 ha forestales (MITECO), el peor año desde 1994.",
-        },
-        {
-          texto: "¿Cuántos años de la legislatura (2027–2030) superarán las 100.000 ha quemadas (EFFIS)?",
-          opciones: [
-            "Ninguno",
-            "1",
-            "2",
-            "3",
-            "Los 4"
-          ],
-          base: "La media de 2006 a 2024 ronda las 100.000 ha al año; 2024 se quedó en unas 50.000, pero 2025 y 2026 la triplicaron.",
         },
         {
           texto: "¿Se aprobará una reforma de la Ley de Montes de 2003 centrada en la prevención y la gestión activa del monte?",
