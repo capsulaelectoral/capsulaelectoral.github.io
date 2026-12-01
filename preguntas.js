@@ -1,4 +1,4 @@
-/* Cápsula 2026 · el cuestionario (18 bloques, 113 preguntas). Solo datos.
+/* Cápsula 2026 · el cuestionario (19 bloques, 116 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README).
@@ -379,6 +379,44 @@ Capsula.registrar({
             "Más de 1,22"
           ],
           base: "1,11 en 2025, 1,10 en 2024 y 1,16 en 2022 (INE). Para que una generación se reemplace a sí misma hacen falta unos 2,1.",
+        }
+      ],
+    },
+    {
+      id: "cvi",
+      titulo: "Coste de la vida",
+      descripcion: "Datos del INE y de la Agencia Tributaria.",
+      preguntas: [
+        {
+          texto: "Subida de los precios de los alimentos (IPC de alimentos y bebidas no alcohólicas, de diciembre sobre diciembre) en el último año completo",
+          opciones: [
+            "Menos del 0 % (bajan)",
+            "0 – 2 %",
+            "2 – 4 %",
+            "4 – 6 %",
+            "Más del 6 %"
+          ],
+          base: "3,0 % en 2025 y 1,8 % en 2024; 2,4 % en octubre de 2026 (IPC, INE).",
+        },
+        {
+          texto: "Salario bruto anual medio (Encuesta Anual de Estructura Salarial) en el último dato, en euros de 2024 (descontada la inflación)",
+          opciones: [
+            "Menos de 27.000 € (pierde más del 8 % de poder de compra)",
+            "27.000 – 28.700 € (pierde entre el 3 y el 8 %)",
+            "28.700 – 30.400 € (lo mantiene, ± 3 %)",
+            "30.400 – 32.100 € (gana entre el 3 y el 8 %)",
+            "Más de 32.100 € (gana más del 8 %)"
+          ],
+          base: "29.540 € en 2024 y 28.050 € en 2023; la mediana, 24.497 € en 2024 (INE). La encuesta sale con año y medio de retraso: al final de la legislatura, el último dato será de 2028 o 2029.",
+        },
+        {
+          texto: "¿Qué IVA pagarán al final el pan, la leche, los huevos, la fruta, la verdura y el aceite de oliva?",
+          opciones: [
+            "0 %",
+            "4 %, como ahora",
+            "Más del 4 %"
+          ],
+          base: "4 %, el tipo superreducido; el aceite de oliva entró en él en 2025 (Agencia Tributaria). En 2023 y 2024 bajó temporalmente al 0 %. La carne y el pescado pagan el 10 %.",
         }
       ],
     },
