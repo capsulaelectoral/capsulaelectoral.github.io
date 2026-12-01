@@ -133,7 +133,7 @@ textarea{min-height:96px;font-family:ui-monospace,Menlo,monospace;font-size:15px
       <div><div class="lab">¿Por dónde te llegan sobre todo las noticias? (varias)</div><div class="opts small" id="fuentes"></div></div>
     </div>
   </div>
-  <p class="note" style="margin-top:28px">En cada pregunta: elige lo que <b>crees</b> que pasará (no lo que quieres), di cuánta seguridad tienes y si, para ti, eso sería una esperanza o un miedo. «Al final» significa el último dato oficial publicado antes de las siguientes elecciones generales, salvo que la pregunta diga otra cosa.</p>
+  <p class="note" style="margin-top:28px">En cada pregunta: elige lo que <b>crees</b> que pasará (no lo que quieres), di cuánta seguridad tienes y si, para ti, eso sería una esperanza o un miedo. «Al final» significa el último dato oficial publicado antes de las siguientes elecciones generales, salvo que la pregunta diga otra cosa. En las preguntas con cifras, la opción del medio contiene el dato de hoy y hay el mismo recorrido hacia arriba que hacia abajo.</p>
   <div id="qs"></div>
   <div class="endbox">
     <h3>Cierra el sobre</h3>
@@ -179,7 +179,7 @@ textarea{min-height:96px;font-family:ui-monospace,Menlo,monospace;font-size:15px
   <h3 style="margin-top:22px">Privacidad</h3>
   <p>La página no envía tus respuestas a ninguna parte ni las guarda: el PDF se genera en tu propio navegador. Si cierras la pestaña sin copiar el código, las respuestas se pierden. El código no incluye tu nombre.</p>
   <h3 style="margin-top:22px">Puntos de partida</h3>
-  <p class="note">Las cifras de partida son las últimas publicadas a 1 de diciembre de 2026: INE (EPA, IPC), Banco de España (deuda, PIB, déficit), Seguridad Social (pensiones), Interior (inmigración irregular, criminalidad), Sanidad (listas de espera, IVE), Igualdad (violencia de género), idealista (vivienda), BOE (SMI) y resultados provisionales del 29N. Las propuestas de los partidos salen de sus programas electorales del 29N y de lo publicado en prensa tras las elecciones.</p>
+  <p class="note">Las cifras de partida son las últimas publicadas a 1 de diciembre de 2026: INE (EPA, IPC), Banco de España (deuda, PIB, déficit), Seguridad Social (pensiones), Interior (inmigración irregular, criminalidad, delitos de odio), Sanidad (listas de espera, IVE), Igualdad (feminicidios), Observatorio del CGPJ (denuncias y sentencias por violencia de género), Fiscalía General del Estado (denuncias falsas), ILGA-Europe (Rainbow Map), EFFIS y MITECO (incendios), Ministerio de Vivienda (viviendas iniciadas), idealista (precios de la vivienda), BOE (SMI) y resultados provisionales del 29N. Las propuestas de los partidos salen de sus programas electorales del 29N y de lo publicado en prensa tras las elecciones.</p>
 </section>
 </main>
 </div>
@@ -195,6 +195,7 @@ const VOTOS=['PP','PSOE','Vox','Frente Amplio','Podemos','Otro partido','Blanco 
 const FEEL=['Mucho miedo','Bastante miedo','Algo de miedo','Ni una cosa ni otra','Algo de esperanza','Bastante esperanza','Mucha esperanza'];
 const FUENTES=['Televisión','Radio','Prensa (papel o web)','Redes sociales','YouTube o pódcast','WhatsApp o Telegram','Conversaciones'];
 const SRC=['Medios que suelo seguir','Medios con los que no coincido','Redes sociales','Conversaciones','Datos oficiales o estudios','Intuición o experiencia'];
+const REAL=['Pierde más de 10 puntos frente al IPC','Pierde entre 3 y 10 puntos','Va a la par del IPC (± 3 puntos)','Gana entre 3 y 10 puntos','Gana más de 10 puntos'];
 const S=[
 {id:'gob',t:'El Gobierno: fórmula y estabilidad',d:'Se resuelve pronto: la primera prueba de tu olfato.',q:[
 ['¿Qué fórmula tendrá el Gobierno que salga de la investidura?',['Coalición PP–Vox, con ministros de Vox','Gobierno solo del PP con acuerdo de legislatura con Vox','Gobierno solo del PP investido con la abstención del PSOE','No hay investidura: se repiten las elecciones'],'29N: PP 134 escaños (con UPN), PSOE 116, Vox 52. PP + Vox = 186; la mayoría absoluta es 176.'],
@@ -206,63 +207,80 @@ const S=[
 ['¿Cuántos Presupuestos Generales nuevos aprobará el Congreso en la legislatura?',['Ninguno','1','2 o 3','4'],''],
 ['¿Quién será presidente del Gobierno al acabar la legislatura?',['Alberto Núñez Feijóo','Otra persona del PP','Alguien de otro partido'],'']]},
 {id:'eco',t:'Economía y empleo',d:'Cifras del INE, el Banco de España y el BOE.',q:[
-['Tasa de paro (EPA) al final de la legislatura',['Menos del 8 %','8 – 9,5 %','9,5 – 11 %','11 – 13 %','Más del 13 %'],'10,18 % (EPA, 3.er trimestre 2026, INE).'],
-['Personas ocupadas (EPA) al final',['Menos de 22 millones','22 – 23 millones','23 – 24 millones','Más de 24 millones'],'22,85 millones, récord (EPA, 3.er trimestre 2026).'],
-['Crecimiento medio anual del PIB entre 2027 y 2030',['Negativo (recesión)','0 – 1 %','1 – 2 %','2 – 3 %','Más del 3 %'],'2026: +2,6 % previsto (Banco de España, oct. 2026); eurozona: +0,9 %.'],
-['Inflación (IPC interanual) en el último dato antes de las elecciones',['Menos del 1 %','1 – 2,5 %','2,5 – 4 %','Más del 4 %'],'4,9 % en octubre de 2026 (INE), empujada por la energía.'],
-['Deuda pública sobre el PIB al final',['Menos del 90 %','90 – 97 %','97 – 103 %','103 – 110 %','Más del 110 %'],'100,3 % (septiembre 2026, Banco de España).'],
-['Déficit público del último año completo',['Superávit o equilibrio','0 – 2 % del PIB','2 – 3,5 %','Más del 3,5 %'],'2,6 % previsto para 2026 (Banco de España).'],
-['Salario mínimo (14 pagas) en el último año de la legislatura',['1.221 € o menos (congelado)','1.222 – 1.300 €','1.301 – 1.400 €','Más de 1.400 €'],'1.221 €/mes en 2026; ha subido un 66 % desde 2018.'],
+['Tasa de paro (EPA) al final de la legislatura',['Menos del 8 %','8 – 9,5 %','9,5 – 11 %','11 – 12,5 %','Más del 12,5 %'],'10,18 % (EPA, 3.er trimestre 2026, INE).'],
+['Personas ocupadas (EPA) al final',['Menos de 21,5 millones','21,5 – 22,5 millones','22,5 – 23,5 millones','23,5 – 24,5 millones','Más de 24,5 millones'],'22,85 millones, récord (EPA, 3.er trimestre 2026).'],
+['Crecimiento medio anual del PIB entre 2027 y 2030',['Menos del 1 % (incluida una recesión)','1 – 2 %','2 – 3 %','3 – 4 %','Más del 4 %'],'2026: +2,6 % previsto (Banco de España, oct. 2026); eurozona: +0,9 %.'],
+['Inflación (IPC interanual) en el último dato antes de las elecciones',['Menos del 2 %','2 – 4 %','4 – 6 %','6 – 8 %','Más del 8 %'],'4,9 % en octubre de 2026 (INE), empujada por la energía.'],
+['Deuda pública sobre el PIB al final',['Menos del 91 %','91 – 97 %','97 – 103 %','103 – 109 %','Más del 109 %'],'100,3 % (septiembre 2026, Banco de España).'],
+['Déficit público del último año completo',['Menos del 1 % del PIB (o superávit)','1 – 2 %','2 – 3 %','3 – 4 %','Más del 4 %'],'2,6 % previsto para 2026 (Banco de España).'],
+['Subida del salario mínimo entre 2026 y el último año de la legislatura, comparada con la del IPC en el mismo periodo',REAL,'1.221 €/mes en 14 pagas (2026); ha subido un 66 % desde 2018. Congelarlo cuatro años con un IPC del 3 % supondría perder unos 12 puntos. Para evaluarlo, compara la subida total del SMI con la calculadora de IPC del INE.'],
 ['¿Se bajará la tarifa estatal del IRPF de forma general (no solo con deducciones)?',['Sí, para todos los tramos','Sí, solo para rentas bajas y medias','No'],'PP y Vox llevaban rebajas del IRPF en sus programas del 29N.'],
 ['¿Existirá al final un impuesto estatal específico sobre grandes patrimonios?',['Sí','No'],''],
 ['¿Será la jornada laboral máxima legal inferior a 40 horas semanales?',['Sí','No'],'40 horas semanales desde 1983.']]},
 {id:'pen',t:'Pensiones',d:'Datos de la Seguridad Social.',q:[
-['Pensión media de jubilación al final',['Menos de 1.700 €','1.700 – 1.850 €','1.850 – 2.000 €','Más de 2.000 €'],'1.574,9 €/mes (agosto 2026); sube un 4,5 % al año.'],
+['Subida de la pensión media de jubilación entre agosto de 2026 y el final, comparada con la del IPC en el mismo periodo',REAL,'1.574,9 €/mes (agosto 2026). La media suele crecer algo más que el IPC porque las pensiones nuevas son más altas que las que se extinguen.'],
 ['¿Cómo se revalorizarán las pensiones?',['Con el IPC todos los años','Por debajo del IPC algún año','Cambia la ley y dejan de ir ligadas al IPC'],'La ley vigente las liga al IPC medio; el PP promete mantenerlo.'],
 ['¿Se aprobará una reforma que endurezca el acceso a la pensión (más edad o más años de cómputo)?',['Sí','No'],'La edad ordinaria llega a 67 años en 2027 por la reforma de 2011.']]},
 {id:'viv',t:'Vivienda',d:'El asunto que precipitó el adelanto electoral.',q:[
-['Precio medio de la vivienda usada (idealista) al final',['Menos de 2.800 €/m²','2.800 – 3.200 €/m²','3.200 – 3.700 €/m²','3.700 – 4.300 €/m²','Más de 4.300 €/m²'],'2.823 €/m², +15,8 % en un año (idealista, junio 2026).'],
-['Precio medio del alquiler (idealista) al final',['Menos de 14 €/m²','14 – 16 €/m²','16 – 18 €/m²','18 – 20 €/m²','Más de 20 €/m²'],'15,3 €/m², récord (idealista, junio–julio 2026).'],
+['Precio medio de la vivienda usada (idealista) al final',['Menos de 2.000 €/m² (cae más del 30 %)','2.000 – 2.550 €/m² (cae entre el 10 y el 30 %)','2.550 – 3.100 €/m² (± 10 %)','3.100 – 3.650 €/m² (sube entre el 10 y el 30 %)','Más de 3.650 €/m² (sube más del 30 %)'],'2.823 €/m², +15,8 % en un año (idealista, junio 2026).'],
+['Precio medio del alquiler (idealista) al final',['Menos de 11 €/m²','11 – 14 €/m²','14 – 16,5 €/m²','16,5 – 19,5 €/m²','Más de 19,5 €/m²'],'15,3 €/m², récord (idealista, junio–julio 2026).'],
 ['¿Qué pasará con la Ley de Vivienda de 2023?',['Se deroga entera','Se reforma: desaparecen zonas tensionadas e índices de precios','Sigue como está'],'El PP prometía derogarla, incluidas las zonas tensionadas y los índices de precios.'],
-['Viviendas iniciadas en toda la legislatura',['Menos de 400.000','400.000 – 600.000','600.000 – 800.000','800.000 – 1 millón','Más de 1 millón'],'El PP prometía un millón en cuatro años. Dato final: viviendas iniciadas, Ministerio de Vivienda.'],
+['Viviendas iniciadas en toda la legislatura',['Menos de 350.000','350.000 – 475.000','475.000 – 675.000','675.000 – 800.000','Más de 800.000'],'137.330 en 2025, el mayor dato en 16 años (Ministerio de Vivienda). A ese ritmo, unas 550.000–600.000 en cuatro años; el PP prometía un millón.'],
 ['¿Habrá una ley que permita desalojar una vivienda ocupada en 48 horas o menos?',['Sí, aprobada y aplicándose','Aprobada, pero frenada por los tribunales','No'],'Medida antiokupación de los programas de PP y Vox.']]},
 {id:'inm',t:'Inmigración',d:'Datos de Interior, INE e Inclusión.',q:[
-['Llegadas irregulares en el último año completo de la legislatura',['Menos de 15.000','15.000 – 30.000','30.000 – 50.000','50.000 – 80.000','Más de 80.000'],'44.238 hasta el 15 nov. 2026 (+39,4 %); unas 36.000 en 2025 (Interior). Son en torno al 6 % de las entradas de extranjeros.'],
-['Población nacida en el extranjero, en % del total, al final',['Menos del 19 %','19 – 21 %','21 – 23 %','Más del 23 %'],'20,3 % en enero de 2026: más de 10 millones de personas.'],
+['Llegadas irregulares en el último año completo de la legislatura',['Menos de 25.000','25.000 – 38.000','38.000 – 60.000','60.000 – 90.000','Más de 90.000'],'44.238 hasta el 15 nov. 2026 (+39,4 %); unas 48.000 al cierre del año a ese ritmo, y unas 36.000 en 2025 (Interior). Son en torno al 6 % de las entradas de extranjeros.'],
+['Población nacida en el extranjero, en % del total, al final',['Menos del 18 %','18 – 19,5 %','19,5 – 21 %','21 – 22,5 %','Más del 22,5 %'],'20,3 % en enero de 2026: más de 10 millones de personas.'],
 ['¿Qué pasará con los permisos de la regularización extraordinaria de 2026?',['Se renuevan con normalidad','Se endurece la renovación y una parte los pierde','Se anulan de forma general'],'1.174.978 solicitudes; los permisos son de un año.'],
 ['¿Habrá una norma estatal de «prioridad nacional» en ayudas o vivienda?',['Sí, y se aplica','Se aprueba, pero la anulan los tribunales','No'],'Ya se aplica en Extremadura, Aragón, Castilla y León y Andalucía; el PP la incluyó en su programa del 29N.'],
 ['¿Se endurecerá el acceso a la nacionalidad española?',['Sí','No'],'Propuesta del programa del PP.'],
 ['¿Lanzará el Gobierno un programa presentado como de «remigración»?',['Sí','No'],'La remigración es uno de los tres ejes del programa de Vox.']]},
-{id:'seg',t:'Seguridad e igualdad',d:'Datos de Interior e Igualdad.',q:[
-['Tasa de criminalidad convencional (delitos por 1.000 habitantes) al final',['Menos de 38','38 – 40','40 – 42','42 – 45','Más de 45'],'40,5 en el primer semestre de 2026, en la banda baja de la serie (Interior).'],
-['Mujeres asesinadas por su pareja o expareja en el último año completo',['Menos de 35','35 – 45','45 – 55','Más de 55'],'42 hasta el 30 de noviembre de 2025 (Ministerio de Igualdad).'],
+{id:'vg',t:'Violencia de género e igualdad',d:'Datos de Igualdad, del Observatorio del CGPJ y de la Fiscalía.',q:[
+['Mujeres asesinadas por su pareja o expareja en el último año completo',['Menos de 36','36 – 44','44 – 52','52 – 60','Más de 60'],'47 en 2025 y 49 en 2024; 45 en 2026 hasta el 16 de noviembre (Ministerio de Igualdad).'],
+['Denuncias por violencia de género en los juzgados en el último año completo',['Menos de 165.000','165.000 – 185.000','185.000 – 225.000','225.000 – 245.000','Más de 245.000'],'204.342 en 2025, unas 560 al día (Observatorio del CGPJ). Desde octubre de 2025 incluyen también la violencia sexual fuera de la pareja.'],
+['Porcentaje de sentencias condenatorias en violencia de género en el último año',['Menos del 72 %','72 – 78 %','78 – 86 %','86 – 92 %','Más del 92 %'],'82,36 % en 2025: 50.190 condenas y 10.752 absoluciones (Observatorio del CGPJ).'],
+['Causas por denuncia falsa en violencia de género que recoge la Memoria de la Fiscalía para el último año',['Ninguna, 1 o 2','3 o 4','5 a 8','9 a 15','Más de 15'],'6 en 2025, 17 en 2024 y 12 en 2023; 1 condena firme en 2025. De 2009 a 2025: 191 condenas sobre 2.655.581 denuncias (0,007 %).'],
+['¿Creará el Gobierno una estadística oficial que cuente como «denuncias falsas» también las que acaban en archivo o absolución?',['Sí','No'],'Hoy solo consta como falsa la denuncia con condena por ese delito. En 2025, el 17,6 % de las sentencias por violencia de género fueron absolutorias.'],
 ['¿Qué pasará con la Ley de Violencia de Género de 2004?',['Se sustituye por una ley de «violencia intrafamiliar»','Se reforma sin cambiar su enfoque','Sigue igual'],'Sustituirla es propuesta de Vox; Feijóo situó la igualdad de género entre sus líneas rojas.'],
 ['¿Existirá un Ministerio de Igualdad?',['Sí, como ministerio propio','Integrado en otro ministerio','Desaparece por completo'],'']]},
 {id:'san',t:'Sanidad',d:'Datos del Ministerio de Sanidad.',q:[
 ['Tiempo medio de espera para una operación no urgente al final',['Menos de 90 días','90 – 110 días','110 – 130 días','130 – 150 días','Más de 150 días'],'122 días (diciembre 2025).'],
-['Pacientes en lista de espera quirúrgica al final',['Menos de 750.000','750.000 – 850.000','850.000 – 950.000','Más de 950.000'],'853.740, récord (diciembre 2025).'],
+['Pacientes en lista de espera quirúrgica al final',['Menos de 700.000','700.000 – 800.000','800.000 – 900.000','900.000 – 1 millón','Más de 1 millón'],'853.740, récord (diciembre 2025).'],
 ['¿Se restringirá la sanidad pública a inmigrantes en situación irregular (salvo urgencias)?',['Sí','No'],'Se restringió en 2012 y se recuperó en 2018.']]},
-{id:'der',t:'Derechos y libertades',d:'Donde más se concentran los miedos de unos y las esperanzas de otros.',q:[
-['Interrupciones voluntarias del embarazo en el último año con datos',['Menos de 95.000','95.000 – 105.000','105.000 – 115.000','Más de 115.000'],'106.172 en 2024 (Sanidad).'],
+{id:'abo',t:'Aborto y eutanasia',d:'Datos del Ministerio de Sanidad.',q:[
+['Interrupciones voluntarias del embarazo en el último año con datos',['Menos de 90.000','90.000 – 100.000','100.000 – 112.000','112.000 – 122.000','Más de 122.000'],'106.172 en 2024, un 3 % más que en 2023; 12,36 por cada 1.000 mujeres de 15 a 44 años (Sanidad).'],
+['Porcentaje de abortos hechos en centros públicos en el último año con datos',['Menos del 13 %','13 – 18 %','18 – 25 %','25 – 30 %','Más del 30 %'],'21,25 % en 2024. Cantabria, Galicia, La Rioja y Navarra superan el 74 %; en 11 comunidades y ciudades autónomas no llega al 10 %.'],
 ['¿Qué pasará con la ley del aborto?',['Sin cambios','Cambio menor (p. ej., permiso paterno a los 16–17 años)','Se restringen supuestos o plazos'],'Feijóo planteó revisar el caso de las menores; su programa no lo recoge.'],
-['¿Qué pasará con la ley de eutanasia?',['Se mantiene igual','Se restringe','Se deroga'],'Vigente desde 2021; Feijóo admitió en campaña una posible derogación.'],
-['¿Qué pasará con la Ley Trans?',['Se mantiene','Se reforma (p. ej., requisitos para el cambio registral)','Se deroga'],'El PP propone revisarla.'],
+['¿Se incluirá el aborto en la Constitución?',['Sí','No'],'El Gobierno de Sánchez llevó al Congreso en abril de 2026 una reforma del artículo 43. Necesita tres quintos de cada cámara y decayó al disolverse las Cortes.'],
+['¿Se obligará en toda España a ofrecer escuchar el latido fetal o una ecografía 4D antes de abortar?',['Sí','No'],'Vox lo anunció en Castilla y León en 2023, pero no llegó a aplicarse.'],
+['¿Qué pasará con la ley de eutanasia?',['Se mantiene igual','Se restringe','Se deroga'],'Vigente desde 2021; Feijóo admitió en campaña una posible derogación.']]},
+{id:'lgt',t:'Derechos LGTBI',d:'Leyes y agresiones. Datos de Interior e ILGA-Europe.',q:[
+['Delitos e incidentes de odio por orientación sexual o identidad de género en el último año con datos',['Menos de 430','430 – 510','510 – 630','630 – 710','Más de 710'],'571 en 2025 y 528 en 2024 (informe de delitos de odio de Interior). Son los casos conocidos: muchos no se denuncian.'],
+['Puntuación de España en el Rainbow Map de ILGA-Europe al final',['Menos del 79 %','79 – 85 %','85 – 93 %','93 – 97 %','Más del 97 %'],'89 % en mayo de 2026: España es 1.ª de 49 países por primera vez. Mide leyes y políticas, no la vida diaria.'],
+['¿Qué pasará con la Ley Trans?',['Se mantiene','Se reforma (p. ej., requisitos para el cambio registral)','Se deroga'],'Ley 4/2023: cambio registral por autodeterminación desde los 16 años. El PP propone revisarla.'],
 ['¿Seguirá vigente el matrimonio entre personas del mismo sexo tal como está?',['Sí','No, se modifica o restringe'],'Vigente desde 2005 y avalado por el Constitucional en 2012; Feijóo situó los derechos LGTBI entre sus líneas rojas.'],
-['¿Qué pasará con la Ley de Memoria Democrática?',['Se deroga y se sustituye por una «Ley de Concordia»','Se deroga sin ley alternativa','Sigue vigente'],'Promesa del programa del PP.']]},
+['¿Seguirán prohibidas y sancionadas las terapias de conversión?',['Sí','No'],'Prohibidas por la Ley 4/2023, con multas de hasta 150.000 €.'],
+['¿Habrá una norma estatal que permita a las familias sacar a sus hijos de las charlas sobre diversidad sexual o educación afectivo-sexual («pin parental»)?',['Sí','No'],'Vox la impulsó en Murcia en 2019–2020; la ley educativa vigente incluye la educación afectivo-sexual.']]},
+{id:'inc',t:'Incendios forestales',d:'Datos del sistema europeo EFFIS y del MITECO.',q:[
+['Superficie quemada en España en el peor año de la legislatura (EFFIS)',['Menos de 150.000 ha','150.000 – 250.000 ha','250.000 – 350.000 ha','350.000 – 450.000 ha','Más de 450.000 ha'],'2026: 301.560 ha entre enero y octubre (EFFIS), el 43 % de lo quemado en la UE. 2025: casi 355.000 ha forestales (MITECO), el peor año desde 1994.'],
+['¿Cuántos años de la legislatura (2027–2030) superarán las 100.000 ha quemadas (EFFIS)?',['Ninguno','1','2','3','Los 4'],'La media de 2006 a 2024 ronda las 100.000 ha al año; 2024 se quedó en unas 50.000, pero 2025 y 2026 la triplicaron.'],
+['¿Se aprobará una reforma de la Ley de Montes de 2003 centrada en la prevención y la gestión activa del monte?',['Sí','No'],'Está en el plan de incendios del PP de agosto de 2025 y en las 50 medidas que PP y Vox llevaron al Congreso en julio de 2026.'],
+['¿Firmarán PP y PSOE un pacto de Estado contra los incendios forestales?',['Sí','No'],'Sánchez lo propuso tras los incendios de 2025; PP y Vox lo rechazaron en julio de 2026.']]},
 {id:'ter',t:'Cataluña y modelo territorial',d:'',q:[
 ['¿Qué pasará con la Ley de Amnistía?',['Se deroga','Sigue vigente'],'El PP prometía derogarla.'],
 ['¿Volverá el delito de sedición al Código Penal?',['Sí','No'],'Se suprimió en 2023; PP y Vox prometen recuperarlo.'],
 ['¿Se aplicará el artículo 155 en Cataluña?',['Sí','No'],'Vox defendía una intervención «sostenida»; Feijóo la rechazó.'],
 ['¿Volverá al Estado alguna competencia autonómica importante (educación, sanidad, prisiones…)?',['Sí','No'],'Vox defiende recentralizar; Feijóo situó la España autonómica entre sus líneas rojas.'],
 ['¿Se ilegalizará algún partido político?',['Sí','No'],'El programa de Vox propone ilegalizar partidos que «atenten contra la unidad de España».']]},
-{id:'ins',t:'Instituciones, defensa y calle',d:'',q:[
-['Gasto en defensa sobre el PIB en el último año',['Menos del 2 %','2 – 2,5 %','2,5 – 3,5 %','Más del 3,5 %'],'2–2,1 % en 2026; la OTAN pide el 3,5 % (más 1,5 % en seguridad).'],
+{id:'ins',t:'Instituciones, seguridad y defensa',d:'',q:[
+['Tasa de criminalidad convencional (delitos por 1.000 habitantes) al final',['Menos de 37','37 – 39','39 – 42','42 – 44','Más de 44'],'40,5 en el primer semestre de 2026, en la banda baja de la serie (Interior).'],
+['Gasto en defensa sobre el PIB en el último año',['Menos del 1,5 %','1,5 – 1,9 %','1,9 – 2,3 %','2,3 – 2,7 %','Más del 2,7 %'],'2–2,1 % en 2026; la OTAN pide el 3,5 % (más 1,5 % en seguridad).'],
 ['¿Se reformará la elección del CGPJ para que los jueces elijan a la mayoría de sus vocales?',['Sí','No'],'Propuesta del programa del PP.'],
+['¿Qué pasará con la Ley de Memoria Democrática?',['Se deroga y se sustituye por una «Ley de Concordia»','Se deroga sin ley alternativa','Sigue vigente'],'Promesa del programa del PP.'],
 ['¿Dimitirá o será imputado por corrupción algún ministro de este Gobierno?',['Sí','No'],'En 2026 el Supremo condenó al exministro Ábalos a 24 años.'],
 ['¿Habrá alguna huelga general convocada por CCOO y UGT?',['Sí','No'],'La última fue en 2012.']]},
 {id:'ele',t:'Las siguientes elecciones',d:'El veredicto de las urnas sobre esta legislatura.',q:[
-['Porcentaje de voto de Vox en las siguientes generales',['Menos del 12 %','12 – 16 %','16 – 20 %','Más del 20 %'],'16,10 % el 29N.'],
-['Porcentaje de voto del PP en las siguientes generales',['Menos del 28 %','28 – 33 %','33 – 38 %','Más del 38 %'],'32,53 % el 29N.'],
+['Porcentaje de voto de Vox en las siguientes generales',['Menos del 10 %','10 – 14 %','14 – 18 %','18 – 22 %','Más del 22 %'],'16,10 % el 29N.'],
+['Porcentaje de voto del PP en las siguientes generales',['Menos del 25 %','25 – 30 %','30 – 35 %','35 – 40 %','Más del 40 %'],'32,53 % el 29N.'],
 ['¿Quién ganará las siguientes generales?',['PP','PSOE','Vox','Otro partido'],'']]}
 ];
 const Q=[];S.forEach((s,si)=>s.q.forEach(q=>Q.push({s:si,t:q[0],o:q[1],b:q[2]})));
