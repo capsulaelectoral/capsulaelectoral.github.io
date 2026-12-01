@@ -13,9 +13,6 @@
      └ prefijo de la edición
    Un '-' significa «sin responder». Se muestra en grupos de 6 separados por espacios.
 
-   Código de resultados: 'R' + prefijo + un carácter por pregunta
-     (opción que ocurrió en base 36, 'x' = no se puede saber, '-' = sin evaluar).
-
    El formato debe seguir siendo exactamente este: hay códigos impresos en PDF. */
 
 const Codigo = (() => {
@@ -90,19 +87,5 @@ const Codigo = (() => {
     return { edicion, estado };
   }
 
-  // Resultados: -1 sin evaluar, -2 no se puede saber, n = opción que ocurrió.
-  function codificarResultados(edicion, resultados) {
-    const s = 'R' + edicion.prefijo + resultados.map(x => (x === -1 ? '-' : x === -2 ? 'x' : base36(x))).join('');
-    return enGrupos(s);
-  }
-
-  function decodificarResultados(edicion, texto) {
-    const s = texto.replace(/\s+/g, '');
-    if (!s.startsWith('R' + edicion.prefijo) || s.length !== edicion.longitudResultados) {
-      throw new Error('El código de resultados no corresponde a esta edición del cuestionario.');
-    }
-    return [...s.slice(2)].map(c => (c === '-' ? -1 : c === 'x' ? -2 : parseInt(c, 36)));
-  }
-
-  return { hoy, estadoVacio, codificar, decodificar, codificarResultados, decodificarResultados };
+  return { hoy, estadoVacio, codificar, decodificar };
 })();

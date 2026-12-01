@@ -14,6 +14,7 @@
 <script defer src="preguntas/edicion-01.js"></script>
 <script defer src="preguntas/edicion-02.js"></script>
 <script defer src="preguntas/edicion-03.js"></script>
+<script defer src="resultados/oficiales.js"></script>
 <script defer src="js/codigo.js"></script>
 <script defer src="js/estadisticas.js"></script>
 <script defer src="js/pdf.js"></script>
@@ -167,7 +168,7 @@
 <!-- ================= 2 · Evaluar ================= -->
 <section class="view" :class="{ on: vista === 'evaluar' }">
   <h2>Abre el sobre</h2>
-  <p>Pega el código de tu PDF. Para cada pregunta marca lo que de verdad pasó, consultando la fuente oficial indicada. Si alguien ya lo ha hecho, puede pasarte su <b>código de resultados</b> y te ahorras buscar.</p>
+  <p>Escanea el QR de tu PDF o pega aquí su código. La página compara cada respuesta con lo que de verdad pasó, según los datos oficiales que se van publicando aquí a lo largo de la legislatura.</p>
   <textarea x-model="textoEvaluar" placeholder="Tu código (empieza por un número)" aria-label="Tu código"></textarea>
   <div class="row" style="margin-top:8px">
     <button @click="cargarEvaluacion()">Cargar mis respuestas</button>
@@ -176,22 +177,11 @@
 
   <template x-if="ev">
     <div>
-      <div class="endbox">
-        <h3>Código de resultados (compartible)</h3>
-        <div class="code" x-text="codigoResultados"></div>
-        <div class="row">
-          <button class="ghost" @click="copiar(codigoResultados, 'evaluar')">Copiar código de resultados</button>
-          <button class="ghost" @click="ajenosAbierto = !ajenosAbierto">Pegar resultados de otra persona</button>
-        </div>
-        <div x-show="ajenosAbierto">
-          <textarea x-model="textoAjenos" placeholder="Código de resultados (empieza por R)" aria-label="Código de resultados"></textarea>
-          <div class="row" style="margin-top:8px"><button @click="aplicarResultadosAjenos()">Aplicar resultados</button></div>
-        </div>
-      </div>
+      <p class="note" style="margin-top:20px" x-text="`Resultados oficiales${C.oficiales.actualizado ? ' actualizados el ' + C.fecha(C.oficiales.actualizado) : ''}: ${resueltas} de ${ev.edicion.preguntas.length} preguntas resueltas. Las pendientes no cuentan en la puntuación.`"></p>
 
-      <!-- Resultados: se recalculan al marcar cada pregunta -->
+      <!-- Puntuación con las preguntas ya resueltas -->
       <div class="res">
-        <p class="note" x-show="!stats.todo.n">Marca qué pasó en cada pregunta y aquí aparecerán tus resultados.</p>
+        <p class="note" x-show="!stats.todo.n">Todavía no hay resultados oficiales para las preguntas que respondiste. Vuelve más adelante: las primeras, sobre la formación del Gobierno, se resuelven en pocas semanas.</p>
         <template x-if="stats.todo.n">
           <div class="res" style="margin-top:0">
             <h2>Tus resultados</h2>
@@ -237,13 +227,12 @@
                 <template x-if="ev.estado.respuestas[p.indice].opcion < 0"><i>No respondiste</i></template>
                 <template x-if="ev.estado.respuestas[p.indice].opcion >= 0"><span>Dijiste: <b x-text="C.textoRespuesta(p, ev.estado.respuestas[p.indice])"></b></span></template>
               </div>
-              <span class="note">¿Qué pasó?</span>
-              <div class="opts small">
-                <template x-for="(opcion, j) in p.opciones">
-                  <label><input type="radio" :name="'r' + p.indice" :value="j" x-model.number="resultados[p.indice]"><span x-text="opcion"></span></label>
-                </template>
-                <label><input type="radio" :name="'r' + p.indice" value="-2" x-model.number="resultados[p.indice]">No se puede saber</label>
-              </div>
+              <p class="paso">
+                Pasó: <b x-text="C.textoResultado(p, resultados[p.indice])"></b>
+                <span x-show="oficiales[p.indice].dato" x-text="'· ' + oficiales[p.indice].dato"></span>
+                <a x-show="oficiales[p.indice].fuente" :href="oficiales[p.indice].fuente" target="_blank" rel="noopener">fuente</a>
+                <span class="tag" x-show="C.textoAcierto(ev.estado.respuestas[p.indice], resultados[p.indice])" x-text="C.textoAcierto(ev.estado.respuestas[p.indice], resultados[p.indice])"></span>
+              </p>
             </div>
           </template>
         </div>
@@ -275,6 +264,56 @@
   <p>La página no envía tus respuestas a ninguna parte ni las guarda: el PDF se genera en tu propio navegador. Si cierras la pestaña sin copiar el código, las respuestas se pierden. El código no incluye tu nombre.</p>
   <h3 style="margin-top:22px">Puntos de partida</h3>
   <p class="note">Las cifras de partida son las últimas publicadas a 1 de diciembre de 2026: INE (EPA, IPC), Banco de España (deuda, PIB, déficit), Seguridad Social (pensiones), Interior (inmigración irregular, criminalidad, delitos de odio), Sanidad (listas de espera, IVE), Igualdad (feminicidios), Observatorio del CGPJ (denuncias y sentencias por violencia de género), Fiscalía General del Estado (denuncias falsas), ILGA-Europe (Rainbow Map), EFFIS y MITECO (incendios, emisiones), Red Eléctrica (renovables), Derechos Sociales (dependencia), CGPJ (desahucios), Consejo de la Juventud (emancipación), Reporteros Sin Fronteras (libertad de prensa), Exteriores y OCDE (ayuda al desarrollo), Ministerio de Vivienda (viviendas iniciadas), idealista (precios de la vivienda), BOE (SMI) y resultados provisionales del 29N. Las propuestas de los partidos salen de sus programas electorales del 29N y de lo publicado en prensa tras las elecciones.</p>
+</section>
+
+<!-- ================= Resultados oficiales (oculta: /#resultados) =================
+     Para quien mantiene la web: marca qué pasó y genera resultados/oficiales.js. -->
+<section class="view" :class="{ on: vista === 'resultados' }">
+  <h2>Resultados oficiales</h2>
+  <p>Esta vista no está enlazada: es para quien mantiene la web. Marca qué pasó en cada pregunta, descarga el archivo y sustituye con él <code>resultados/oficiales.js</code>. Al publicarlo, todas las evaluaciones lo usan. Nada de lo que marques aquí sale del navegador hasta que publiques el archivo.</p>
+  <template x-if="admin">
+    <div>
+      <div class="row" style="margin-top:12px">
+        <label for="adminFecha">Actualizado el</label>
+        <input type="date" id="adminFecha" x-model="adminFecha" style="width:auto">
+        <span class="count" x-text="`${adminResueltas} de ${edicion.preguntas.length} resueltas`"></span>
+      </div>
+
+      <template x-for="(bloque, b) in edicion.bloques" :key="bloque.id">
+        <div class="block">
+          <header><h2 x-text="bloque.titulo"></h2></header>
+          <template x-for="p in bloque.lista" :key="p.indice">
+            <div class="q">
+              <div class="n" x-text="'Pregunta ' + (p.indice + 1)"></div>
+              <h3 x-text="p.texto"></h3>
+              <div class="base" x-show="p.base" x-text="'Punto de partida: ' + p.base"></div>
+              <div class="opts small">
+                <template x-for="(opcion, j) in p.opciones">
+                  <label><input type="radio" :name="'a' + p.indice" :value="j" x-model.number="admin[p.indice].opcion"><span x-text="opcion"></span></label>
+                </template>
+                <label><input type="radio" :name="'a' + p.indice" value="-2" x-model.number="admin[p.indice].opcion">No se puede saber</label>
+                <label><input type="radio" :name="'a' + p.indice" value="-1" x-model.number="admin[p.indice].opcion">Pendiente</label>
+              </div>
+              <div class="sub" x-show="admin[p.indice].opcion !== -1">
+                <div><span>Dato (opcional)</span><input type="text" x-model="admin[p.indice].dato" placeholder="9,8 % (EPA, 4.º trimestre de 2030)"></div>
+                <div><span>Enlace a la fuente (opcional)</span><input type="text" x-model="admin[p.indice].fuente" placeholder="https://www.ine.es/…"></div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <div class="endbox">
+        <h3>Publicar los resultados</h3>
+        <p class="note" style="margin:0">Descarga el archivo, guárdalo como <code>resultados/oficiales.js</code> en el repositorio y publica. Las preguntas que dejes en «Pendiente» no se incluyen.</p>
+        <div class="row">
+          <button @click="descargarResultados()">Descargar oficiales.js</button>
+          <button class="ghost" @click="copiar(archivoResultados, 'admin')">Copiar contenido</button>
+        </div>
+        <p class="note" role="status" style="margin:0" x-text="msg.admin"></p>
+      </div>
+    </div>
+  </template>
 </section>
 </main>
 </div>
@@ -355,7 +394,7 @@
           </template>
         </tbody>
       </table>
-      <p class="code" x-text="codigoResultados"></p>
+      <p x-text="`Resultados oficiales${C.oficiales.actualizado ? ' actualizados el ' + C.fecha(C.oficiales.actualizado) : ''}: ${resueltas} de ${ev.edicion.preguntas.length} preguntas resueltas.`"></p>
     </div>
   </template>
 </div>

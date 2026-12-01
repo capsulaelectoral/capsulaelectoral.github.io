@@ -7,7 +7,7 @@ Un cuestionario para dejar escrito, con cifras, qué esperas y qué temes del Go
 - En cada pregunta marcas lo que crees que pasará, cuánta seguridad tienes y si para ti sería una esperanza o un miedo.
 - **Nada se guarda ni se envía**: el PDF se genera en tu navegador e incluye un código para recuperar tus respuestas.
 - El PDF lleva un **QR** que abre «Evaluar al final» con tus respuestas ya cargadas. El código va tras `#evaluar=`, la parte del enlace que el navegador nunca envía al servidor. Apunta a la dirección de `URL_WEB` en `js/comun.js`: si la web cambia de sitio, los QR impresos dejan de funcionar (el código escrito sigue valiendo).
-- Al final de la legislatura, la pestaña «Evaluar al final» calcula tus aciertos, tu calibración y si se cumplieron más tus miedos o tus esperanzas.
+- La pestaña «Evaluar al final» compara tus respuestas con los **resultados oficiales** que publica quien mantiene la web, y calcula tus aciertos, tu calibración y si se cumplieron más tus miedos o tus esperanzas.
 
 Las cifras de partida son las publicadas a 1 de diciembre de 2026 por el INE, el Banco de España, la Seguridad Social, Interior, Sanidad, Igualdad, el CGPJ, la Fiscalía, ILGA-Europe, EFFIS, el MITECO, Red Eléctrica, Derechos Sociales, el Consejo de la Juventud, Reporteros Sin Fronteras, Exteriores, la OCDE, el Ministerio de Vivienda, el BOE e idealista.
 
@@ -19,8 +19,9 @@ Web estática, sin servidor ni paso de compilación: GitHub Pages sirve los arch
 index.html             La página: maquetado con atributos de Alpine (x-for, x-model…)
 estilos.css            Estilos de pantalla y de impresión
 preguntas/             Una edición del cuestionario por archivo (solo datos)
+resultados/oficiales.js  Qué pasó de verdad en cada pregunta
 js/comun.js            Listas comunes (votos, fuentes, seguridad…), registro de ediciones y textos
-js/codigo.js           Formato de los códigos de respuestas y de resultados
+js/codigo.js           Formato del código de respuestas
 js/estadisticas.js     Aciertos, calibración, Brier y veredicto esperanza/miedo
 js/pdf.js              Generación y descarga de los PDF
 js/app.js              Estado de la página y acciones de los botones
@@ -42,3 +43,15 @@ Para cambiar el cuestionario:
 La página rellena siempre la edición activa, pero «Evaluar al final» acepta códigos de cualquier edición registrada. Las ediciones 01–03 comparten el prefijo `1` porque se publicaron antes de que existiera el versionado; se distinguen por la longitud del código (198, 245 y 296 caracteres).
 
 Antes de publicar, ejecuta `node tests/compatibilidad.mjs`: genera códigos con el código original de cada edición publicada y comprueba que la página actual los lee igual. Cuando publiques una edición nueva, añade su commit a la lista `publicadas` del test.
+
+## Resultados oficiales
+
+Los resultados no los marca cada persona: están en `resultados/oficiales.js` y los pone quien mantiene la web. Se pueden ir añadiendo durante la legislatura; las preguntas que no estén ahí salen como «pendiente» y no cuentan en la puntuación.
+
+Para rellenarlos, abre la vista oculta `/#resultados`, que no está enlazada desde la web:
+
+1. Marca qué pasó en cada pregunta, o «No se puede saber». Puedes añadir el dato concreto y el enlace a la fuente.
+2. Descarga `oficiales.js`, sustituye con él `resultados/oficiales.js` y publica.
+
+La vista carga los resultados ya publicados, así que cada vez solo añades los nuevos. Cada entrada identifica la pregunta y la opción por su **texto exacto**, de modo que un resultado vale para todas las ediciones que tengan esa misma pregunta y esa misma opción. Si una edición antigua tenía otros tramos, esa pregunta queda pendiente en ella.
+

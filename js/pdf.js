@@ -149,13 +149,17 @@ const Pdf = (() => {
     return P.doc.output('blob');
   }
 
-  function evaluacion(edicion, estado, resultados, stats, codigoResultados) {
+  function evaluacion(edicion, estado, oficiales, stats) {
     const { pct, decimal } = Estadisticas;
+    const resultados = oficiales.map(o => o.opcion);
+    const resueltas = resultados.filter(r => r !== -1).length;
     const P = nuevo();
     texto(P, 'Cápsula 2026 · Evaluación', { size: 17, bold: true, gap: 6 });
     texto(P, `Respuestas del ${Capsula.fecha(estado.fecha)} contrastadas el ${Capsula.fecha(Codigo.hoy())}.`, { gap: 6 });
     Capsula.lineasPerfil(estado, '').forEach(l => texto(P, l.replace(/^Nombre: —\s+·\s+/, ''), { size: 9.5, gap: 1 }));
-    P.y += 10;
+    P.y += 6;
+    const act = Capsula.oficiales.actualizado;
+    texto(P, `Resultados oficiales${act ? ' actualizados el ' + Capsula.fecha(act) : ''}: ${resueltas} de ${edicion.preguntas.length} preguntas resueltas. Las pendientes no cuentan.`, { size: 9.5, color: 60, gap: 10 });
 
     const t = stats.todo;
     if (t.n) {
@@ -174,11 +178,9 @@ const Pdf = (() => {
       String(i + 1),
       p.texto,
       Capsula.textoRespuesta(p, estado.respuestas[i]),
-      Capsula.textoResultado(p, resultados[i]),
+      Capsula.textoResultado(p, resultados[i]) + (oficiales[i].dato ? '\n' + oficiales[i].dato : '') + (oficiales[i].fuente ? '\n' + oficiales[i].fuente : ''),
       Capsula.textoAcierto(estado.respuestas[i], resultados[i]),
-    ]), [20, 198, 124, 110, 56]);
-    texto(P, 'Código de resultados (compártelo para que otros no tengan que buscar los datos):', { size: 9.5 });
-    texto(P, codigoResultados, { size: 11, font: 'courier' });
+    ]), [20, 178, 114, 140, 56]);
     piePagina(P, 'Cápsula 2026 · Evaluación');
     return P.doc.output('blob');
   }

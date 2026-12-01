@@ -20,12 +20,14 @@ document.addEventListener('alpine:init', () => {
     // --- Evaluar ---
     textoEvaluar: '',
     ev: null, // { edicion, estado } de las respuestas cargadas
-    resultados: [], // por pregunta: -1 sin evaluar, -2 no se puede saber, n = opción que ocurrió
-    ajenosAbierto: false,
-    textoAjenos: '',
+    oficiales: [], // por pregunta de ev.edicion: { opcion, dato, fuente } (ver Capsula.resultadosDe)
+
+    // --- Resultados oficiales (vista oculta #resultados, para quien mantiene la web) ---
+    admin: null, // por pregunta de la edición activa: { opcion, dato, fuente }
+    adminFecha: '',
 
     // Mensajes junto a cada grupo de botones
-    msg: { barra: '', sobre: '', evaluar: '', evaluacion: '' },
+    msg: { barra: '', sobre: '', evaluar: '', evaluacion: '', admin: '' },
     generando: false,
     imprimiendo: '', // 'respuestas' | 'evaluacion' mientras se imprime
 
@@ -48,7 +50,8 @@ document.addEventListener('alpine:init', () => {
         this.cargarEvaluacion();
         return;
       }
-      this.vista = ['rellenar', 'evaluar', 'como'].includes(v) ? v : 'rellenar';
+      this.vista = ['rellenar', 'evaluar', 'como', 'resultados'].includes(v) ? v : 'rellenar';
+      if (this.vista === 'resultados' && !this.admin) this.abrirAdmin();
     },
 
     // ---------- Rellenar ----------
@@ -86,24 +89,20 @@ document.addEventListener('alpine:init', () => {
     cargarEvaluacion() {
       try {
         this.ev = Codigo.decodificar(this.textoEvaluar);
-        this.resultados = this.ev.edicion.preguntas.map(() => -1);
+        this.oficiales = Capsula.resultadosDe(this.ev.edicion);
         this.msg.evaluar = `Respuestas del ${Capsula.fecha(this.ev.estado.fecha)} cargadas.`;
       } catch (e) {
         this.msg.evaluar = e.message;
       }
     },
 
-    aplicarResultadosAjenos() {
-      try {
-        this.resultados = Codigo.decodificarResultados(this.ev.edicion, this.textoAjenos);
-        this.msg.evaluar = 'Resultados aplicados.';
-      } catch (e) {
-        this.msg.evaluar = e.message;
-      }
+    // Solo la opción que ocurrió, que es lo que usan las estadísticas.
+    get resultados() {
+      return this.oficiales.map(o => o.opcion);
     },
 
-    get codigoResultados() {
-      return this.ev ? Codigo.codificarResultados(this.ev.edicion, this.resultados) : '';
+    get resueltas() {
+      return this.resultados.filter(r => r !== -1).length;
     },
 
     get stats() {
@@ -113,6 +112,52 @@ document.addEventListener('alpine:init', () => {
     // Filas para las barras: solo los grupos con alguna pregunta evaluada.
     barras(lista) {
       return lista.filter(([, g]) => g.n).map(([etiqueta, g]) => ({ etiqueta, ...g }));
+    },
+
+    // ---------- Resultados oficiales (#resultados) ----------
+
+    abrirAdmin() {
+      this.admin = Capsula.resultadosDe(this.edicion);
+      const f = Capsula.oficiales.actualizado || Codigo.hoy(); // AAAAMMDD → AAAA-MM-DD para el campo de fecha
+      this.adminFecha = `${f.slice(0, 4)}-${f.slice(4, 6)}-${f.slice(6, 8)}`;
+    },
+
+    get adminResueltas() {
+      return this.admin ? this.admin.filter(o => o.opcion !== -1).length : 0;
+    },
+
+    // Contenido de resultados/oficiales.js con lo marcado en la vista.
+    get archivoResultados() {
+      if (!this.admin) return '';
+      const q = JSON.stringify;
+      const entradas = this.edicion.preguntas.map((p, i) => {
+        const o = this.admin[i];
+        if (o.opcion === -1) return null;
+        return [
+          `    // ${p.indice + 1} · ${this.edicion.bloques[p.bloque].titulo}`,
+          '    {',
+          `      pregunta: ${q(p.texto)},`,
+          `      ocurrio: ${o.opcion === -2 ? 'null' : q(p.opciones[o.opcion])},`,
+          o.dato.trim() ? `      dato: ${q(o.dato.trim())},` : null,
+          o.fuente.trim() ? `      fuente: ${q(o.fuente.trim())},` : null,
+          '    },',
+        ].filter(Boolean).join('\n');
+      }).filter(Boolean);
+      const cabecera = '/* Resultados oficiales: qué pasó de verdad en cada pregunta.\n'
+        + '   Generado desde la vista /#resultados de la web. Formato y uso: README, «Resultados oficiales».\n'
+        + '   pregunta y ocurrio son textos exactos de preguntas/ (ocurrio: null = no se puede saber). */\n\n';
+      return `${cabecera}Capsula.registrarResultados({\n  actualizado: ${q((this.adminFecha || '').replace(/-/g, '') || Codigo.hoy())},\n  entradas: [\n${entradas.join('\n')}\n  ],\n});\n`;
+    },
+
+    descargarResultados() {
+      const blob = new Blob([this.archivoResultados], { type: 'text/javascript' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'oficiales.js';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      this.msg.admin = 'Descargado: sustituye con él resultados/oficiales.js y publica.';
     },
 
     // ---------- Copiar, PDF e imprimir ----------
@@ -146,7 +191,7 @@ document.addEventListener('alpine:init', () => {
       try {
         const blob = tipo === 'respuestas'
           ? Pdf.respuestas(this.edicion, this.estado, this.alias.trim(), this.codigo)
-          : Pdf.evaluacion(this.ev.edicion, this.ev.estado, this.resultados, this.stats, this.codigoResultados);
+          : Pdf.evaluacion(this.ev.edicion, this.ev.estado, this.oficiales, this.stats);
         const nombre = tipo === 'respuestas'
           ? `capsula-2026-${this.estado.fecha}.pdf`
           : `capsula-2026-evaluacion-${Codigo.hoy()}.pdf`;

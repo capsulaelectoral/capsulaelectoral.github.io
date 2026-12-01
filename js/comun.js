@@ -41,12 +41,35 @@ const Capsula = {
     // prefijo + fecha (8) + voto, ideología, sentimiento (3) + fuentes (2) + un origen por bloque
     // + tres caracteres por pregunta + suma de control (2)
     edicion.longitudCodigo = 1 + 8 + 5 + edicion.bloques.length + edicion.preguntas.length * 3 + 2;
-    edicion.longitudResultados = 2 + edicion.preguntas.length;
     this.ediciones.push(edicion);
   },
 
   activa() {
     return this.ediciones.find(e => e.activa);
+  },
+
+  /* ---- Resultados oficiales (resultados/oficiales.js) ----
+     Los pone quien mantiene la web, no cada persona. Cada entrada identifica la pregunta y
+     la opción que ocurrió por su texto exacto, así valen para todas las ediciones que
+     compartan esa pregunta y esa opción. */
+
+  oficiales: { actualizado: '', entradas: [] },
+
+  registrarResultados(oficiales) {
+    this.oficiales = oficiales;
+  },
+
+  /* Resultado de cada pregunta de una edición: { opcion, dato, fuente }.
+     opcion: n = la que ocurrió · -2 = no se puede saber · -1 = pendiente (sin dato todavía,
+     o la opción que ocurrió no existe en esta edición porque sus tramos eran otros). */
+  resultadosDe(edicion) {
+    const porTexto = new Map(this.oficiales.entradas.map(e => [e.pregunta, e]));
+    return edicion.preguntas.map(p => {
+      const e = porTexto.get(p.texto);
+      if (!e) return { opcion: -1, dato: '', fuente: '' };
+      const opcion = e.ocurrio === null ? -2 : p.opciones.indexOf(e.ocurrio);
+      return { opcion, dato: e.dato || '', fuente: e.fuente || '' };
+    });
   },
 
   /* Enlace que abre «Evaluar al final» con las respuestas ya cargadas.
@@ -102,7 +125,7 @@ const Capsula = {
   },
 
   textoResultado(pregunta, resultado) {
-    return resultado >= 0 ? pregunta.opciones[resultado] : resultado === -2 ? 'No se sabe' : '—';
+    return resultado >= 0 ? pregunta.opciones[resultado] : resultado === -2 ? 'No se puede saber' : 'Pendiente';
   },
 
   textoAcierto(r, resultado) {
