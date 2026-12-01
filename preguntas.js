@@ -1147,14 +1147,6 @@ Capsula.registrar({
           base: "129 el 29N: PSOE 116 y Frente Amplio 13. Todos los partidos salvo PP y Vox suman 164; la mayoría absoluta es 176.",
         },
         {
-          texto: "¿Será Pedro Sánchez el candidato del PSOE en las siguientes generales?",
-          opciones: [
-            "Sí",
-            "No"
-          ],
-          base: "Secretario general del PSOE desde 2017 (antes, de 2014 a 2016) y su candidato en todas las generales desde 2015.",
-        },
-        {
           texto: "¿Quién ganará las siguientes generales?",
           opciones: [
             "PP",
