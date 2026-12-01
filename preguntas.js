@@ -1,4 +1,4 @@
-/* Cápsula 2026 · el cuestionario (19 bloques, 121 preguntas). Solo datos.
+/* Cápsula 2026 · el cuestionario (19 bloques, 124 preguntas). Solo datos.
 
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README).
@@ -502,6 +502,33 @@ Capsula.registrar({
             "No (se disuelve, se privatiza o se integra en otro organismo)"
           ],
           base: "Nació de la antigua Sepes y empieza con unas 800 viviendas en alquiler y otras 1.500 previstas. El Gobierno quiere que el parque público llegue al 8 % de las viviendas, la media europea; el social ronda hoy el 3,4 % (Ministerio de Vivienda).",
+        },
+        {
+          texto: "¿Qué pasará con los impuestos de compra de la primera vivienda?",
+          opciones: [
+            "Bajan el IVA de la vivienda nueva y el ITP de la usada",
+            "Baja solo el IVA",
+            "Baja solo el ITP, por una norma o un acuerdo estatal",
+            "Ninguno (más allá de lo que decida cada comunidad por su cuenta)"
+          ],
+          base: "La vivienda nueva paga un 10 % de IVA; la usada, el Impuesto de Transmisiones Patrimoniales, que fijan las comunidades (entre el 6 y el 11 %, con rebajas para jóvenes en muchas). El PP propone un IVA del 4 % para menores de 40 años y pactar con las comunidades una rebaja del ITP; Vox, IVA del 0 % y bonificar al 100 % el ITP de la primera vivienda.",
+        },
+        {
+          texto: "¿Seguirá existiendo al final la deducción estatal en el IRPF por el alquiler de la vivienda habitual?",
+          opciones: [
+            "Sí, ampliada (más cuantía o más inquilinos con derecho)",
+            "Sí, más o menos como ahora",
+            "No"
+          ],
+          base: "Volvió en octubre de 2026 (Real Decreto-ley 29/2026, convalidado en noviembre): el 10 % del alquiler, hasta 1.163 € al año, con bases imponibles de menos de 33.007 €. Se había suprimido en 2015. El PP propone una deducción para inquilinos según sus ingresos.",
+        },
+        {
+          texto: "¿Volverá la deducción estatal en el IRPF por la compra de la vivienda habitual?",
+          opciones: [
+            "Sí",
+            "No"
+          ],
+          base: "Se suprimió para las compras desde 2013; quien compró antes sigue deduciendo el 15 % de hasta 9.040 € al año. Vox propone recuperarla, y Junts la pidió en 2026.",
         },
         {
           texto: "Viviendas iniciadas en toda la legislatura",
