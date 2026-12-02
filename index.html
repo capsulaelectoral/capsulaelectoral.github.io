@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cápsula 2026: el próximo Gobierno</title>
 <link rel="stylesheet" href="vendor/fuentes/fuentes.css">
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="estilos.css?v=20261202">
 
 <!-- Orden de carga: librería QR → datos comunes → preguntas → lógica → Alpine (siempre el último). -->
 <script defer src="vendor/qrcode-generator-2.0.4.js"></script>
-<script defer src="js/analitica.js"></script>
-<script defer src="js/comun.js"></script>
-<script defer src="preguntas.js"></script>
-<script defer src="resultados/oficiales.js"></script>
-<script defer src="js/codigo.js"></script>
-<script defer src="js/estadisticas.js"></script>
-<script defer src="js/pdf.js"></script>
-<script defer src="js/app.js"></script>
+<script defer src="js/analitica.js?v=20261202"></script>
+<script defer src="js/comun.js?v=20261202"></script>
+<script defer src="preguntas.js?v=20261202"></script>
+<script defer src="resultados/oficiales.js?v=20261202"></script>
+<script defer src="js/codigo.js?v=20261202"></script>
+<script defer src="js/estadisticas.js?v=20261202"></script>
+<script defer src="js/pdf.js?v=20261202"></script>
+<script defer src="js/app.js?v=20261202"></script>
 <script defer src="vendor/alpine-3.17.6.min.js"></script>
 </head>
 
@@ -51,7 +51,7 @@
 <main class="wrap">
 
 <!-- ================= 1 · Rellenar ================= -->
-<section class="view" :class="{ on: vista === 'rellenar', una: deUnaEnUna }" @pointerdown="conPuntero = true" @keydown="conPuntero = false">
+<section class="view" :class="{ on: vista === 'rellenar', una: deUnaEnUna }">
   <aside class="aviso" :class="{ oculto: !(seVe('intro')) }" aria-labelledby="aviso-t">
     <h2 id="aviso-t">Lee esto antes de empezar</h2>
     <p class="imp">Son cuatro reglas que valen para todas las preguntas. Si te las saltas, puedes acertar en lo que piensas y aun así marcar la opción equivocada.</p>
@@ -87,7 +87,7 @@
       <label><input type="radio" name="modo" value="corta" x-model="modo"><span x-text="`Corta · ${cuestionario.cortas.length} preguntas`"></span></label>
       <label><input type="radio" name="modo" value="completa" x-model="modo"><span x-text="`Completa · ${cuestionario.preguntas.length} preguntas`"></span></label>
     </div>
-    <p class="note" style="margin:0" :class="{ oculto: !(deUnaEnUna) }">Verás una pregunta por pantalla y, al marcar las tres respuestas (opción, seguridad y esperanza o miedo), pasa sola a la siguiente. Para verlas todas seguidas, pulsa «Lista» en la barra de arriba.</p>
+    <p class="note" style="margin:0" :class="{ oculto: !(deUnaEnUna) }">Verás una pregunta por pantalla. Para verlas todas seguidas, pulsa «Lista» en la barra de arriba.</p>
   </div>
 
   <div class="block" :class="{ oculto: !(seVe('perfil')) }">
@@ -142,7 +142,7 @@
       </header>
 
       <template x-for="p in preguntasEnPantalla(b)" :key="p.indice">
-        <div class="q" :id="'p' + p.indice" @change="alResponder(p)">
+        <div class="q" :id="'p' + p.indice">
           <div class="n" x-text="`Pregunta ${visibles.indexOf(cuestionario.preguntas[p.indice]) + 1} de ${visibles.length}`"></div>
           <h3 tabindex="-1" :data-paso="'p' + p.indice" x-text="p.texto"></h3>
           <div class="base" x-show="p.base" x-text="'Punto de partida: ' + p.base"></div>

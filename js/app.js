@@ -16,9 +16,6 @@ document.addEventListener('alpine:init', () => {
     modo: 'corta', // 'corta' | 'completa': solo decide qué preguntas se ven; no borra respuestas ni cambia el código
     presentacion: 'una', // 'una' (una pregunta por pantalla) | 'lista' (todas seguidas)
     paso: 'intro', // en 'una': 'intro' | 'perfil' | 'p<índice>' | 'final'
-    avance: null, // temporizador del avance automático
-    estabaCompleta: false, // al entrar en la pregunta ya tenía las tres respuestas: no avanza sola
-    conPuntero: false, // lo último fue ratón o dedo; con el teclado no avanza sola
     alias: '',
     retomarAbierto: false,
     textoRetomar: '',
@@ -144,7 +141,6 @@ document.addEventListener('alpine:init', () => {
     },
 
     async mostrarPaso(paso) {
-      clearTimeout(this.avance);
       if (!this.pasos.includes(paso)) {
         // Pregunta que no está en la versión elegida: la siguiente que sí esté.
         const n = Number(paso.slice(1));
@@ -152,7 +148,6 @@ document.addEventListener('alpine:init', () => {
         paso = p ? 'p' + p.indice : 'final';
       }
       this.paso = paso;
-      this.estabaCompleta = Boolean(this.actual && this.completa(this.actual));
       if (!this.deUnaEnUna) return;
       await this.$nextTick();
       // En las preguntas se salta la cabecera: arriba queda la barra de progreso.
@@ -180,18 +175,7 @@ document.addEventListener('alpine:init', () => {
       else this.ir(previo);
     },
 
-    // Avanza sola al completar por primera vez las tres respuestas, con una pausa para ver lo marcado.
-    alResponder(p) {
-      clearTimeout(this.avance);
-      if (!this.deUnaEnUna || this.estabaCompleta || !this.conPuntero || !this.completa(p) || this.esUltimaDelBloque(p)) return;
-      const paso = this.paso;
-      this.avance = setTimeout(() => {
-        if (this.paso === paso && this.vista === 'rellenar') this.siguiente();
-      }, 450);
-    },
-
     async cambiarPresentacion() {
-      clearTimeout(this.avance);
       this.presentacion = this.deUnaEnUna ? 'lista' : 'una';
       if (this.deUnaEnUna) { this.mostrarPaso(this.paso); return; }
       await this.$nextTick();
