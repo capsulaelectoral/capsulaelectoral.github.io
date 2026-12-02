@@ -3,6 +3,9 @@
    Los códigos guardan las respuestas por posición: una vez publicada la web, no cambies el
    número ni el orden de bloques, preguntas u opciones (ver README).
 
+   corta: true marca las preguntas de la versión corta. No interviene en el código, así que se
+   puede cambiar en cualquier momento. Al menos una por bloque (criterio completo en el README).
+
    Las cantidades en euros van deflactadas: se preguntan en euros del año de partida, descontada la
    inflación con el IPC general del INE (valor final × IPC de partida / IPC final). */
 
@@ -15,6 +18,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "¿Qué fórmula tendrá el Gobierno que salga de la investidura?",
+          corta: true,
           opciones: [
             "Coalición PP-Vox, con ministros de Vox",
             "Gobierno solo del PP con acuerdo de legislatura con Vox",
@@ -45,6 +49,7 @@ Capsula.registrar({
         },
         {
           texto: "Si hay acuerdo PP-Vox, ¿cuánto durará?",
+          corta: true,
           opciones: [
             "Se rompe en el primer año",
             "Se rompe en el segundo o tercer año",
@@ -90,6 +95,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "Tasa de paro (EPA) al final de la legislatura",
+          corta: true,
           opciones: [
             "Menos del 8 %",
             "8 - 9,5 %",
@@ -145,6 +151,7 @@ Capsula.registrar({
         },
         {
           texto: "Deuda pública sobre el PIB al final",
+          corta: true,
           opciones: [
             "Menos del 91 %",
             "91 - 97 %",
@@ -178,6 +185,7 @@ Capsula.registrar({
         },
         {
           texto: "Salario mínimo del último año de la legislatura, en euros de 2026 (descontada la inflación)",
+          corta: true,
           opciones: [
             "Menos de 1.100 €/mes (pierde más del 10 % de poder de compra)",
             "1.100 - 1.185 €/mes (pierde entre el 3 y el 10 %)",
@@ -189,6 +197,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Qué pasará con la tarifa estatal del IRPF?",
+          corta: true,
           opciones: [
             "Se rebajan los tipos más allá de la inflación, en todos los tramos",
             "Se rebajan más allá de la inflación, solo en rentas bajas y medias",
@@ -283,6 +292,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Cómo se revalorizarán las pensiones?",
+          corta: true,
           opciones: [
             "Con el IPC todos los años",
             "Por debajo del IPC algún año",
@@ -307,6 +317,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "Población en riesgo de pobreza o exclusión social (tasa AROPE) en el último dato",
+          corta: true,
           opciones: [
             "Menos del 22 %",
             "22 - 24 %",
@@ -380,6 +391,7 @@ Capsula.registrar({
         },
         {
           texto: "Salario bruto anual medio (Encuesta Anual de Estructura Salarial) en el último dato, en euros de 2024 (descontada la inflación)",
+          corta: true,
           opciones: [
             "Menos de 27.000 € (pierde más del 8 % de poder de compra)",
             "27.000 - 28.700 € (pierde entre el 3 y el 8 %)",
@@ -437,6 +449,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "Precio medio de la vivienda usada (idealista) al final, en euros de junio de 2026 (descontada la inflación)",
+          corta: true,
           opciones: [
             "Menos de 2.000 €/m² (cae más del 30 % en términos reales)",
             "2.000 - 2.550 €/m² (cae entre el 10 y el 30 %)",
@@ -448,6 +461,7 @@ Capsula.registrar({
         },
         {
           texto: "Precio medio del alquiler (idealista) al final, en euros de julio de 2026 (descontada la inflación)",
+          corta: true,
           opciones: [
             "Menos de 11 €/m²",
             "11 - 14 €/m²",
@@ -494,6 +508,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "Llegadas irregulares en el último año completo de la legislatura",
+          corta: true,
           opciones: [
             "Menos de 15.000",
             "15.000 - 25.000",
@@ -516,6 +531,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Qué pasará con los permisos de la regularización extraordinaria de 2026?",
+          corta: true,
           opciones: [
             "Se renuevan con normalidad",
             "Se endurece la renovación y una parte los pierde",
@@ -525,6 +541,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Habrá una norma estatal de «prioridad nacional» en ayudas o vivienda?",
+          corta: true,
           opciones: [
             "Sí, y se aplica",
             "Se aprueba, pero la anulan los tribunales",
@@ -558,6 +575,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "Mujeres asesinadas por su pareja o expareja en el último año completo",
+          corta: true,
           opciones: [
             "Menos de 36",
             "36 - 44",
@@ -610,6 +628,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Qué pasará con la Ley de Violencia de Género de 2004?",
+          corta: true,
           opciones: [
             "Se sustituye por una ley de «violencia intrafamiliar»",
             "Se reforma sin cambiar su enfoque",
@@ -635,6 +654,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "Tiempo medio de espera para una operación no urgente al final",
+          corta: true,
           opciones: [
             "Menos de 90 días",
             "90 - 110 días",
@@ -668,6 +688,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Se restringirá la sanidad pública a inmigrantes en situación irregular (salvo urgencias)?",
+          corta: true,
           opciones: [
             "Sí",
             "No"
@@ -705,6 +726,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Qué pasará con la ley educativa de 2020 (LOMLOE)?",
+          corta: true,
           opciones: [
             "Se deroga y la sustituye una ley nueva",
             "Se reforma en algo importante (religión, lengua vehicular, evaluación o conciertos)",
@@ -743,6 +765,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Qué pasará con la ley del aborto?",
+          corta: true,
           opciones: [
             "Sin cambios",
             "Cambio menor (p. ej., permiso paterno a los 16-17 años)",
@@ -806,6 +829,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Qué pasará con la Ley Trans?",
+          corta: true,
           opciones: [
             "Se mantiene",
             "Se reforma (p. ej., requisitos para el cambio registral)",
@@ -846,6 +870,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "Porcentaje de la electricidad generada con renovables en el último año completo",
+          corta: true,
           opciones: [
             "Menos del 48 %",
             "48 - 52 %",
@@ -868,6 +893,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Qué pasará con la Ley de Cambio Climático de 2021?",
+          corta: true,
           opciones: [
             "Se deroga",
             "Se reforma rebajando objetivos o plazos",
@@ -928,6 +954,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "¿Qué pasará con la Ley de Amnistía?",
+          corta: true,
           opciones: [
             "Se deroga",
             "Sigue vigente"
@@ -944,6 +971,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Se aplicará el artículo 155 en Cataluña?",
+          corta: true,
           opciones: [
             "Sí",
             "No"
@@ -983,6 +1011,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "Tasa de criminalidad convencional (infracciones penales por 1.000 habitantes) en el último año completo",
+          corta: true,
           opciones: [
             "Menos de 37",
             "37 - 39",
@@ -1005,6 +1034,7 @@ Capsula.registrar({
         },
         {
           texto: "Gasto en defensa sobre el PIB en el último año completo",
+          corta: true,
           opciones: [
             "Menos del 1,5 %",
             "1,5 - 1,9 %",
@@ -1055,6 +1085,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Dimitirá o será imputado por corrupción algún ministro de este Gobierno?",
+          corta: true,
           opciones: [
             "Sí",
             "No"
@@ -1098,6 +1129,7 @@ Capsula.registrar({
         },
         {
           texto: "¿Qué pasará con la Ley de Seguridad Ciudadana de 2015?",
+          corta: true,
           opciones: [
             "Se endurece",
             "Sigue igual",
@@ -1125,6 +1157,7 @@ Capsula.registrar({
       preguntas: [
         {
           texto: "¿Seguirá vigente el embargo de armas a Israel aprobado en 2025?",
+          corta: true,
           opciones: [
             "Sí",
             "No"

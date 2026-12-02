@@ -29,7 +29,7 @@ section.view{display:none;padding:28px 0 80px}section.view.on{display:block}
 .note{font-size:14px;color:var(--mute)}
 .block{margin:40px 0 0}.block>header{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:6px}
 .block>header p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.q{padding:20px 0;border-bottom:1px solid var(--line)}
+.q{scroll-margin-top:72px;padding:20px 0;border-bottom:1px solid var(--line)}
 .q .n{font:600 13px/1 "Public Sans";color:var(--mute);margin-bottom:6px}
 .q .base{font-size:14px;color:var(--mute);margin:6px 0 10px;padding-left:10px;border-left:3px solid var(--line)}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}

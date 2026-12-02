@@ -107,6 +107,8 @@ const Pdf = (() => {
     texto(P, 'Cápsula 2026 · Lo que espero y lo que temo del próximo Gobierno', { size: 17, bold: true, gap: 6 });
     texto(P, 'Sobre cerrado tras las elecciones generales del 29 de noviembre de 2026. Ábrase al final de la legislatura.', { gap: 8 });
     Capsula.lineasPerfil(estado, alias).forEach(l => texto(P, l, { size: 9.5, gap: 1 }));
+    const aviso = Capsula.textoContestadas(cuestionario, estado);
+    if (aviso) texto(P, aviso, { size: 9.5, gap: 1 });
     P.y += 14;
     const enlace = Capsula.enlaceEvaluacion(codigo);
     const explicacionQr = 'Escanéalo con el móvil al final de la legislatura: abre la web en «Evaluar al final» con todas tus respuestas ya cargadas. '
@@ -114,17 +116,18 @@ const Pdf = (() => {
     bloqueQr(P, enlace, 'Abre el sobre con este QR', explicacionQr);
 
     cuestionario.bloques.forEach((bloque, b) => {
+      const contestadas = Capsula.contestadas(bloque.lista, estado);
+      if (!contestadas.length) return;
       saltoSiFalta(P, 150);
       texto(P, bloque.titulo, { size: 12.5, bold: true, gap: 2 });
       texto(P, 'Mi idea sale sobre todo de: ' + Capsula.textoOrigen(estado, b), { size: 8.5, color: 90 });
       const filas = [];
-      cuestionario.preguntas.forEach((p, i) => {
-        if (p.bloque !== b) return;
-        const r = estado.respuestas[i];
+      contestadas.forEach(p => {
+        const r = estado.respuestas[p.indice];
         filas.push([
-          String(i + 1),
+          String(p.indice + 1),
           p.texto + (p.base ? '\nPartida: ' + p.base : ''),
-          r.opcion < 0 ? '(sin responder)' : p.opciones[r.opcion],
+          p.opciones[r.opcion],
           Capsula.textoSeguridad(r),
           Capsula.textoValoracion(r),
           '[   ] Acerté\n[   ] Fallé\n[   ] No se sabe',
@@ -173,13 +176,15 @@ const Pdf = (() => {
       tabla(P, ['Grupo', 'Preguntas', 'Aciertos', 'Seguridad media', 'Brier'], filas, [208, 75, 75, 75, 75]);
     }
 
+    const aviso = Capsula.textoContestadas(cuestionario, estado);
+    if (aviso) texto(P, aviso, { size: 9.5, color: 60, gap: 8 });
     texto(P, 'Detalle', { size: 12.5, bold: true, gap: 4 });
-    tabla(P, ['#', 'Pregunta', 'Dijiste', 'Pasó', 'Resultado'], cuestionario.preguntas.map((p, i) => [
-      String(i + 1),
+    tabla(P, ['#', 'Pregunta', 'Dijiste', 'Pasó', 'Resultado'], Capsula.contestadas(cuestionario.preguntas, estado).map(p => [
+      String(p.indice + 1),
       p.texto,
-      Capsula.textoRespuesta(p, estado.respuestas[i]),
-      Capsula.textoResultado(p, resultados[i]) + (oficiales[i].dato ? '\n' + oficiales[i].dato : '') + (oficiales[i].fuente ? '\n' + oficiales[i].fuente : ''),
-      Capsula.textoAcierto(estado.respuestas[i], resultados[i]),
+      Capsula.textoRespuesta(p, estado.respuestas[p.indice]),
+      Capsula.textoResultado(p, resultados[p.indice]) + (oficiales[p.indice].dato ? '\n' + oficiales[p.indice].dato : '') + (oficiales[p.indice].fuente ? '\n' + oficiales[p.indice].fuente : ''),
+      Capsula.textoAcierto(estado.respuestas[p.indice], resultados[p.indice]),
     ]), [20, 178, 114, 140, 56]);
     piePagina(P, 'Cápsula 2026 · Evaluación');
     return P.doc.output('blob');

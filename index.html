@@ -41,8 +41,8 @@
 
 <!-- Barra fija con el progreso (solo al rellenar) -->
 <div class="bar" x-show="vista === 'rellenar'"><div class="wrap">
-  <div class="meter" aria-hidden="true"><i :style="{ width: (100 * respondidas / cuestionario.preguntas.length) + '%' }"></i></div>
-  <span class="count" x-text="`${respondidas} de ${cuestionario.preguntas.length} respondidas`"></span>
+  <div class="meter" aria-hidden="true"><i :style="{ width: (100 * respondidas / visibles.length) + '%' }"></i></div>
+  <span class="count" x-text="`${respondidas} de ${visibles.length} respondidas`"></span>
   <span class="note" role="status" x-text="msg.barra"></span>
   <button @click="descargar('respuestas', 'barra')" :disabled="generando">Descargar PDF</button>
 </div></div>
@@ -74,7 +74,16 @@
     <p class="note">Al evaluar no tendrás que hacer cuentas: el valor final se convierte con el IPC general del INE (valor final × IPC de partida ÷ IPC final). Los porcentajes, tasas y recuentos (paro, déficit, denuncias…) no se tocan.</p>
   </aside>
 
-  <div class="block" >
+  <div class="block">
+    <header><h2>Elige la versión</h2><p>Puedes cambiar cuando quieras sin perder nada de lo que hayas marcado.</p></header>
+    <div class="opts">
+      <label><input type="radio" name="modo" value="corta" x-model="modo"><span x-text="`Corta · ${cuestionario.cortas.length} preguntas`"></span></label>
+      <label><input type="radio" name="modo" value="completa" x-model="modo"><span x-text="`Completa · ${cuestionario.preguntas.length} preguntas`"></span></label>
+    </div>
+    <p class="note">La corta toca todos los temas, con al menos una pregunta de cada uno, y al acabar puedes seguir con el resto. Con la completa, la evaluación es más fiable: con pocas preguntas, la suerte pesa más.</p>
+  </div>
+
+  <div class="block">
     <header><h2>Quién eres hoy</h2><p>Todo es opcional. Sirve para que, dentro de cuatro años, puedas ver desde dónde mirabas.</p></header>
     <div class="prof">
       <div>
@@ -125,9 +134,9 @@
         <p x-show="bloque.descripcion" x-text="bloque.descripcion"></p>
       </header>
 
-      <template x-for="p in bloque.lista" :key="p.indice">
-        <div class="q">
-          <div class="n" x-text="`Pregunta ${p.indice + 1} de ${cuestionario.preguntas.length}`"></div>
+      <template x-for="p in visibles.filter(q => q.bloque === b)" :key="p.indice">
+        <div class="q" :id="'p' + p.indice">
+          <div class="n" x-text="`Pregunta ${visibles.indexOf(cuestionario.preguntas[p.indice]) + 1} de ${visibles.length}`"></div>
           <h3 x-text="p.texto"></h3>
           <div class="base" x-show="p.base" x-text="'Punto de partida: ' + p.base"></div>
           <div class="opts">
@@ -166,6 +175,13 @@
       </div>
     </div>
   </template>
+
+  <div class="endbox" x-show="modo === 'corta'">
+    <h3>¿Quieres seguir?</h3>
+    <p class="note" style="margin:0" x-text="`Has llegado al final de la versión corta. Puedes cerrar el sobre ya o responder también las otras ${cuestionario.preguntas.length - cuestionario.cortas.length} preguntas, que están repartidas por los mismos temas. Tus respuestas se conservan.`"></p>
+    <p class="note" style="margin:0" x-show="respondidasTotal > respondidas" x-text="`También se guardan en el PDF y en el código ${respondidasTotal - respondidas} respuestas a preguntas de la versión completa.`"></p>
+    <div class="row"><button class="ghost" @click="ampliar()" x-text="`Seguir con las ${cuestionario.preguntas.length - cuestionario.cortas.length} restantes`"></button></div>
+  </div>
 
   <div class="endbox">
     <h3>Cierra el sobre</h3>
@@ -236,16 +252,16 @@
       </div>
 
       <!-- Qué pasó en cada pregunta -->
+      <p class="note" x-show="C.textoContestadas(ev.cuestionario, ev.estado)" x-text="C.textoContestadas(ev.cuestionario, ev.estado)"></p>
       <template x-for="(bloque, b) in ev.cuestionario.bloques" :key="bloque.id">
-        <div class="block">
+        <div class="block" x-show="C.contestadas(bloque.lista, ev.estado).length">
           <header><h2 x-text="bloque.titulo"></h2><p x-text="'Tu idea salía de: ' + C.textoOrigen(ev.estado, b)"></p></header>
-          <template x-for="p in bloque.lista" :key="p.indice">
+          <template x-for="p in C.contestadas(bloque.lista, ev.estado)" :key="p.indice">
             <div class="q">
               <div class="n" x-text="'Pregunta ' + (p.indice + 1)"></div>
               <h3 x-text="p.texto"></h3>
               <div class="base">
-                <template x-if="ev.estado.respuestas[p.indice].opcion < 0"><i>No respondiste</i></template>
-                <template x-if="ev.estado.respuestas[p.indice].opcion >= 0"><span>Dijiste: <b x-text="C.textoRespuesta(p, ev.estado.respuestas[p.indice])"></b></span></template>
+                <span>Dijiste: <b x-text="C.textoRespuesta(p, ev.estado.respuestas[p.indice])"></b></span>
               </div>
               <p class="paso">
                 Pasó: <b x-text="C.textoResultado(p, resultados[p.indice])"></b>
@@ -352,22 +368,23 @@
       <h1>Cápsula 2026 · Lo que espero y lo que temo del próximo Gobierno</h1>
       <p>Sobre cerrado tras las elecciones generales del 29 de noviembre de 2026. Ábrase al final de la legislatura.</p>
       <div class="meta"><template x-for="l in C.lineasPerfil(estado, alias)"><p x-text="l"></p></template></div>
+      <p x-text="C.textoContestadas(cuestionario, estado)"></p>
       <div class="qr">
         <div x-html="qrSvg"></div>
         <p><b>Abre el sobre con este QR.</b> Escanéalo con el móvil al final de la legislatura: abre la web en «Evaluar al final» con todas tus respuestas ya cargadas. Si el enlace no funciona, pega el código escrito al final de este documento.</p>
       </div>
       <template x-for="(bloque, b) in cuestionario.bloques" :key="bloque.id">
-        <div>
+        <div x-show="C.contestadas(bloque.lista, estado).length">
           <h2 x-text="bloque.titulo"></h2>
           <p><b>Mi idea sale sobre todo de:</b> <span x-text="C.textoOrigen(estado, b)"></span></p>
           <table>
             <thead><tr><th style="width:4%">#</th><th style="width:40%">Pregunta y punto de partida</th><th style="width:22%">Mi predicción</th><th style="width:8%">Seguridad</th><th style="width:8%">Para mí</th><th style="width:18%">Lo que pasó</th></tr></thead>
             <tbody>
-              <template x-for="p in bloque.lista" :key="p.indice">
+              <template x-for="p in C.contestadas(bloque.lista, estado)" :key="p.indice">
                 <tr>
                   <td x-text="p.indice + 1"></td>
                   <td><span x-text="p.texto"></span><template x-if="p.base"><span><br><small x-text="'Partida: ' + p.base"></small></span></template></td>
-                  <td x-text="estado.respuestas[p.indice].opcion < 0 ? '(sin responder)' : p.opciones[estado.respuestas[p.indice].opcion]"></td>
+                  <td x-text="p.opciones[estado.respuestas[p.indice].opcion]"></td>
                   <td x-text="C.textoSeguridad(estado.respuestas[p.indice])"></td>
                   <td x-text="C.textoValoracion(estado.respuestas[p.indice])"></td>
                   <td><span class="box"></span>Acerté<br><span class="box"></span>Fallé<br><span class="box"></span>No se sabe</td>
@@ -406,11 +423,12 @@
           </table>
         </div>
       </template>
+      <p x-text="C.textoContestadas(ev.cuestionario, ev.estado)"></p>
       <h2>Detalle</h2>
       <table>
         <thead><tr><th>#</th><th>Pregunta</th><th>Dijiste</th><th>Pasó</th><th>Resultado</th></tr></thead>
         <tbody>
-          <template x-for="p in ev.cuestionario.preguntas" :key="p.indice">
+          <template x-for="p in C.contestadas(ev.cuestionario.preguntas, ev.estado)" :key="p.indice">
             <tr>
               <td x-text="p.indice + 1"></td>
               <td x-text="p.texto"></td>

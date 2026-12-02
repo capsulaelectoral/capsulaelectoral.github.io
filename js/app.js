@@ -13,6 +13,7 @@ document.addEventListener('alpine:init', () => {
     // --- Rellenar ---
     cuestionario: Capsula.cuestionario,
     estado: Codigo.estadoVacio(Capsula.cuestionario),
+    modo: 'corta', // 'corta' | 'completa': solo decide qué preguntas se ven; no borra respuestas ni cambia el código
     alias: '',
     retomarAbierto: false,
     textoRetomar: '',
@@ -36,7 +37,7 @@ document.addEventListener('alpine:init', () => {
       window.addEventListener('hashchange', () => this.irAVista());
       window.addEventListener('afterprint', () => { this.imprimiendo = ''; });
       window.addEventListener('beforeunload', e => {
-        if (this.respondidas > 0) { e.preventDefault(); e.returnValue = ''; }
+        if (this.respondidasTotal > 0) { e.preventDefault(); e.returnValue = ''; }
       });
     },
 
@@ -56,8 +57,26 @@ document.addEventListener('alpine:init', () => {
 
     // ---------- Rellenar ----------
 
+    // Preguntas de la versión elegida.
+    get visibles() {
+      return this.modo === 'corta' ? this.cuestionario.cortas : this.cuestionario.preguntas;
+    },
+
     get respondidas() {
-      return this.estado.respuestas.filter(r => r.opcion >= 0).length;
+      return Capsula.contestadas(this.visibles, this.estado).length;
+    },
+
+    get respondidasTotal() {
+      return Capsula.contestadas(this.cuestionario.preguntas, this.estado).length;
+    },
+
+    // Pasa a la versión completa y salta a la primera pregunta nueva sin responder.
+    async ampliar() {
+      this.modo = 'completa';
+      await this.$nextTick();
+      const p = this.cuestionario.preguntas.find(q => !q.corta && this.estado.respuestas[q.indice].opcion < 0);
+      const el = p && document.getElementById('p' + p.indice);
+      if (el) el.scrollIntoView();
     },
 
     get codigo() {
@@ -73,6 +92,8 @@ document.addEventListener('alpine:init', () => {
       try {
         const { estado } = Codigo.decodificar(this.textoRetomar);
         this.estado = estado;
+        // Si hay respuestas fuera de la versión corta, se abre la completa para no ocultarlas.
+        if (Capsula.contestadas(this.cuestionario.preguntas, estado).some(p => !p.corta)) this.modo = 'completa';
         this.msg.sobre = 'Respuestas cargadas.';
       } catch (e) {
         this.msg.sobre = e.message;

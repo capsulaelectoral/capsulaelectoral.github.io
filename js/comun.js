@@ -38,6 +38,7 @@ const Capsula = {
     cuestionario.bloques.forEach((bloque, b) => {
       bloque.lista = cuestionario.preguntas.filter(p => p.bloque === b);
     });
+    cuestionario.cortas = cuestionario.preguntas.filter(p => p.corta);
     // prefijo + fecha (8) + voto, ideología, sentimiento (3) + fuentes (2) + un origen por bloque
     // + tres caracteres por pregunta + suma de control (2)
     cuestionario.longitudCodigo = 1 + 8 + 5 + cuestionario.bloques.length + cuestionario.preguntas.length * 3 + 2;
@@ -65,6 +66,11 @@ const Capsula = {
       const opcion = e.ocurrio === null ? -2 : p.opciones.indexOf(e.ocurrio);
       return { opcion, dato: e.dato || '', fuente: e.fuente || '' };
     });
+  },
+
+  // Las preguntas de la lista que la persona respondió: son las que salen en los PDF y al evaluar.
+  contestadas(preguntas, estado) {
+    return preguntas.filter(p => estado.respuestas[p.indice].opcion >= 0);
   },
 
   /* Enlace que abre «Evaluar al final» con las respuestas ya cargadas.
@@ -97,6 +103,13 @@ const Capsula = {
       `Ideología (0-10): ${estado.ideologia < 0 ? '—' : estado.ideologia}   ·   Sentimiento: ${o(this.SENTIMIENTO, estado.sentimiento)}`,
       `Noticias por: ${fuentes}`,
     ];
+  },
+
+  // Aviso de que el informe no incluye las preguntas en blanco (vacío si están todas).
+  textoContestadas(cuestionario, estado) {
+    const n = this.contestadas(cuestionario.preguntas, estado).length;
+    const total = cuestionario.preguntas.length;
+    return n === total ? '' : `${n} de ${total} preguntas respondidas. Solo aparecen las respondidas, con su número en el cuestionario completo.`;
   },
 
   textoOrigen(estado, b) {
