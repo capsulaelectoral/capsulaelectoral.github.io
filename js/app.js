@@ -14,6 +14,11 @@ document.addEventListener('alpine:init', () => {
     cuestionario: Capsula.cuestionario,
     estado: Codigo.estadoVacio(Capsula.cuestionario),
     modo: 'corta', // 'corta' | 'completa': solo decide qué preguntas se ven; no borra respuestas ni cambia el código
+    presentacion: 'una', // 'una' (una pregunta por pantalla) | 'lista' (todas seguidas)
+    paso: 'intro', // en 'una': 'intro' | 'perfil' | 'p<índice>' | 'final'
+    avance: null, // temporizador del avance automático
+    estabaCompleta: false, // al entrar en la pregunta ya tenía las tres respuestas: no avanza sola
+    conPuntero: false, // lo último fue ratón o dedo; con el teclado no avanza sola
     alias: '',
     retomarAbierto: false,
     textoRetomar: '',
@@ -34,6 +39,10 @@ document.addEventListener('alpine:init', () => {
 
     init() {
       this.irAVista();
+      this.anotarPaso('replaceState');
+      window.addEventListener('popstate', e => {
+        if (e.state && e.state.paso) this.mostrarPaso(e.state.paso);
+      });
       window.addEventListener('hashchange', () => this.irAVista());
       window.addEventListener('afterprint', () => { this.imprimiendo = ''; });
       window.addEventListener('beforeunload', e => {
@@ -70,11 +79,132 @@ document.addEventListener('alpine:init', () => {
       return Capsula.contestadas(this.cuestionario.preguntas, this.estado).length;
     },
 
+    // ---------- Una pregunta por pantalla ----------
+
+    get deUnaEnUna() {
+      return this.presentacion === 'una';
+    },
+
+    get pasos() {
+      return ['intro', 'perfil', ...this.visibles.map(p => 'p' + p.indice), 'final'];
+    },
+
+    // Pregunta del paso actual, o null en la introducción, el perfil y el final.
+    get actual() {
+      return this.paso[0] === 'p' && this.paso !== 'perfil' ? this.cuestionario.preguntas[Number(this.paso.slice(1))] : null;
+    },
+
+    // En la lista se ve todo; de una en una, solo lo del paso actual.
+    seVe(paso) {
+      return !this.deUnaEnUna || this.paso === paso;
+    },
+
+    preguntasEnPantalla(b) {
+      return this.visibles.filter(p => p.bloque === b && this.seVe('p' + p.indice));
+    },
+
+    // «De dónde sale tu idea» va en la misma pantalla que la última pregunta del bloque.
+    esUltimaDelBloque(p) {
+      return this.visibles.filter(q => q.bloque === p.bloque).at(-1).indice === p.indice;
+    },
+
+    seVeOrigen(b) {
+      return !this.deUnaEnUna || Boolean(this.actual && this.actual.bloque === b && this.esUltimaDelBloque(this.actual));
+    },
+
+    completa(p) {
+      const r = this.estado.respuestas[p.indice];
+      return r.opcion >= 0 && r.seguridad >= 0 && r.valoracion >= 0;
+    },
+
+    get sinResponder() {
+      return this.visibles.filter(p => this.estado.respuestas[p.indice].opcion < 0);
+    },
+
+    get aMedias() {
+      return this.visibles.filter(p => this.estado.respuestas[p.indice].opcion >= 0 && !this.completa(p));
+    },
+
+    get textoSiguiente() {
+      if (this.pasos.at(-2) === this.paso) return 'Terminar';
+      return this.actual && this.estado.respuestas[this.actual.indice].opcion < 0 ? 'Saltar' : 'Siguiente';
+    },
+
+    /* Cada paso es una entrada del historial, para que «atrás» vuelva a la pregunta anterior.
+       No se toca la dirección: el # ya lo usan las pestañas y el QR. */
+    anotarPaso(metodo, desde = '') {
+      try { history[metodo]({ paso: this.paso, desde }, ''); } catch (_) { /* algunos visores no lo permiten */ }
+    },
+
+    ir(paso) {
+      const desde = this.paso;
+      if (paso === desde) return;
+      this.mostrarPaso(paso);
+      this.anotarPaso('pushState', desde);
+    },
+
+    async mostrarPaso(paso) {
+      clearTimeout(this.avance);
+      if (!this.pasos.includes(paso)) {
+        // Pregunta que no está en la versión elegida: la siguiente que sí esté.
+        const n = Number(paso.slice(1));
+        const p = this.visibles.find(q => q.indice >= n);
+        paso = p ? 'p' + p.indice : 'final';
+      }
+      this.paso = paso;
+      this.estabaCompleta = Boolean(this.actual && this.completa(this.actual));
+      if (!this.deUnaEnUna) return;
+      await this.$nextTick();
+      // En las preguntas se salta la cabecera: arriba queda la barra de progreso.
+      window.scrollTo(0, paso === 'intro' ? 0 : document.querySelector('header.top').offsetHeight);
+      const titulo = document.querySelector(`[data-paso="${paso}"]`);
+      if (titulo) titulo.focus({ preventScroll: true });
+    },
+
+    empezar(modo) {
+      this.modo = modo;
+      this.ir('perfil');
+    },
+
+    siguiente() {
+      const i = this.pasos.indexOf(this.paso);
+      if (i < this.pasos.length - 1) this.ir(this.pasos[i + 1]);
+    },
+
+    anterior() {
+      const i = this.pasos.indexOf(this.paso);
+      if (i <= 0) return;
+      const previo = this.pasos[i - 1];
+      // Si se llegó desde ahí, se deshace el historial en vez de alargarlo.
+      if (history.state && history.state.paso === this.paso && history.state.desde === previo) history.back();
+      else this.ir(previo);
+    },
+
+    // Avanza sola al completar por primera vez las tres respuestas, con una pausa para ver lo marcado.
+    alResponder(p) {
+      clearTimeout(this.avance);
+      if (!this.deUnaEnUna || this.estabaCompleta || !this.conPuntero || !this.completa(p) || this.esUltimaDelBloque(p)) return;
+      const paso = this.paso;
+      this.avance = setTimeout(() => {
+        if (this.paso === paso && this.vista === 'rellenar') this.siguiente();
+      }, 450);
+    },
+
+    async cambiarPresentacion() {
+      clearTimeout(this.avance);
+      this.presentacion = this.deUnaEnUna ? 'lista' : 'una';
+      if (this.deUnaEnUna) { this.mostrarPaso(this.paso); return; }
+      await this.$nextTick();
+      const el = document.getElementById(this.paso);
+      if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+    },
+
     // Pasa a la versión completa y salta a la primera pregunta nueva sin responder.
     async ampliar() {
       this.modo = 'completa';
-      await this.$nextTick();
       const p = this.cuestionario.preguntas.find(q => !q.corta && this.estado.respuestas[q.indice].opcion < 0);
+      if (this.deUnaEnUna) { if (p) this.ir('p' + p.indice); return; }
+      await this.$nextTick();
       const el = p && document.getElementById('p' + p.indice);
       if (el) el.scrollIntoView();
     },

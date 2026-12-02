@@ -26,7 +26,7 @@
 <!-- ================= Cabecera ================= -->
 <header class="top">
   <div class="wrap">
-    <div class="hero">
+    <div class="hero" :class="{ oculto: !(vista !== 'rellenar' || seVe('intro')) }">
       <h1>Lo que espero y lo que temo del próximo Gobierno</h1>
       <p>Deja escrito hoy, con cifras, qué crees que hará el Gobierno que salga del 29N. Al final de la legislatura abre el sobre y compara: ¿acertaste, o te arrastraron el miedo, la ilusión o los titulares?</p>
       <p class="note">Tus respuestas no se envían a ninguna parte: el PDF y el código se generan en tu navegador, sin servidor ni base de datos. Solo se cuentan, de forma anónima y sin cookies, las visitas y los PDF descargados (nunca su contenido). <a href="#como">Detalles de privacidad</a> · <a href="https://github.com/capsulaelectoral/capsulaelectoral.github.io" target="_blank" rel="noopener">Código de la web</a> · Hecha por <a href="https://github.com/gontxomde" target="_blank" rel="noopener">@gontxomde</a></p>
@@ -40,18 +40,19 @@
 </header>
 
 <!-- Barra fija con el progreso (solo al rellenar) -->
-<div class="bar" x-show="vista === 'rellenar'"><div class="wrap">
+<div class="bar" :class="{ una: deUnaEnUna }" x-show="vista === 'rellenar'"><div class="wrap">
   <div class="meter" aria-hidden="true"><i :style="{ width: (100 * respondidas / visibles.length) + '%' }"></i></div>
   <span class="count" x-text="`${respondidas} de ${visibles.length} respondidas`"></span>
   <span class="note" role="status" x-text="msg.barra"></span>
-  <button @click="descargar('respuestas', 'barra')" :disabled="generando">Descargar PDF</button>
+  <button class="ghost" @click="cambiarPresentacion()" x-text="deUnaEnUna ? 'Lista' : 'De una en una'"></button>
+  <button :class="{ oculto: !(!deUnaEnUna) }" @click="descargar('respuestas', 'barra')" :disabled="generando">Descargar PDF</button>
 </div></div>
 
 <main class="wrap">
 
 <!-- ================= 1 · Rellenar ================= -->
-<section class="view" :class="{ on: vista === 'rellenar' }">
-  <aside class="aviso" aria-labelledby="aviso-t">
+<section class="view" :class="{ on: vista === 'rellenar', una: deUnaEnUna }" @pointerdown="conPuntero = true" @keydown="conPuntero = false">
+  <aside class="aviso" :class="{ oculto: !(seVe('intro')) }" aria-labelledby="aviso-t">
     <h2 id="aviso-t">Lee esto antes de empezar</h2>
     <p class="imp">Son cuatro reglas que valen para todas las preguntas. Si te las saltas, puedes acertar en lo que piensas y aun así marcar la opción equivocada.</p>
     <ol>
@@ -74,17 +75,23 @@
     <p class="note">Al evaluar no tendrás que hacer cuentas: el valor final se convierte con el IPC general del INE (valor final × IPC de partida ÷ IPC final). Los porcentajes, tasas y recuentos (paro, déficit, denuncias…) no se tocan.</p>
   </aside>
 
-  <div class="block">
-    <header><h2>Elige la versión</h2><p>Puedes cambiar cuando quieras sin perder nada de lo que hayas marcado.</p></header>
-    <div class="opts">
+  <div class="endbox inicio" :class="{ oculto: !seVe('intro') }">
+    <h2>Elige la versión</h2>
+    <p class="note" style="margin:0">La corta toca todos los temas, con al menos una pregunta de cada uno, y al acabar puedes seguir con el resto sin perder nada. Con la completa, la evaluación es más fiable: con pocas preguntas, la suerte pesa más.</p>
+    <div class="row" :class="{ oculto: !deUnaEnUna }">
+      <button @click="empezar('corta')" x-text="`Empezar la corta · ${cuestionario.cortas.length} preguntas`"></button>
+      <button @click="empezar('completa')" x-text="`Empezar la completa · ${cuestionario.preguntas.length} preguntas`"></button>
+      <button class="ghost" @click="retomarAbierto = true; ir('final')">Retomar con un código</button>
+    </div>
+    <div class="opts" :class="{ oculto: deUnaEnUna }">
       <label><input type="radio" name="modo" value="corta" x-model="modo"><span x-text="`Corta · ${cuestionario.cortas.length} preguntas`"></span></label>
       <label><input type="radio" name="modo" value="completa" x-model="modo"><span x-text="`Completa · ${cuestionario.preguntas.length} preguntas`"></span></label>
     </div>
-    <p class="note">La corta toca todos los temas, con al menos una pregunta de cada uno, y al acabar puedes seguir con el resto. Con la completa, la evaluación es más fiable: con pocas preguntas, la suerte pesa más.</p>
+    <p class="note" style="margin:0" :class="{ oculto: !(deUnaEnUna) }">Verás una pregunta por pantalla y, al marcar las tres respuestas (opción, seguridad y esperanza o miedo), pasa sola a la siguiente. Para verlas todas seguidas, pulsa «Lista» en la barra de arriba.</p>
   </div>
 
-  <div class="block">
-    <header><h2>Quién eres hoy</h2><p>Todo es opcional. Sirve para que, dentro de cuatro años, puedas ver desde dónde mirabas.</p></header>
+  <div class="block" :class="{ oculto: !(seVe('perfil')) }">
+    <header><h2 tabindex="-1" data-paso="perfil">Quién eres hoy</h2><p>Todo es opcional. Sirve para que, dentro de cuatro años, puedas ver desde dónde mirabas.</p></header>
     <div class="prof">
       <div>
         <div class="lab"><label for="alias">Nombre o alias (solo aparece en tu PDF)</label></div>
@@ -128,16 +135,16 @@
 
   <!-- Un bloque por tema; en cada pregunta: opción, seguridad y esperanza/miedo -->
   <template x-for="(bloque, b) in cuestionario.bloques" :key="bloque.id">
-    <div class="block">
+    <div class="block" :class="{ oculto: !(preguntasEnPantalla(b).length) }">
       <header>
         <h2 x-text="bloque.titulo"></h2>
         <p x-show="bloque.descripcion" x-text="bloque.descripcion"></p>
       </header>
 
-      <template x-for="p in visibles.filter(q => q.bloque === b)" :key="p.indice">
-        <div class="q" :id="'p' + p.indice">
+      <template x-for="p in preguntasEnPantalla(b)" :key="p.indice">
+        <div class="q" :id="'p' + p.indice" @change="alResponder(p)">
           <div class="n" x-text="`Pregunta ${visibles.indexOf(cuestionario.preguntas[p.indice]) + 1} de ${visibles.length}`"></div>
-          <h3 x-text="p.texto"></h3>
+          <h3 tabindex="-1" :data-paso="'p' + p.indice" x-text="p.texto"></h3>
           <div class="base" x-show="p.base" x-text="'Punto de partida: ' + p.base"></div>
           <div class="opts">
             <template x-for="(opcion, j) in p.opciones">
@@ -165,7 +172,7 @@
         </div>
       </template>
 
-      <div class="q">
+      <div class="q" :class="{ oculto: !(seVeOrigen(b)) }">
         <h3 style="font-size:16px">En este bloque, tu idea sale sobre todo de…</h3>
         <div class="opts small">
           <template x-for="(o, j) in C.ORIGENES">
@@ -176,14 +183,25 @@
     </div>
   </template>
 
-  <div class="endbox" x-show="modo === 'corta'">
+  <div class="endbox" :class="{ oculto: !(deUnaEnUna && paso === 'final') }">
+    <h3 tabindex="-1" data-paso="final" x-text="`Has respondido ${respondidas} de ${visibles.length} preguntas`"></h3>
+    <p class="note" style="margin:0" x-show="!sinResponder.length && !aMedias.length">No te has dejado ninguna.</p>
+    <template x-for="g in [['Sin responder', sinResponder], ['Sin seguridad o sin valoración', aMedias]]" :key="g[0]">
+      <details x-show="g[1].length">
+        <summary x-text="`${g[0]}: ${g[1].length}`"></summary>
+        <ul class="pend"><template x-for="p in g[1]" :key="p.indice"><li><button class="enlace" @click="ir('p' + p.indice)" x-text="p.texto"></button></li></template></ul>
+      </details>
+    </template>
+  </div>
+
+  <div class="endbox" :class="{ oculto: !(modo === 'corta' && seVe('final')) }">
     <h3>¿Quieres seguir?</h3>
     <p class="note" style="margin:0" x-text="`Has llegado al final de la versión corta. Puedes cerrar el sobre ya o responder también las otras ${cuestionario.preguntas.length - cuestionario.cortas.length} preguntas, que están repartidas por los mismos temas. Tus respuestas se conservan.`"></p>
     <p class="note" style="margin:0" x-show="respondidasTotal > respondidas" x-text="`También se guardan en el PDF y en el código ${respondidasTotal - respondidas} respuestas a preguntas de la versión completa.`"></p>
     <div class="row"><button class="ghost" @click="ampliar()" x-text="`Seguir con las ${cuestionario.preguntas.length - cuestionario.cortas.length} restantes`"></button></div>
   </div>
 
-  <div class="endbox">
+  <div class="endbox" :class="{ oculto: !(seVe('final')) }">
     <h3>Cierra el sobre</h3>
     <p class="note" style="margin:0">Descarga el PDF y guárdalo o imprímelo. Copia también el código (va dentro del PDF): con él podrás cargar tus respuestas en esta misma página dentro de cuatro años, o retomar ahora si cierras la pestaña.</p>
     <div class="code" x-text="codigo"></div>
@@ -198,6 +216,12 @@
       <textarea x-model="textoRetomar" placeholder="Pega aquí tu código" aria-label="Código para retomar"></textarea>
       <div class="row" style="margin-top:8px"><button @click="retomar()">Cargar respuestas</button></div>
     </div>
+  </div>
+
+  <div class="pasos" :class="{ oculto: !(deUnaEnUna && paso !== 'intro') }">
+    <button class="ghost" :class="{ oculto: !(paso !== 'intro') }" @click="anterior()">Anterior</button>
+    <button class="ghost" :class="{ oculto: !(actual) }" @click="ir('final')">Ir al final</button>
+    <button :class="{ oculto: !(paso !== 'intro' && paso !== 'final') }" @click="siguiente()" x-text="textoSiguiente"></button>
   </div>
 </section>
 

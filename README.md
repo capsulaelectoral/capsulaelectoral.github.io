@@ -4,6 +4,7 @@ Un cuestionario para dejar escrito, con cifras, qué esperas y qué temes del Go
 
 - **107 preguntas en 17 bloques**: formación y estabilidad del Gobierno, economía, pensiones, pobreza y protección social, coste de la vida, vivienda, inmigración, violencia de género e igualdad, sanidad, educación, aborto y eutanasia, derechos LGTBI, clima, energía e incendios, Cataluña, instituciones, calidad democrática y seguridad, libertades y cooperación, y relaciones con Israel, Estados Unidos y Marruecos.
 - **Versión corta (30 preguntas) y completa**: se elige al empezar y se puede ampliar al final sin perder nada. La corta solo filtra qué se ve; el código y el QR son los mismos, con el resto en blanco. Los PDF y la evaluación solo muestran lo respondido.
+- **Una pregunta por pantalla** por defecto, con avance automático al marcar las tres respuestas, o todas seguidas con el botón «Lista».
 - En las preguntas con cifras, la opción central contiene el dato de hoy, con el mismo recorrido hacia arriba que hacia abajo.
 - Los datos de partida anuales son de años completos, y las cantidades en euros (SMI, salario medio, pensión, becas, vivienda, alquiler) se preguntan **deflactadas**, en euros del año de partida: para evaluarlas, multiplica el valor final por el IPC de partida y divídelo por el IPC final (índice general del INE).
 - En cada pregunta marcas lo que crees que pasará, cuánta seguridad tienes y si para ti sería una esperanza o un miedo.

@@ -59,6 +59,14 @@ textarea{min-height:96px;font-family:ui-monospace,Menlo,monospace;font-size:15px
 .verdict{font-family:Newsreader,serif;font-size:20px;line-height:1.4}
 .how p,.how li{max-width:68ch}
 .aviso{background:var(--paper);border:2px solid var(--hope);border-radius:14px;padding:20px 22px;margin:0 0 8px}.aviso h2{margin:0 0 8px}.aviso h2::before{content:"⚠ ";color:var(--hope)}.aviso h3{margin:22px 0 4px;font-weight:650}.aviso p,.aviso li{max-width:68ch}.aviso .imp{font-weight:600}.aviso ol{padding-left:22px}.aviso li{margin:6px 0}.aviso .ej{border-left:3px solid var(--hope);padding-left:14px;margin:14px 0}
+/* .oculto en vez de x-show: oculta al instante, antes de calcular el desplazamiento. */
+.oculto{display:none!important}
+section.view.una{padding:8px 0 0}section.view.una.on{display:flex;flex-direction:column;min-height:calc(100dvh - 66px)}.bar.una .meter{flex-basis:60px}.una .block{margin-top:12px}.una [tabindex="-1"]:focus{outline:none}
+.pasos{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0 max(12px,env(safe-area-inset-bottom));margin-top:auto;background:var(--bg);border-top:1px solid var(--line)}.pasos button:last-child{margin-left:auto}
+/* En pantallas anchas los botones van justo tras la pregunta (y se pegan abajo solo si no cabe). */
+@media(min-width:601px){.una .pasos{margin-top:0;border-top:0;padding-top:20px}}
+.inicio{margin:20px 0 32px}
+.pend{padding-left:20px;margin:8px 0}button.enlace{background:none;border:0;padding:6px 0;min-height:36px;color:inherit;font-weight:400;line-height:1.4;text-align:left;text-decoration:underline}summary{cursor:pointer;min-height:36px}
 #report,#report2{display:none}
 @media(max-width:600px){.sub{grid-template-columns:1fr}.hb{grid-template-columns:6.5em minmax(0,1fr) 6.5em}}
 @media print{
